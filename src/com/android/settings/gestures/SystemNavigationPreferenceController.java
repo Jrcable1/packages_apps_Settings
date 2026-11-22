@@ -28,6 +28,7 @@ import android.view.Display;
 import android.view.IWindowManager;
 import android.view.WindowManagerGlobal;
 
+import com.android.internal.util.rr.Utils;
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 
@@ -78,7 +79,7 @@ public class SystemNavigationPreferenceController extends BasePreferenceControll
 
         // Skip if the recents component is not defined
         final ComponentName recentsComponentName = ComponentName.unflattenFromString(
-                context.getString(com.android.internal.R.string.config_recentsComponentName));
+                Utils.getRecentsComponent(context.getResources()));
         if (recentsComponentName == null) {
             return false;
         }

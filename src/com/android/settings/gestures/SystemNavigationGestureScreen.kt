@@ -23,6 +23,7 @@ import android.content.pm.PackageManager
 import android.view.WindowManagerPolicyConstants.NAV_BAR_MODE_2BUTTON
 import android.view.WindowManagerPolicyConstants.NAV_BAR_MODE_GESTURAL
 import com.android.internal.R as InternalR
+import com.android.internal.util.rr.Utils
 import com.android.settings.R
 import com.android.settings.Settings.NavigationModeSettingsActivity
 import com.android.settings.core.PreferenceScreenMixin
@@ -98,9 +99,8 @@ class SystemNavigationGestureScreen :
 
         // Skip if the recents component is not defined
         val recentsComponentName =
-            ComponentName.unflattenFromString(
-                getString(InternalR.string.config_recentsComponentName)
-            ) ?: return false
+            ComponentName.unflattenFromString(Utils.getRecentsComponent(resources))
+                ?: return false
 
         // Skip if the overview proxy service exists
         val quickStepIntent = Intent(ACTION_QUICKSTEP).setPackage(recentsComponentName.packageName)
