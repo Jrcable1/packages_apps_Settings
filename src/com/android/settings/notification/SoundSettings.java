@@ -140,7 +140,7 @@ public class SoundSettings extends DashboardFragment implements OnActivityResult
     }
 
     private static boolean isNowPlayingAvailable(Context context) {
-        return context.getResources().getBoolean(R.bool.config_show_now_playing)
+        return NowPlaying.isSupported(context)
                 && NOW_PLAYING_INTENT.resolveActivity(context.getPackageManager()) != null;
     }
 

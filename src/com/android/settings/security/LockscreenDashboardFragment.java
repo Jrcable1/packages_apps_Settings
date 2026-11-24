@@ -41,6 +41,7 @@ import com.android.settings.display.AmbientDisplayNotificationsPreferenceControl
 import com.android.settings.gestures.DoubleTapScreenPreferenceController;
 import com.android.settings.gestures.PickupGesturePreferenceController;
 import com.android.settings.notification.LockScreenNotificationPreferenceController;
+import com.android.settings.notification.NowPlaying;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.security.screenlock.LockScreenPreferenceController;
 import com.android.settingslib.core.AbstractPreferenceController;
@@ -102,8 +103,7 @@ public class LockscreenDashboardFragment extends DashboardFragment
 
     private void updateAmbientMusicPref() {
         final PreferenceScreen screen = getPreferenceScreen();
-        if (getContext().getResources().getBoolean(R.bool.config_show_now_playing)
-                || screen == null) {
+        if (NowPlaying.isSupported(getContext()) || screen == null) {
             return;
         }
         final Preference preference = screen.findPreference(KEY_NOW_PLAYING);
@@ -204,7 +204,7 @@ public class LockscreenDashboardFragment extends DashboardFragment
                 public List<String> getNonIndexableKeys(Context context) {
                     final List<String> niks = super.getNonIndexableKeys(context);
                     niks.add(KEY_ADD_USER_FROM_LOCK_SCREEN);
-                    if (!context.getResources().getBoolean(R.bool.config_show_now_playing)) {
+                    if (!NowPlaying.isSupported(context)) {
                         niks.add(KEY_NOW_PLAYING);
                     }
                     return niks;
