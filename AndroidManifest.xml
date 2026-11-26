@@ -6417,6 +6417,10 @@
                   android:exported="false"
                   android:label="@string/remixer_qs_style"
                   android:theme="@style/Theme.Settings.NoActionBar" />
+        <activity android:name="com.resurrection.settings.qsmotion.QsMotionActivity"
+                  android:exported="false"
+                  android:label="@string/qs_motion_title"
+                  android:theme="@style/Theme.Settings.NoActionBar" />
         <activity android:name="com.resurrection.settings.charging.ChargingAnimationActivity"
                   android:exported="false"
                   android:label="@string/charging_animation_title"
