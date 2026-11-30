@@ -130,6 +130,7 @@ settings_android_library {
         "RRWallpapers-res",
         "RRChargingViewsLib",
         "RRQsMotionLib",
+        "RRWorkbenchLib",
         "RRIslandViewsLib",
         "SettingsLibActivityEmbedding",
         "SettingsLibService",
