@@ -133,6 +133,7 @@ settings_android_library {
         "RRWorkbenchLib",
         "RRIslandViewsLib",
         "RRDepthViewsLib",
+        "tensorflowlite_java",
         "SettingsLibActivityEmbedding",
         "SettingsLibService",
         "aconfig_settings_flags_lib",
@@ -241,6 +242,8 @@ android_app {
         "settings-platform-compat-config",
     ],
     static_libs: ["Settings-core"],
+    // TensorFlow Lite on the CPU, for the depth subject's auto cut
+    jni_libs: ["libtensorflowlite_jni"],
     uses_libs: ["org.apache.http.legacy"],
     use_resource_processor: true,
     resource_dirs: [],
