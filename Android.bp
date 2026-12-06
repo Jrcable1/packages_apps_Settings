@@ -132,6 +132,7 @@ settings_android_library {
         "RRQsMotionLib",
         "RRWorkbenchLib",
         "RRIslandViewsLib",
+        "RRDepthViewsLib",
         "SettingsLibActivityEmbedding",
         "SettingsLibService",
         "aconfig_settings_flags_lib",
