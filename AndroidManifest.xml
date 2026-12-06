@@ -6475,6 +6475,11 @@
                   android:exported="false"
                   android:label="@string/remixer_clock_faces"
                   android:theme="@style/Theme.Settings.NoActionBar" />
+        <!-- Depth wallpaper: cut the lock screen photo's subject out -->
+        <activity android:name="com.resurrection.settings.depth.SubjectStudioActivity"
+                  android:exported="false"
+                  android:label="@string/depth_studio_title"
+                  android:theme="@style/Theme.Settings.NoActionBar" />
         <!-- Liquid Glass: drops of glass over the wallpaper to melt together -->
         <activity android:name="com.resurrection.settings.glass.GlassMeltActivity"
                   android:exported="false"
