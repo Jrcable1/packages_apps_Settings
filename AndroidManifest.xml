@@ -6475,11 +6475,19 @@
                   android:exported="false"
                   android:label="@string/remixer_clock_faces"
                   android:theme="@style/Theme.Settings.NoActionBar" />
-        <!-- Depth wallpaper: cut the lock screen photo's subject out -->
+        <!-- Depth wallpaper: cut the lock screen photo's subject out. Shared images need the
+             sharing app to be able to read them itself. -->
         <activity android:name="com.resurrection.settings.depth.SubjectStudioActivity"
-                  android:exported="false"
+                  android:exported="true"
                   android:label="@string/depth_studio_title"
-                  android:theme="@style/Theme.Settings.NoActionBar" />
+                  android:requireContentUriPermissionFromCaller="read"
+                  android:theme="@style/Theme.Settings.NoActionBar">
+            <intent-filter android:label="@string/depth_share_label">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
         <!-- Liquid Glass: drops of glass over the wallpaper to melt together -->
         <activity android:name="com.resurrection.settings.glass.GlassMeltActivity"
                   android:exported="false"
