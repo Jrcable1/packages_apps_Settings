@@ -6488,6 +6488,11 @@
                 <data android:mimeType="image/*" />
             </intent-filter>
         </activity>
+        <!-- Depth wallpaper: size and place the lock screen clock over the subject -->
+        <activity android:name="com.resurrection.settings.depth.DepthClockActivity"
+                  android:exported="false"
+                  android:label="@string/depth_adjust"
+                  android:theme="@style/Theme.Settings.NoActionBar" />
         <!-- Liquid Glass: drops of glass over the wallpaper to melt together -->
         <activity android:name="com.resurrection.settings.glass.GlassMeltActivity"
                   android:exported="false"
