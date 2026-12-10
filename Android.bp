@@ -130,6 +130,7 @@ settings_android_library {
         "RRWallpapers-res",
         "RRChargingViewsLib",
         "RRQsMotionLib",
+        "RRBackArrowLib",
         "RRWorkbenchLib",
         "RRIslandViewsLib",
         "RRDepthViewsLib",

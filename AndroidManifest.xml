@@ -6447,6 +6447,10 @@
                   android:exported="false"
                   android:label="@string/qs_motion_title"
                   android:theme="@style/Theme.Settings.NoActionBar" />
+        <activity android:name="com.resurrection.settings.backarrow.BackArrowActivity"
+                  android:exported="false"
+                  android:label="@string/back_arrow_title"
+                  android:theme="@style/Theme.Settings.NoActionBar" />
         <activity android:name="com.resurrection.settings.workbench.WorkbenchActivity"
                   android:exported="false"
                   android:label="@string/workbench_settings_title"
