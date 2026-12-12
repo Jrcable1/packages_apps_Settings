@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">ନକ୍ କୋଡ୍</string>
+    <string name="knock_code_create_header">ନକ୍ କୋଡ୍ ତିଆରି କରନ୍ତୁ</string>
+    <string name="knock_code_create_hint">ବର୍ଗ ଭିତରେ ଯେକୌଣସି ସ୍ଥାନରେ 4ରୁ 8ଥର ଟ୍ୟାପ କରନ୍ତୁ, ତା ପରେ ଜାରି ରଖନ୍ତୁ ଟ୍ୟାପ କରନ୍ତୁ।</string>
+    <string name="knock_code_confirm_header">ଆପଣଙ୍କ ନକ୍ କୋଡ୍ ନିଶ୍ଚିତ କରନ୍ତୁ</string>
+    <string name="knock_code_confirm_hint">ସମାନ କ୍ରମ ପୁଣି ଟ୍ୟାପ କରନ୍ତୁ।</string>
+    <string name="knock_code_mismatch">ଦୁଇଟି ନକ୍ କୋଡ୍ ମେଳ ଖାଉନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="knock_code_confirm_existing_header">ଆପଣଙ୍କ ନକ୍ କୋଡ୍ ନିଶ୍ଚିତ କରନ୍ତୁ</string>
+    <string name="knock_code_confirm_existing_details">ଆପଣଙ୍କ Knock Code ପ୍ରମାଣିତ କରେ ଯେ ଏହା ଆପଣ</string>
+    <string name="knock_code_wrong">ଭୁଲ ନକ୍ କୋଡ୍। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="knock_code_too_many_failed_attempts">"ବହୁତଗୁଡିଏ ଭୁଲ୍‌ ପ୍ରୟାସ। <xliff:g id="NUMBER">%d</xliff:g> ସେକେଣ୍ଡରେ ପୁନଃ ଚେଷ୍ଟା କରନ୍ତୁ।"</string>
+    <string name="knock_code_too_short">ଆପଣଙ୍କ ନକ୍ କୋଡ୍ ଅତିକମରେ <xliff:g id="count">%1$d</xliff:g> ଟ୍ୟାପ ହେବା ଆବଶ୍ୟକ।</string>
+    <string name="knock_code_continue">"ଜାରି ରଖନ୍ତୁ"</string>
+    <string name="knock_code_confirm_button">"ସୁନିଶ୍ଚିତ କରନ୍ତୁ"</string>
+    <string name="knock_code_grid_changed">ଗ୍ରିଡ ବଦଳିଗଲା। ନୂଆ ଗ୍ରିଡରେ ଆପଣଙ୍କ ନକ୍ କୋଡ୍ ତିଆରି କରନ୍ତୁ।</string>
+    <string name="knock_code_current_summary">ବର୍ତ୍ତମାନର ସ୍କ୍ରିନ ଲକ · %1$s, <xliff:g id="count">%2$d</xliff:g> ଟ୍ୟାପ</string>
+    <string name="knock_code_pad_description">ନକ୍ କୋଡ୍ ଟ୍ୟାପ ଅଞ୍ଚଳ</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> ଟ୍ୟାପ ଦିଆଗଲା</string>
+</resources>

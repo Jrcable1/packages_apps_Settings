@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Код стуком</string>
+    <string name="knock_code_create_header">Создать код стуком</string>
+    <string name="knock_code_create_hint">Нажмите в квадрате от 4 до 8 раз, затем нажмите «Продолжить».</string>
+    <string name="knock_code_confirm_header">Подтвердите код стуком</string>
+    <string name="knock_code_confirm_hint">Повторите ту же последовательность.</string>
+    <string name="knock_code_mismatch">Коды стуком не совпали. Попробуйте ещё раз.</string>
+    <string name="knock_code_confirm_existing_header">Подтвердите код стуком</string>
+    <string name="knock_code_confirm_existing_details">Код стуком подтверждает, что это вы</string>
+    <string name="knock_code_wrong">Неверный код стуком. Попробуйте ещё раз.</string>
+    <string name="knock_code_too_many_failed_attempts">"Слишком много неудачных попыток подряд. Повторите через <xliff:g id="NUMBER">%d</xliff:g> сек."</string>
+    <string name="knock_code_too_short">Код стуком должен содержать не менее <xliff:g id="count">%1$d</xliff:g> нажатий.</string>
+    <string name="knock_code_continue">"Продолжить"</string>
+    <string name="knock_code_confirm_button">"Подтвердить"</string>
+    <string name="knock_code_grid_changed">Сетка изменилась. Создайте код стуком на новой сетке.</string>
+    <string name="knock_code_current_summary">Текущая блокировка экрана · %1$s, <xliff:g id="count">%2$d</xliff:g> нажатий</string>
+    <string name="knock_code_pad_description">Область ввода кода стуком</string>
+    <string name="knock_code_taps">Введено нажатий: <xliff:g id="count" example="3">%1$d</xliff:g></string>
+</resources>

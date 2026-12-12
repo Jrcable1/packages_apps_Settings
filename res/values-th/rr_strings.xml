@@ -8,4 +8,17 @@
     <string name="gesture_wake">ปลุกเต็มรูปแบบ</string>
     <string name="doze_gesture_vibrate_summary">สั่นเมื่อเรียกใช้ท่าทางนี้</string>
     <string name="now_playing_summary">ระบุเพลงที่กำลังเล่นใกล้เคียง</string>
+    <string name="incall_vibration_category">ตัวเลือกการสั่นระหว่างสาย</string>
+    <string name="incall_vibrate_connect_title">สั่นเมื่อเชื่อมต่อ</string>
+    <string name="incall_vibrate_call_wait_title">สั่นขณะรอสาย</string>
+    <string name="incall_vibrate_disconnect_title">สั่นเมื่อตัดการเชื่อมต่อ</string>
+    <string name="incall_vibrate_connect_summary">เมื่อมีการรับสาย</string>
+    <string name="incall_vibrate_call_wait_summary">เมื่อมีสายเรียกเข้าอีกสายระหว่างการโทร</string>
+    <string name="incall_vibrate_disconnect_summary">เมื่อวางสาย</string>
+    <string name="game_space_title">พื้นที่เกม</string>
+    <string name="game_space_summary">เพิ่มประสบการณ์การเล่นเกมของคุณ</string>
+    <string name="app_volume">ระดับเสียงของแอป</string>
+    <string name="app_volume_title">ควบคุมระดับเสียงของแต่ละแอป</string>
+    <string name="app_volume_summary">แสดงปุ่มระดับเสียงของแต่ละแอปในกล่องปรับเสียง</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">ปลดล็อกอัตโนมัติเมื่อป้อน PIN ที่ถูกต้อง ความปลอดภัยต่ำกว่าการแตะ Enter เพื่อยืนยันเล็กน้อย</string>
 </resources>

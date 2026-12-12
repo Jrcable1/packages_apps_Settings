@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">നോക്ക് കോഡ്</string>
+    <string name="knock_code_create_header">നോക്ക് കോഡ് സൃഷ്ടിക്കുക</string>
+    <string name="knock_code_create_hint">ചതുരത്തിനുള്ളിൽ എവിടെയെങ്കിലും 4 മുതൽ 8 വരെ തവണ ടാപ്പ് ചെയ്ത്, തുടരുക അമർത്തുക.</string>
+    <string name="knock_code_confirm_header">നോക്ക് കോഡ് സ്ഥിരീകരിക്കുക</string>
+    <string name="knock_code_confirm_hint">അതേ ക്രമം വീണ്ടും ടാപ്പ് ചെയ്യുക.</string>
+    <string name="knock_code_mismatch">രണ്ട് നോക്ക് കോഡുകളും ഒന്നാകുന്നില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="knock_code_confirm_existing_header">നോക്ക് കോഡ് സ്ഥിരീകരിക്കുക</string>
+    <string name="knock_code_confirm_existing_details">നിങ്ങളുടെ നോക്ക് കോഡ് നിങ്ങളാണെന്ന് ഉറപ്പാക്കുന്നു</string>
+    <string name="knock_code_wrong">നോക്ക് കോഡ് തെറ്റാണ്. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="knock_code_too_many_failed_attempts">"നിരവധി തെറ്റായ ശ്രമങ്ങൾ. <xliff:g id="NUMBER">%d</xliff:g> നിമിഷത്തിനുള്ളിൽ വീണ്ടും ശ്രമിക്കുക."</string>
+    <string name="knock_code_too_short">നോക്ക് കോഡിന് കുറഞ്ഞത് <xliff:g id="count">%1$d</xliff:g> ടാപ്പുകൾ വേണം.</string>
+    <string name="knock_code_continue">"തുടരുക"</string>
+    <string name="knock_code_confirm_button">"സ്ഥിരീകരിക്കുക"</string>
+    <string name="knock_code_grid_changed">ഗ്രിഡ് മാറി. പുതിയ ഗ്രിഡിൽ നോക്ക് കോഡ് സൃഷ്ടിക്കുക.</string>
+    <string name="knock_code_current_summary">നിലവിലെ സ്ക്രീൻ ലോക്ക് · %1$s, <xliff:g id="count">%2$d</xliff:g> ടാപ്പുകൾ</string>
+    <string name="knock_code_pad_description">നോക്ക് കോഡ് ടാപ്പ് ഏരിയ</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> ടാപ്പുകൾ നൽകി</string>
+</resources>

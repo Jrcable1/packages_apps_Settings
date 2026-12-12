@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Kodi i trokitjes</string>
+    <string name="knock_code_create_header">Krijo një Knock Code</string>
+    <string name="knock_code_create_hint">Prek 4 deri në 8 herë kudo në katror, pastaj prek Vazhdo.</string>
+    <string name="knock_code_confirm_header">Konfirmo Knock Code-in tënd</string>
+    <string name="knock_code_confirm_hint">Prek të njëjtën sekuencë përsëri.</string>
+    <string name="knock_code_mismatch">Dy kodet e trokitjes nuk përputhen. Provo përsëri.</string>
+    <string name="knock_code_confirm_existing_header">Konfirmo Knock Code-in tënd</string>
+    <string name="knock_code_confirm_existing_details">Kodi yt i trokitjes verifikon që je ti</string>
+    <string name="knock_code_wrong">Kodi i trokitjes është i gabuar. Provo përsëri.</string>
+    <string name="knock_code_too_many_failed_attempts">"Shumë tentativa të pasakta. Provo sërish brenda <xliff:g id="NUMBER">%d</xliff:g> sekondash."</string>
+    <string name="knock_code_too_short">Kodi i trokitjes duhet të ketë të paktën <xliff:g id="count">%1$d</xliff:g> prekje.</string>
+    <string name="knock_code_continue">"Vazhdo"</string>
+    <string name="knock_code_confirm_button">"Konfirmo"</string>
+    <string name="knock_code_grid_changed">Rrjeta u ndryshua. Krijo Knock Code-in tënd në rrjetën e re.</string>
+    <string name="knock_code_current_summary">Kyçja aktuale e ekranit · %1$s, <xliff:g id="count">%2$d</xliff:g> prekje</string>
+    <string name="knock_code_pad_description">Zona e prekjes së kodit të trokitjes</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> prekje të futura</string>
+</resources>

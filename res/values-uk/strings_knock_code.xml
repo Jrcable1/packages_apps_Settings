@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Код стуком</string>
+    <string name="knock_code_create_header">Створіть код стуком</string>
+    <string name="knock_code_create_hint">Торкніться в квадраті від 4 до 8 разів, потім натисніть «Продовжити».</string>
+    <string name="knock_code_confirm_header">Підтвердьте код стуком</string>
+    <string name="knock_code_confirm_hint">Повторіть ту саму послідовність.</string>
+    <string name="knock_code_mismatch">Два коди стуком не збігаються. Спробуйте ще раз.</string>
+    <string name="knock_code_confirm_existing_header">Підтвердьте код стуком</string>
+    <string name="knock_code_confirm_existing_details">Ваш код стуком підтверджує, що це ви</string>
+    <string name="knock_code_wrong">Неправильний код стуком. Спробуйте ще раз.</string>
+    <string name="knock_code_too_many_failed_attempts">"Забагато невдалих спроб. Повторіть через <xliff:g id="NUMBER">%d</xliff:g> с."</string>
+    <string name="knock_code_too_short">Код стуком має містити щонайменше <xliff:g id="count">%1$d</xliff:g> натискань.</string>
+    <string name="knock_code_continue">"Продовжити"</string>
+    <string name="knock_code_confirm_button">"Підтвердити"</string>
+    <string name="knock_code_grid_changed">Сітку змінено. Створіть код стуком на новій сітці.</string>
+    <string name="knock_code_current_summary">Поточне блокування екрана · %1$s, натискань: <xliff:g id="count">%2$d</xliff:g></string>
+    <string name="knock_code_pad_description">Зона для введення коду стуком</string>
+    <string name="knock_code_taps">Введено натискань: <xliff:g id="count" example="3">%1$d</xliff:g></string>
+</resources>

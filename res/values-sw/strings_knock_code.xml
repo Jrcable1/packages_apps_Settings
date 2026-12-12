@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Msimbo wa kugonga</string>
+    <string name="knock_code_create_header">Unda msimbo wa kugonga</string>
+    <string name="knock_code_create_hint">Gusa mara 4 hadi 8 popote kwenye mraba, kisha gusa Endelea.</string>
+    <string name="knock_code_confirm_header">Thibitisha msimbo wako wa kugonga</string>
+    <string name="knock_code_confirm_hint">Gusa mfuatano uleule tena.</string>
+    <string name="knock_code_mismatch">Misimbo miwili ya kugonga haifanani. Jaribu tena.</string>
+    <string name="knock_code_confirm_existing_header">Thibitisha msimbo wako wa kugonga</string>
+    <string name="knock_code_confirm_existing_details">Msimbo wako wa kugonga unathibitisha kuwa ni wewe</string>
+    <string name="knock_code_wrong">Msimbo wa Knock si sahihi. Jaribu tena.</string>
+    <string name="knock_code_too_many_failed_attempts">"Majaribio mengi mno yasiyo sahihi. Jaribu tena baada ya sekunde <xliff:g id="NUMBER">%d</xliff:g>."</string>
+    <string name="knock_code_too_short">Msimbo wako wa kugonga lazima uwe na angalau migongo <xliff:g id="count">%1$d</xliff:g>.</string>
+    <string name="knock_code_continue">"Endelea"</string>
+    <string name="knock_code_confirm_button">"Thibitisha"</string>
+    <string name="knock_code_grid_changed">Gridi imebadilika. Unda msimbo wako wa kugonga kwenye gridi mpya.</string>
+    <string name="knock_code_current_summary">Kufunga skrini ya sasa · %1$s, migongo <xliff:g id="count">%2$d</xliff:g></string>
+    <string name="knock_code_pad_description">Eneo la kugusa la Msimbo wa Knock</string>
+    <string name="knock_code_taps">Migongo <xliff:g id="count" example="3">%1$d</xliff:g> imeingizwa</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Gumawa ng Knock Code</string>
+    <string name="knock_code_create_hint">I-tap ng 4 hanggang 8 beses kahit saan sa parisukat, saka i-tap ang Magpatuloy.</string>
+    <string name="knock_code_confirm_header">Kumpirmahin ang iyong Knock Code</string>
+    <string name="knock_code_confirm_hint">I-tap ulit ang parehong sequence.</string>
+    <string name="knock_code_mismatch">Hindi nagtugma ang dalawang Knock Code. Subukan ulit.</string>
+    <string name="knock_code_confirm_existing_header">Kumpirmahin ang iyong Knock Code</string>
+    <string name="knock_code_confirm_existing_details">Pinatutunayan ng iyong Knock Code na ikaw ito</string>
+    <string name="knock_code_wrong">Mali ang Knock Code. Subukan ulit.</string>
+    <string name="knock_code_too_many_failed_attempts">"Masyadong maraming maling pagsubok. Subukang muli sa loob ng <xliff:g id="NUMBER">%d</xliff:g> (na) segundo."</string>
+    <string name="knock_code_too_short">Dapat hindi bababa sa <xliff:g id="count">%1$d</xliff:g> na tap ang iyong Knock Code.</string>
+    <string name="knock_code_continue">"Magpatuloy"</string>
+    <string name="knock_code_confirm_button">"Kumpirmahin"</string>
+    <string name="knock_code_grid_changed">Nagbago ang grid. Gumawa ng iyong Knock Code sa bagong grid.</string>
+    <string name="knock_code_current_summary">Kasalukuyang screen lock · %1$s, <xliff:g id="count">%2$d</xliff:g> na tap</string>
+    <string name="knock_code_pad_description">Lugar ng pag-tap ng Knock Code</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> na tap ang nailagay</string>
+</resources>

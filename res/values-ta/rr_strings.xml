@@ -8,4 +8,17 @@
     <string name="gesture_wake">முழுமையாக எழுப்பு</string>
     <string name="doze_gesture_vibrate_summary">இந்தச் சைகை பயன்படுத்தப்படும்போது அதிர்வு</string>
     <string name="now_playing_summary">அருகில் இசைக்கப்படும் பாடல்களை அடையாளம் காண்</string>
+    <string name="incall_vibration_category">அழைப்பு அதிர்வு விருப்பங்கள்</string>
+    <string name="incall_vibrate_connect_title">இணைப்பில் அதிர்வுறு</string>
+    <string name="incall_vibrate_call_wait_title">அழைப்புக் காத்திருப்பில் அதிர்வுறு</string>
+    <string name="incall_vibrate_disconnect_title">துண்டிக்கும்போது அதிர்வு</string>
+    <string name="incall_vibrate_connect_summary">அழைப்பு ஏற்கப்படும்போது</string>
+    <string name="incall_vibrate_call_wait_summary">அழைப்பின்போது வேறொரு அழைப்பு வரும்போது</string>
+    <string name="incall_vibrate_disconnect_summary">அழைப்பு துண்டிக்கப்படும்போது</string>
+    <string name="game_space_title">கேமிங் இடம்</string>
+    <string name="game_space_summary">உங்கள் கேமிங் அனுபவத்தை மேம்படுத்தவும்</string>
+    <string name="app_volume">பயன்பாட்டின் அளவு</string>
+    <string name="app_volume_title">ஒவ்வொரு பயன்பாட்டிற்கும் ஒலியளவு கட்டுப்பாடு</string>
+    <string name="app_volume_summary">வால்யூம் உரையாடலில் ஒவ்வொரு ஆப்ஸ் வால்யூம் பட்டனைக் காட்டு</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">சரியான பின்னை உள்ளீடு செய்தால் தானாகவே திறக்கவும். உறுதிசெய்ய Enter ஐத் தட்டுவதை விட இது சற்று குறைவான பாதுகாப்பானது.</string>
 </resources>

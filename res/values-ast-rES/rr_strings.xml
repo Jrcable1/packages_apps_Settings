@@ -2,4 +2,5 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="doze_gesture_vibrate_title">Rempuesta háptica</string>
     <string name="now_playing_title">En reproducción</string>
+    <string name="incall_vibrate_call_wait_title">Vibrar cuando heba llamaes n\'espera</string>
 </resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Knock Code બનાવો</string>
+    <string name="knock_code_create_hint">ચોરસમાં ગમે ત્યાં 4 થી 8 વાર ટૅપ કરો, પછી આગળ વધો ટૅપ કરો.</string>
+    <string name="knock_code_confirm_header">તમારો Knock Code ફરી દાખલ કરો</string>
+    <string name="knock_code_confirm_hint">એ જ ક્રમ ફરી ટૅપ કરો.</string>
+    <string name="knock_code_mismatch">બે Knock Code મેળ ખાતા નથી. ફરી પ્રયાસ કરો.</string>
+    <string name="knock_code_confirm_existing_header">તમારો Knock Code ફરી દાખલ કરો</string>
+    <string name="knock_code_confirm_existing_details">તમારો Knock Code સાબિત કરે છે કે તમે જ છો</string>
+    <string name="knock_code_wrong">ખોટો Knock Code. ફરી પ્રયાસ કરો.</string>
+    <string name="knock_code_too_many_failed_attempts">"ઘણા બધા ખોટા પ્રયત્નો. <xliff:g id="NUMBER">%d</xliff:g> સેકંડમાં ફરી પ્રયાસ કરો."</string>
+    <string name="knock_code_too_short">તમારો Knock Code ઓછામાં ઓછા <xliff:g id="count">%1$d</xliff:g> ટૅપનો હોવો જોઈએ.</string>
+    <string name="knock_code_continue">"ચાલુ રાખો"</string>
+    <string name="knock_code_confirm_button">"કન્ફર્મ કરો"</string>
+    <string name="knock_code_grid_changed">ગ્રિડ બદલાયો. નવા ગ્રિડ પર તમારો Knock Code બનાવો.</string>
+    <string name="knock_code_current_summary">હાલનો સ્ક્રીન લૉક · %1$s, <xliff:g id="count">%2$d</xliff:g> ટૅપ</string>
+    <string name="knock_code_pad_description">Knock Code ટૅપ વિસ્તાર</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> ટૅપ દાખલ થયા</string>
+</resources>

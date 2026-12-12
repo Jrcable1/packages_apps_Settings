@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Knock Code жасау</string>
+    <string name="knock_code_create_hint">Шаршының ішінде кез келген жерді 4-тен 8-ге дейін рет түртіңіз, содан кейін Жалғастыру түймесін басыңыз.</string>
+    <string name="knock_code_confirm_header">Knock Code кодын растаңыз</string>
+    <string name="knock_code_confirm_hint">Дәл осы тізбекті қайта түртіңіз.</string>
+    <string name="knock_code_mismatch">Екі Knock Code коды сәйкес келмеді. Қайтадан көріңіз.</string>
+    <string name="knock_code_confirm_existing_header">Knock Code кодын растаңыз</string>
+    <string name="knock_code_confirm_existing_details">Knock Code коды сіздің екеніңізді растайды</string>
+    <string name="knock_code_wrong">Knock Code коды қате. Қайтадан көріңіз.</string>
+    <string name="knock_code_too_many_failed_attempts">"Тым көп қате талпыныстар. <xliff:g id="NUMBER">%d</xliff:g> секундта әрекетті қайталаңыз."</string>
+    <string name="knock_code_too_short">Knock Code коды кемінде <xliff:g id="count">%1$d</xliff:g> рет түртуден тұруы керек.</string>
+    <string name="knock_code_continue">"Жалғастыру"</string>
+    <string name="knock_code_confirm_button">"Растау"</string>
+    <string name="knock_code_grid_changed">Тор өзгерді. Жаңа торда Knock Code кодын жасаңыз.</string>
+    <string name="knock_code_current_summary">Қазіргі экран құлпы · %1$s, <xliff:g id="count">%2$d</xliff:g> түрту</string>
+    <string name="knock_code_pad_description">Knock Code түрту аймағы</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> түрту енгізілді</string>
+</resources>

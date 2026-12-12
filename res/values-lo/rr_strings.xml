@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">ສັ່ນເມື່ອໃຊ້ທ່າທາງນີ້</string>
     <string name="now_playing_title">ກຳລັງຫຼິ້ນ</string>
     <string name="now_playing_summary">ຈຳແນກເພງທີ່ກຳລັງຫຼິ້ນໃກ້ຄຽງ</string>
+    <string name="incall_vibration_category">ຕົວເລືອກການສັ່ນໃນສາຍ</string>
+    <string name="incall_vibrate_connect_title">ສັ່ນເມື່ອເຊື່ອມຕໍ່</string>
+    <string name="incall_vibrate_call_wait_title">ສັ່ນເມື່ອມີສາຍລໍຖ້າ</string>
+    <string name="incall_vibrate_disconnect_title">ສັ່ນເມື່ອຕັດການເຊື່ອມຕໍ່</string>
+    <string name="incall_vibrate_connect_summary">ເມື່ອຮັບສາຍ</string>
+    <string name="incall_vibrate_call_wait_summary">ເມື່ອມີສາຍເຂົ້າອີກຂະນະກຳລັງໂທຢູ່</string>
+    <string name="incall_vibrate_disconnect_summary">ເມື່ອວາງສາຍ</string>
+    <string name="game_space_title">ພື້ນທີ່ເກມ</string>
+    <string name="game_space_summary">ເພີ່ມປະສົບການການຫຼິ້ນເກມຂອງທ່ານ</string>
+    <string name="app_volume">ສຽງແອັບ</string>
+    <string name="app_volume_title">ຄວບຄຸມສຽງແຕ່ລະແອັບ</string>
+    <string name="app_volume_summary">ສະແດງປຸ່ມສຽງແຕ່ລະແອັບໃນໜ້າຕ່າງປັບສຽງ</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">ປົດລັອກອັດຕະໂນມັດເມື່ອປ້ອນ PIN ທີ່ຖືກຕ້ອງ. ອັນນີ້ປອດໄພໜ້ອຍກວ່າການແຕະ Enter ເພື່ອຢືນຢັນເລັກໜ້ອຍ.</string>
 </resources>

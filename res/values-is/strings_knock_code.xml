@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Bankakóði</string>
+    <string name="knock_code_create_header">Búa til bankakóða</string>
+    <string name="knock_code_create_hint">Pikkaðu 4 til 8 sinnum hvar sem er í reitnum og pikkaðu síðan á Áfram.</string>
+    <string name="knock_code_confirm_header">Staðfestu bankakóðann þinn</string>
+    <string name="knock_code_confirm_hint">Pikkaðu á sömu röðina aftur.</string>
+    <string name="knock_code_mismatch">Bankakóðarnir pössuðu ekki saman. Reyndu aftur.</string>
+    <string name="knock_code_confirm_existing_header">Staðfestu bankakóðann þinn</string>
+    <string name="knock_code_confirm_existing_details">Bankakóðinn þinn staðfestir að það sért þú</string>
+    <string name="knock_code_wrong">Rangur bankakóði. Reyndu aftur.</string>
+    <string name="knock_code_too_many_failed_attempts">"Of margar misheppnaðar tilraunir. Reyndu aftur eftir <xliff:g id="NUMBER">%d</xliff:g> sekúndur."</string>
+    <string name="knock_code_too_short">Bankakóðinn þinn verður að vera að minnsta kosti <xliff:g id="count">%1$d</xliff:g> pikkanir.</string>
+    <string name="knock_code_continue">"Áfram"</string>
+    <string name="knock_code_confirm_button">"Staðfesta"</string>
+    <string name="knock_code_grid_changed">Ristin breyttist. Búðu til bankakóðann þinn á nýju ristinni.</string>
+    <string name="knock_code_current_summary">Núverandi skjálás · %1$s, <xliff:g id="count">%2$d</xliff:g> pikkanir</string>
+    <string name="knock_code_pad_description">Svæði fyrir bankakóða</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> pikkanir skráðar</string>
+</resources>

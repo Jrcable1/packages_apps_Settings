@@ -4,4 +4,17 @@
     <string name="now_playing_title">"聽聲辨曲"</string>
     <string name="doze_gesture_vibrate_summary">觸發此手勢時振動</string>
     <string name="now_playing_summary">識別附近播放的歌曲</string>
+    <string name="incall_vibration_category">通話震動選項</string>
+    <string name="incall_vibrate_connect_title">接通時震動</string>
+    <string name="incall_vibrate_call_wait_title">來電等待時震動</string>
+    <string name="incall_vibrate_disconnect_title">掛斷時震動</string>
+    <string name="incall_vibrate_connect_summary">接聽電話時</string>
+    <string name="incall_vibrate_call_wait_summary">通話期間有其他來電時</string>
+    <string name="incall_vibrate_disconnect_summary">結束通話電話時</string>
+    <string name="game_space_title">遊戲空間</string>
+    <string name="game_space_summary">增強你的遊戲體驗</string>
+    <string name="app_volume">應用程式音量</string>
+    <string name="app_volume_title">個別應用程式音量</string>
+    <string name="app_volume_summary">在音量面板將應用程式的音量分別顯示</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">當您輸入正確的 PIN 碼時自動解鎖。安全性會略低於點擊確認按鈕進行密碼確認。</string>
 </resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">បង្កើត Knock Code</string>
+    <string name="knock_code_create_hint">ចុច ៤ ដល់ ៨ ដងនៅកន្លែងណាក៏បាននៅក្នុងការ៉េ បន្ទាប់មកចុចបន្ត។</string>
+    <string name="knock_code_confirm_header">បញ្ជាក់ Knock Code របស់អ្នក</string>
+    <string name="knock_code_confirm_hint">ចុចលំដាប់ដដែលម្តងទៀត។</string>
+    <string name="knock_code_mismatch">Knock Code ទាំងពីរមិនដូចគ្នាទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="knock_code_confirm_existing_header">បញ្ជាក់ Knock Code របស់អ្នក</string>
+    <string name="knock_code_confirm_existing_details">Knock Code របស់អ្នកបញ្ជាក់ថាជាអ្នកពិតប្រាកដ</string>
+    <string name="knock_code_wrong">លំនាំ Knock Code មិនត្រឹមត្រូវ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="knock_code_too_many_failed_attempts">"ការព្យាយាមចូលខុសច្រើនពេក។ សូមព្យាយាមម្តងទៀតក្នុងពេល <xliff:g id="NUMBER">%d</xliff:g> វិនាទី។"</string>
+    <string name="knock_code_too_short">Knock Code របស់អ្នកត្រូវមានយ៉ាងហោចណាស់ <xliff:g id="count">%1$d</xliff:g> ការចុច។</string>
+    <string name="knock_code_continue">"បន្ត"</string>
+    <string name="knock_code_confirm_button">"បញ្ជាក់"</string>
+    <string name="knock_code_grid_changed">ក្រឡាចងចាប់បានផ្លាស់ប្តូរ។ សូមបង្កើត Knock Code របស់អ្នកនៅលើក្រឡាថ្មី។</string>
+    <string name="knock_code_current_summary">ការចាក់សោអេក្រង់បច្ចុប្បន្ន · %1$s, ការចុច <xliff:g id="count">%2$d</xliff:g></string>
+    <string name="knock_code_pad_description">តំបន់ចុច Knock Code</string>
+    <string name="knock_code_taps">បានបញ្ចូលការចុច <xliff:g id="count" example="3">%1$d</xliff:g></string>
+</resources>

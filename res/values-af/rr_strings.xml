@@ -8,4 +8,17 @@
     <string name="gesture_wake">Ontwaak volledig</string>
     <string name="doze_gesture_vibrate_summary">Vibreer wanneer hierdie gebaar geaktiveer word</string>
     <string name="now_playing_summary">Identifiseer liedjies wat naby speel</string>
+    <string name="incall_vibration_category">Vibrasie-opsies tydens oproep</string>
+    <string name="incall_vibrate_connect_title">Vibreer by koppeling</string>
+    <string name="incall_vibrate_call_wait_title">Vibreer by oproepwag</string>
+    <string name="incall_vibrate_disconnect_title">Vibreer by ontkoppeling</string>
+    <string name="incall_vibrate_connect_summary">Wanneer \'n oproep beantwoord word</string>
+    <string name="incall_vibrate_call_wait_summary">Wanneer \'n ander oproep tydens \'n oproep inkom</string>
+    <string name="incall_vibrate_disconnect_summary">Wanneer \'n oproep beëindig word</string>
+    <string name="game_space_title">Speelruimte</string>
+    <string name="game_space_summary">Verbeter jou speelervaring</string>
+    <string name="app_volume">Programvolume</string>
+    <string name="app_volume_title">Volumebeheer per program</string>
+    <string name="app_volume_summary">Wys knoppie vir volume per program in die volumevenster</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Ontsluit outomaties as jy \'n korrekte PIN invoer. Dit is effens minder veilig as om Enter te tik om te bevestig.</string>
 </resources>

@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_title">Сезгич пикир</string>
     <string name="doze_gesture_vibrate_summary">Бул жаңсоо иштетилгенде титирөө</string>
     <string name="now_playing_summary">Жакын жерде ойнотулуп жаткан ырларды аныктоо</string>
+    <string name="incall_vibration_category">Чалуу учурундагы дирилдөө параметрлери</string>
+    <string name="incall_vibrate_connect_title">Туташканда дирилдесин</string>
+    <string name="incall_vibrate_call_wait_title">Чалуу күтүп турганда дирилдөө</string>
+    <string name="incall_vibrate_disconnect_title">Ажыратылганда дирилдесин</string>
+    <string name="incall_vibrate_connect_summary">Чалуу кабыл алынганда</string>
+    <string name="incall_vibrate_call_wait_summary">Чалуу учурунда дагы чалуу келгенде</string>
+    <string name="incall_vibrate_disconnect_summary">Чалуу үзүлгөндө</string>
+    <string name="game_space_title">Оюн мейкиндиги</string>
+    <string name="game_space_summary">Оюндан ырахат алууну жакшыртыңыз</string>
+    <string name="app_volume">Колдонмонун үнү</string>
+    <string name="app_volume_title">Колдонмонун үнүн башкаруу</string>
+    <string name="app_volume_summary">Үн диалогуна колдонмонун үнүн башкаруу баскычын көрсөтүү</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Туура PIN киргизсеңиз, автоматтык түрдө ачылат. Бул Enter басуудан бир аз азыраак коопсуз.</string>
 </resources>

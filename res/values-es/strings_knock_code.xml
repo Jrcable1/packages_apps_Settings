@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Código de golpes</string>
+    <string name="knock_code_create_header">Crear un código de toque</string>
+    <string name="knock_code_create_hint">Toca de 4 a 8 veces en cualquier parte del cuadrado y luego toca Continuar.</string>
+    <string name="knock_code_confirm_header">Confirma tu código de golpes</string>
+    <string name="knock_code_confirm_hint">Repite la misma secuencia.</string>
+    <string name="knock_code_mismatch">Los dos códigos de golpes no coinciden. Inténtalo de nuevo.</string>
+    <string name="knock_code_confirm_existing_header">Confirma tu código de golpes</string>
+    <string name="knock_code_confirm_existing_details">Tu código de golpes verifica que eres tú</string>
+    <string name="knock_code_wrong">Código de golpes incorrecto. Inténtalo de nuevo.</string>
+    <string name="knock_code_too_many_failed_attempts">"Demasiados intentos fallidos. Vuelve a intentarlo en <xliff:g id="NUMBER">%d</xliff:g> segundos."</string>
+    <string name="knock_code_too_short">Tu código de golpes debe tener al menos <xliff:g id="count">%1$d</xliff:g> toques.</string>
+    <string name="knock_code_continue">"Continuar"</string>
+    <string name="knock_code_confirm_button">"Confirmar"</string>
+    <string name="knock_code_grid_changed">La cuadrícula ha cambiado. Crea tu código de toque en la nueva cuadrícula.</string>
+    <string name="knock_code_current_summary">Bloqueo de pantalla actual · %1$s, <xliff:g id="count">%2$d</xliff:g> toques</string>
+    <string name="knock_code_pad_description">Área de toque del código de golpes</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> toques introducidos</string>
+</resources>

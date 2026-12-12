@@ -8,4 +8,17 @@
     <string name="gesture_wake">Acender por completo</string>
     <string name="doze_gesture_vibrate_summary">Vibrar ao activar este xesto</string>
     <string name="now_playing_summary">Identificar canción que soa preto</string>
+    <string name="incall_vibration_category">Opcións de vibración durante as chamadas</string>
+    <string name="incall_vibrate_connect_title">Vibrar ao conectar</string>
+    <string name="incall_vibrate_call_wait_title">Vibrar cando haxa unha chamada en espera</string>
+    <string name="incall_vibrate_disconnect_title">Vibrar ao desconectar</string>
+    <string name="incall_vibrate_connect_summary">Cando se atende unha chamada</string>
+    <string name="incall_vibrate_call_wait_summary">Cando entra outra chamada durante unha chamada</string>
+    <string name="incall_vibrate_disconnect_summary">Cando se colga unha chamada</string>
+    <string name="game_space_title">Espazo de xogo</string>
+    <string name="game_space_summary">Mellora a túa experiencia de xogo</string>
+    <string name="app_volume">Volume da aplicación</string>
+    <string name="app_volume_title">Control de volume por aplicación</string>
+    <string name="app_volume_summary">Mostrar o botón de volume por aplicación no diálogo de volume</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Desbloquear automaticamente se introduces un PIN correcto. Isto é un pouco menos seguro que tocar Intro para confirmar.</string>
 </resources>

@@ -8,4 +8,17 @@
     <string name="gesture_wake">Zgjo plotësisht</string>
     <string name="doze_gesture_vibrate_summary">Vibro kur thirret ky gjest</string>
     <string name="now_playing_summary">Identifiko këngët që luhen afër</string>
+    <string name="incall_vibration_category">Opsionet e dridhjeve gjatë thirrjes</string>
+    <string name="incall_vibrate_connect_title">Dridhja gjatë lidhjes</string>
+    <string name="incall_vibrate_call_wait_title">Dridhu kur thirrja vihet në pritje</string>
+    <string name="incall_vibrate_disconnect_title">Dridhja gjatë shkëputjes</string>
+    <string name="incall_vibrate_connect_summary">Kur merret një thirrje</string>
+    <string name="incall_vibrate_call_wait_summary">Kur hyn një thirrje tjetër gjatë një thirrjeje</string>
+    <string name="incall_vibrate_disconnect_summary">Kur thirrja mbyllet</string>
+    <string name="game_space_title">Hapësira e lojërave</string>
+    <string name="game_space_summary">Përmirëso përvojën tënde të lojërave</string>
+    <string name="app_volume">Vëllimi i aplikacionit</string>
+    <string name="app_volume_title">Kontrolli i volumit për aplikacion</string>
+    <string name="app_volume_summary">Shfaq butonin e volumit për aplikacion në dialogun e volumit</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Zhblloko automatikisht nëse fut një PIN të saktë. Kjo është paksa më pak e sigurt sesa shtypja Enter për të konfirmuar.</string>
 </resources>

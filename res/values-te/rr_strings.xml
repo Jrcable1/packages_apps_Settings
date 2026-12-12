@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">ఈ సైగ ప్రేరేపించబడినప్పుడు వైబ్రేట్ చేయండి</string>
     <string name="now_playing_title">ప్రస్తుతం ప్లే అవుతోంది</string>
     <string name="now_playing_summary">సమీపంలో ప్లే అవుతున్న పాటలను గుర్తించండి</string>
+    <string name="incall_vibration_category">కాల్ సమయంలో వైబ్రేషన్ ఎంపికలు</string>
+    <string name="incall_vibrate_connect_title">కనెక్ట్ అయినప్పుడు వైబ్రేట్ చేయండి</string>
+    <string name="incall_vibrate_call_wait_title">కాల్ వెయిటింగ్ సమయంలో వైబ్రేట్ చేయండి</string>
+    <string name="incall_vibrate_disconnect_title">డిస్కనెక్ట్ అయినప్పుడు వైబ్రేట్ చేయండి</string>
+    <string name="incall_vibrate_connect_summary">కాల్ తీసుకున్నప్పుడు</string>
+    <string name="incall_vibrate_call_wait_summary">కాల్‌లో ఉన్నప్పుడు మరో కాల్ వచ్చినప్పుడు</string>
+    <string name="incall_vibrate_disconnect_summary">కాల్ ముగించినప్పుడు</string>
+    <string name="game_space_title">గేమ్ స్పేస్</string>
+    <string name="game_space_summary">మీ గేమింగ్ అనుభవాన్ని మెరుగుపరచుకోండి</string>
+    <string name="app_volume">యాప్ వాల్యూమ్</string>
+    <string name="app_volume_title">యాప్ వారీగా వాల్యూమ్ నియంత్రణ</string>
+    <string name="app_volume_summary">వాల్యూమ్ డైలాగ్‌లో యాప్ వారీగా వాల్యూమ్ బటన్ చూపండి</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">సరైన PINని నమోదు చేస్తే ఆటోమేటిక్‌గా అన్‌లాక్ అవుతుంది. ఎంటర్ నొక్కి నిర్ధారించడం కంటే ఇది కొంచెం తక్కువ సురక్షితం.</string>
 </resources>

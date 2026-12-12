@@ -7,4 +7,16 @@
     <string name="doze_gesture_vibrate_title">Vibrar ao tocar</string>
     <string name="now_playing_title">"A tocar"</string>
     <string name="now_playing_summary">Identificar músicas a tocar por perto</string>
+    <string name="incall_vibration_category">Opções de vibração durante a chamada</string>
+    <string name="incall_vibrate_connect_title">Vibrar ao ligar</string>
+    <string name="incall_vibrate_call_wait_title">Vibrar com chamada em espera</string>
+    <string name="incall_vibrate_disconnect_title">Vibrar ao desligar</string>
+    <string name="incall_vibrate_connect_summary">Quando uma chamada é atendida</string>
+    <string name="incall_vibrate_call_wait_summary">Quando outra chamada chega durante uma chamada</string>
+    <string name="incall_vibrate_disconnect_summary">Quando uma chamada é encerrada</string>
+    <string name="game_space_title">Espaço de jogo</string>
+    <string name="app_volume">Volume por app</string>
+    <string name="app_volume_title">Controlo de volume por app</string>
+    <string name="app_volume_summary">Mostrar botão de volume por app na caixa de diálogo de volume</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Desbloquear automaticamente se inserir um PIN correto. Isto é um pouco menos seguro do que confirmar manualmente.</string>
 </resources>

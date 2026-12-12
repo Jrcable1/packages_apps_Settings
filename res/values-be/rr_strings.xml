@@ -8,4 +8,17 @@
     <string name="gesture_wake">Поўнае пробуджэнне</string>
     <string name="doze_gesture_vibrate_summary">Вібраваць пры выкананні гэтага жэста</string>
     <string name="now_playing_summary">Распазнаваць песні, якія іграюць побач</string>
+    <string name="incall_vibration_category">Параметры вібрацыі пры выкліку</string>
+    <string name="incall_vibrate_connect_title">Вібрацыя пры падлучэнні</string>
+    <string name="incall_vibrate_call_wait_title">Вібрацыя падчас чакання выкліку</string>
+    <string name="incall_vibrate_disconnect_title">Вібрацыя пры раз\'яднанні</string>
+    <string name="incall_vibrate_connect_summary">Калі адказалі на выклік</string>
+    <string name="incall_vibrate_call_wait_summary">Калі падчас размовы прыходзіць іншы выклік</string>
+    <string name="incall_vibrate_disconnect_summary">Калі выклік завершаны</string>
+    <string name="game_space_title">Прастора для гульняў</string>
+    <string name="game_space_summary">Палепшыце ўражанні ад гульняў</string>
+    <string name="app_volume">Гучнасць праграм</string>
+    <string name="app_volume_title">Гучнасць для кожнай праграмы</string>
+    <string name="app_volume_summary">Кнопка гучнасці для кожнай праграмы ў дыялогавым акне гучнасці</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Разблакаваць аўтаматычна, калі ўведзены правільны PIN-код. Гэта менш бяспечна, чым націск кнопкі пацверджання.</string>
 </resources>

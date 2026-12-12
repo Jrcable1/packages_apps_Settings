@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Codice a tocchi</string>
+    <string name="knock_code_create_header">Crea un codice a tocchi</string>
+    <string name="knock_code_create_hint">Tocca da 4 a 8 volte in qualsiasi punto del riquadro, poi tocca Continua.</string>
+    <string name="knock_code_confirm_header">Conferma il tuo codice a tocchi</string>
+    <string name="knock_code_confirm_hint">Ripeti la stessa sequenza.</string>
+    <string name="knock_code_mismatch">I due codici a tocchi non corrispondono. Riprova.</string>
+    <string name="knock_code_confirm_existing_header">Conferma il tuo codice a tocchi</string>
+    <string name="knock_code_confirm_existing_details">Il tuo codice a tocchi conferma che sei tu</string>
+    <string name="knock_code_wrong">Codice a tocchi errato. Riprova.</string>
+    <string name="knock_code_too_many_failed_attempts">"Troppi tentativi errati. Riprova fra <xliff:g id="NUMBER">%d</xliff:g> secondi."</string>
+    <string name="knock_code_too_short">Il tuo codice a tocchi deve contenere almeno <xliff:g id="count">%1$d</xliff:g> tocchi.</string>
+    <string name="knock_code_continue">"Continua"</string>
+    <string name="knock_code_confirm_button">"Conferma"</string>
+    <string name="knock_code_grid_changed">La griglia è cambiata. Crea il tuo codice a tocchi sulla nuova griglia.</string>
+    <string name="knock_code_current_summary">Blocco schermo attuale · %1$s, <xliff:g id="count">%2$d</xliff:g> tocchi</string>
+    <string name="knock_code_pad_description">Area del codice a tocchi</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> tocchi inseriti</string>
+</resources>

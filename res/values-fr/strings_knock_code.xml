@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Code par tapotement</string>
+    <string name="knock_code_create_header">Créer un code par tapotement</string>
+    <string name="knock_code_create_hint">Tapotez de 4 à 8 fois n\'importe où dans le carré, puis appuyez sur Continuer.</string>
+    <string name="knock_code_confirm_header">Confirmez votre code par tapotement</string>
+    <string name="knock_code_confirm_hint">Tapotez à nouveau la même séquence.</string>
+    <string name="knock_code_mismatch">Les deux codes par tapotement ne correspondent pas. Réessayez.</string>
+    <string name="knock_code_confirm_existing_header">Confirmez votre code par tapotement</string>
+    <string name="knock_code_confirm_existing_details">Votre code par tapotement vérifie que c\'est bien vous</string>
+    <string name="knock_code_wrong">Code par tapotement incorrect. Réessayez.</string>
+    <string name="knock_code_too_many_failed_attempts">"Trop de tentatives incorrectes. Veuillez réessayer dans <xliff:g id="NUMBER">%d</xliff:g> secondes."</string>
+    <string name="knock_code_too_short">Votre code par tapotement doit comporter au moins <xliff:g id="count">%1$d</xliff:g> appuis.</string>
+    <string name="knock_code_continue">"Continuer"</string>
+    <string name="knock_code_confirm_button">"Confirmer"</string>
+    <string name="knock_code_grid_changed">La grille a changé. Créez votre code par tapotement sur la nouvelle grille.</string>
+    <string name="knock_code_current_summary">Verrouillage d\'écran actuel · %1$s, <xliff:g id="count">%2$d</xliff:g> appuis</string>
+    <string name="knock_code_pad_description">Zone de saisie du code par tapotement</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> appuis saisis</string>
+</resources>

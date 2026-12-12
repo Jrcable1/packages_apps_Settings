@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">ناک کوڈ</string>
+    <string name="knock_code_create_header">ناک کوڈ بنائیں</string>
+    <string name="knock_code_create_hint">چوکور میں کہیں بھی 4 سے 8 بار ٹیپ کریں، پھر جاری رکھیں ٹیپ کریں۔</string>
+    <string name="knock_code_confirm_header">اپنے ناک کوڈ کی تصدیق کریں</string>
+    <string name="knock_code_confirm_hint">وہی ترتیب دوبارہ ٹیپ کریں۔</string>
+    <string name="knock_code_mismatch">دونوں ناک کوڈ مماثل نہیں۔ دوبارہ کوشش کریں۔</string>
+    <string name="knock_code_confirm_existing_header">اپنے ناک کوڈ کی تصدیق کریں</string>
+    <string name="knock_code_confirm_existing_details">آپ کا ناک کوڈ تصدیق کرتا ہے کہ آپ ہی ہیں</string>
+    <string name="knock_code_wrong">غلط ناک کوڈ۔ دوبارہ کوشش کریں۔</string>
+    <string name="knock_code_too_many_failed_attempts">"کافی زیادہ غلط کوششیں کی گئیں۔ <xliff:g id="NUMBER">%d</xliff:g> سیکنڈ بعد دوبارہ کوشش کریں۔"</string>
+    <string name="knock_code_too_short">آپ کے ناک کوڈ میں کم از کم <xliff:g id="count">%1$d</xliff:g> ٹیپس ہونی چاہئیں۔</string>
+    <string name="knock_code_continue">"جاری رکھیں"</string>
+    <string name="knock_code_confirm_button">"تصدیق کریں"</string>
+    <string name="knock_code_grid_changed">گرڈ تبدیل ہو گیا۔ نئے گرڈ پر اپنا ناک کوڈ بنائیں۔</string>
+    <string name="knock_code_current_summary">موجودہ اسکرین لاک · %1$s، <xliff:g id="count">%2$d</xliff:g> ٹیپس</string>
+    <string name="knock_code_pad_description">ناک کوڈ ٹیپ ایریا</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> ٹیپس درج ہوئیں</string>
+</resources>

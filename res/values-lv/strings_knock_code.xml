@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Izveidot Knock Code</string>
+    <string name="knock_code_create_hint">Pieskarieties 4 līdz 8 reizes jebkurā kvadrāta vietā un pēc tam pieskarieties Turpināt.</string>
+    <string name="knock_code_confirm_header">Apstipriniet savu Knock Code</string>
+    <string name="knock_code_confirm_hint">Atkārtoti pieskarieties tai pašai secībai.</string>
+    <string name="knock_code_mismatch">Abi Knock Code nesakrita. Mēģiniet vēlreiz.</string>
+    <string name="knock_code_confirm_existing_header">Apstipriniet savu Knock Code</string>
+    <string name="knock_code_confirm_existing_details">Jūsu Knock Code apliecina, ka esat jūs</string>
+    <string name="knock_code_wrong">Nepareizs Knock Code. Mēģiniet vēlreiz.</string>
+    <string name="knock_code_too_many_failed_attempts">"Pārāk daudz neveiksmīgu mēģinājumu. Mēģiniet vēlreiz pēc <xliff:g id="NUMBER">%d</xliff:g> sekundēm."</string>
+    <string name="knock_code_too_short">Jūsu Knock Code jābūt vismaz <xliff:g id="count">%1$d</xliff:g> pieskārieniem garam.</string>
+    <string name="knock_code_continue">"Turpināt"</string>
+    <string name="knock_code_confirm_button">"Apstiprināt"</string>
+    <string name="knock_code_grid_changed">Režģis mainījās. Izveidojiet savu Knock Code jaunajā režģī.</string>
+    <string name="knock_code_current_summary">Pašreizējā ekrāna bloķēšana · %1$s, <xliff:g id="count">%2$d</xliff:g> pieskārieni</string>
+    <string name="knock_code_pad_description">Knock Code pieskaršanas laukums</string>
+    <string name="knock_code_taps">Ievadīti <xliff:g id="count" example="3">%1$d</xliff:g> pieskārieni</string>
+</resources>

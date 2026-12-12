@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">ನಾಕ್ ಕೋಡ್</string>
+    <string name="knock_code_create_header">ನಾಕ್ ಕೋಡ್ ರಚಿಸಿ</string>
+    <string name="knock_code_create_hint">ಚೌಕದೊಳಗೆ ಎಲ್ಲಿಯಾದರೂ 4 ರಿಂದ 8 ಬಾರಿ ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ ಮುಂದುವರಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="knock_code_confirm_header">ನಿಮ್ಮ ನಾಕ್ ಕೋಡ್ ಅನ್ನು ದೃಢೀಕರಿಸಿ</string>
+    <string name="knock_code_confirm_hint">ಅದೇ ಅನುಕ್ರಮವನ್ನು ಮತ್ತೆ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="knock_code_mismatch">ಎರಡು Knock Code ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="knock_code_confirm_existing_header">ನಿಮ್ಮ ನಾಕ್ ಕೋಡ್ ಅನ್ನು ದೃಢೀಕರಿಸಿ</string>
+    <string name="knock_code_confirm_existing_details">ನಿಮ್ಮ ನಾಕ್ ಕೋಡ್ ಅದು ನೀವೇ ಎಂದು ಪರಿಶೀಲಿಸುತ್ತದೆ</string>
+    <string name="knock_code_wrong">ನಾಕ್ ಕೋಡ್ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="knock_code_too_many_failed_attempts">"ಹಲವಾರು ತಪ್ಪು ಪ್ರಯತ್ನಗಳು. ಮತ್ತೆ <xliff:g id="NUMBER">%d</xliff:g> ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಪ್ರಯತ್ನಿಸಿ."</string>
+    <string name="knock_code_too_short">ನಿಮ್ಮ ನಾಕ್ ಕೋಡ್ ಕನಿಷ್ಠ <xliff:g id="count">%1$d</xliff:g> ಟ್ಯಾಪ್‌ಗಳಷ್ಟು ಉದ್ದವಿರಬೇಕು.</string>
+    <string name="knock_code_continue">"ಮುಂದುವರಿಸಿ"</string>
+    <string name="knock_code_confirm_button">"ದೃಢೀಕರಿಸಿ"</string>
+    <string name="knock_code_grid_changed">ಗ್ರಿಡ್ ಬದಲಾಗಿದೆ. ಹೊಸ ಗ್ರಿಡ್‌ನಲ್ಲಿ ನಿಮ್ಮ ನಾಕ್ ಕೋಡ್ ರಚಿಸಿ.</string>
+    <string name="knock_code_current_summary">ಪ್ರಸ್ತುತ ಸ್ಕ್ರೀನ್ ಲಾಕ್ · %1$s, <xliff:g id="count">%2$d</xliff:g> ಟ್ಯಾಪ್‌ಗಳು</string>
+    <string name="knock_code_pad_description">ನಾಕ್ ಕೋಡ್ ಟ್ಯಾಪ್ ಪ್ರದೇಶ</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> ಟ್ಯಾಪ್‌ಗಳನ್ನು ನಮೂದಿಸಲಾಗಿದೆ</string>
+</resources>

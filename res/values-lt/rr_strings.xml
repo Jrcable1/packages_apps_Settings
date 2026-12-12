@@ -8,4 +8,17 @@
     <string name="gesture_wake">Visiškai įjungti</string>
     <string name="doze_gesture_vibrate_summary">Vibruoti, kai aktyvuojamas šis gestas</string>
     <string name="now_playing_summary">Atpažinti netoliese grojančias dainas</string>
+    <string name="incall_vibration_category">Vibracijos parinktys skambučio metu</string>
+    <string name="incall_vibrate_connect_title">Vibruoti prisijungus</string>
+    <string name="incall_vibrate_call_wait_title">Vibruoti laukiant skambučio</string>
+    <string name="incall_vibrate_disconnect_title">Vibruoti atsijungus</string>
+    <string name="incall_vibrate_connect_summary">Kai atsiliepiamas skambutis</string>
+    <string name="incall_vibrate_call_wait_summary">Kai skambučio metu ateina kitas skambutis</string>
+    <string name="incall_vibrate_disconnect_summary">Kai skambutis baigiamas</string>
+    <string name="game_space_title">Žaidimų erdvė</string>
+    <string name="game_space_summary">Pagerinkite žaidimų patirtį</string>
+    <string name="app_volume">Programos garsas</string>
+    <string name="app_volume_title">Kiekvienos programos garsumo valdymas</string>
+    <string name="app_volume_summary">Rodyti kiekvienos programos garsumo mygtuką garsumo dialogo lange</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Automatiškai atrakinti, jei įvesite teisingą PIN kodą. Tai šiek tiek mažiau saugu nei patvirtinimas bakstelint Enter.</string>
 </resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Sortu Knock Code bat</string>
+    <string name="knock_code_create_hint">Sakatu 4 eta 8 aldiz karratuaren edozein tokitan, eta gero sakatu Jarraitu.</string>
+    <string name="knock_code_confirm_header">Berretsi zure Knock Code-a</string>
+    <string name="knock_code_confirm_hint">Sakatu sekuentzia bera berriro.</string>
+    <string name="knock_code_mismatch">Bi Knock Code-ak ez datoz bat. Saiatu berriro.</string>
+    <string name="knock_code_confirm_existing_header">Berretsi zure Knock Code-a</string>
+    <string name="knock_code_confirm_existing_details">Zure Knock Code-ak zu zarela egiaztatzen du</string>
+    <string name="knock_code_wrong">Knock Code okerra. Saiatu berriro.</string>
+    <string name="knock_code_too_many_failed_attempts">"Saiakera oker gehiegi egin dituzu. Saiatu berriro <xliff:g id="NUMBER">%d</xliff:g> segundo barru."</string>
+    <string name="knock_code_too_short">Zure Knock Code-ak gutxienez <xliff:g id="count">%1$d</xliff:g> sakatze izan behar ditu.</string>
+    <string name="knock_code_continue">"Egin aurrera"</string>
+    <string name="knock_code_confirm_button">"Berretsi"</string>
+    <string name="knock_code_grid_changed">Sareta aldatu da. Sortu zure Knock Code-a sare berrian.</string>
+    <string name="knock_code_current_summary">Oraingo pantaila-blokeoa · %1$s, <xliff:g id="count">%2$d</xliff:g> sakatze</string>
+    <string name="knock_code_pad_description">Knock Code sakatze-eremua</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> sakatze sartu dira</string>
+</resources>

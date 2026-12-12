@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">Вибрирај кога ќе се користи ова движење</string>
     <string name="now_playing_title">Моментално пуштено</string>
     <string name="now_playing_summary">Препознавај песни што се пуштаат во близина</string>
+    <string name="incall_vibration_category">Опции за вибрација при повик</string>
+    <string name="incall_vibrate_connect_title">Вибрирај при поврзување</string>
+    <string name="incall_vibrate_call_wait_title">Вибрирај при чекање на повик</string>
+    <string name="incall_vibrate_disconnect_title">Вибрирај при исклучување</string>
+    <string name="incall_vibrate_connect_summary">Кога ќе се прими повик</string>
+    <string name="incall_vibrate_call_wait_summary">Кога ќе дојде друг повик за време на разговор</string>
+    <string name="incall_vibrate_disconnect_summary">Кога ќе се прекине повик</string>
+    <string name="game_space_title">Игрален простор</string>
+    <string name="game_space_summary">Подобрете го вашето игрално искуство</string>
+    <string name="app_volume">Јачина на апликациите</string>
+    <string name="app_volume_title">Контрола на јачина по апликација</string>
+    <string name="app_volume_summary">Прикажи копче за јачина по апликација во дијалогот за јачина</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Отклучи автоматски ако внесете точен PIN. Ова е малку помалку безбедно од допирање на Enter за потврда.</string>
 </resources>

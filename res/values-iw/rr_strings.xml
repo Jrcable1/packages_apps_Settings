@@ -8,4 +8,17 @@
     <string name="gesture_wake">הפעל לגמרי</string>
     <string name="doze_gesture_vibrate_summary">רטט כשמחווה זו מופעלת</string>
     <string name="now_playing_summary">זהה שירים שמתנגנים בקרבת מקום</string>
+    <string name="incall_vibration_category">אפשרויות רטט בעת שיחה</string>
+    <string name="incall_vibrate_connect_title">רטוט כשמתקשרים אליי</string>
+    <string name="incall_vibrate_call_wait_title">רטט בעת שיחה ממתינה</string>
+    <string name="incall_vibrate_disconnect_title">רטוט בניתוק שיחה</string>
+    <string name="incall_vibrate_connect_summary">כשמענים לשיחה</string>
+    <string name="incall_vibrate_call_wait_summary">כששיחה נוספת מגיעה במהלך שיחה</string>
+    <string name="incall_vibrate_disconnect_summary">כשמנתקים שיחה</string>
+    <string name="game_space_title">מרחב המשחקים</string>
+    <string name="game_space_summary">שיפור חוויית המשחק שלכם</string>
+    <string name="app_volume">עוצמת שמע של האפליקציה</string>
+    <string name="app_volume_title">בקרת עוצמת קול מותאמת ליישום</string>
+    <string name="app_volume_summary">הצגת בקרת עוצמת קול מותאמת ליישום בתפריט עוצמת הקול</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">ביטול נעילה אוטומטי עם הזנת הסיסמה (PIN) הנכונה. רמת האבטחה מעט פחותה לעומת לחיצה על ENTER לאישור.</string>
 </resources>

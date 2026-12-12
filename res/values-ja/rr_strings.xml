@@ -8,4 +8,17 @@
     <string name="gesture_wake">完全に点灯</string>
     <string name="doze_gesture_vibrate_summary">このジェスチャーの実行時に振動</string>
     <string name="now_playing_summary">近くで再生中の曲を識別</string>
+    <string name="incall_vibration_category">通話中の振動オプション</string>
+    <string name="incall_vibrate_connect_title">接続時に振動</string>
+    <string name="incall_vibrate_call_wait_title">割込通話時に振動</string>
+    <string name="incall_vibrate_disconnect_title">切断時に振動</string>
+    <string name="incall_vibrate_connect_summary">通話に応答したとき</string>
+    <string name="incall_vibrate_call_wait_summary">通話中に別の着信があったとき</string>
+    <string name="incall_vibrate_disconnect_summary">通話を終了したとき</string>
+    <string name="game_space_title">ゲームスペース</string>
+    <string name="game_space_summary">ゲーム体験を強化</string>
+    <string name="app_volume">アプリの音量</string>
+    <string name="app_volume_title">アプリ毎の音量制御</string>
+    <string name="app_volume_summary">アプリごとの音量ボタンを音量パネルに表示します</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">正しい PIN を入力すると自動的にロックが解除されます。 この機能は、Enter をタップして確認するよりも安全性が若干劣ります。</string>
 </resources>

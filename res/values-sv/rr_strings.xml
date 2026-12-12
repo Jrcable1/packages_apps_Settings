@@ -8,4 +8,17 @@
     <string name="gesture_wake">Väck helt</string>
     <string name="doze_gesture_vibrate_summary">Vibrera när denna gest utförs</string>
     <string name="now_playing_summary">Identifiera låtar som spelas i närheten</string>
+    <string name="incall_vibration_category">Vibrationsalternativ vid samtal</string>
+    <string name="incall_vibrate_connect_title">Vibrera vid anslutning</string>
+    <string name="incall_vibrate_call_wait_title">Vibrera vid samtal väntar</string>
+    <string name="incall_vibrate_disconnect_title">Vibrera vid frånkoppling</string>
+    <string name="incall_vibrate_connect_summary">När ett samtal besvaras</string>
+    <string name="incall_vibrate_call_wait_summary">När ett annat samtal kommer in under ett samtal</string>
+    <string name="incall_vibrate_disconnect_summary">När ett samtal avslutas</string>
+    <string name="game_space_title">Spelyta</string>
+    <string name="game_space_summary">Förbättra din spelupplevelse</string>
+    <string name="app_volume">Appvolym</string>
+    <string name="app_volume_title">Volymkontroll per app</string>
+    <string name="app_volume_summary">Visa volymknappar per app i volymdialogen</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Lås upp automatiskt om du matar in en korrekt PIN-kod. Detta är mindre säkert än att trycka Enter för att bekräfta.</string>
 </resources>

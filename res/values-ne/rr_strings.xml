@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">यो जेस्चर प्रयोग हुँदा कम्पन गराउनुहोस्</string>
     <string name="now_playing_title">अहिले बजिरहेको</string>
     <string name="now_playing_summary">नजिकै बजिरहेका गीतहरू पहिचान गर्नुहोस्</string>
+    <string name="incall_vibration_category">कल समयका कम्पन विकल्पहरू</string>
+    <string name="incall_vibrate_connect_title">जडान हुँदा कम्पन</string>
+    <string name="incall_vibrate_call_wait_title">कल प्रतीक्षामा हुँदा कम्पन गर्नुहोस्</string>
+    <string name="incall_vibrate_disconnect_title">विच्छेद हुँदा कम्पन</string>
+    <string name="incall_vibrate_connect_summary">कल उठाइँदा</string>
+    <string name="incall_vibrate_call_wait_summary">कलको बीचमा अर्को कल आउँदा</string>
+    <string name="incall_vibrate_disconnect_summary">कल काटिँदा</string>
+    <string name="game_space_title">गेम स्पेस</string>
+    <string name="game_space_summary">गेमिङ अनुभव सुधार गर्नुहोस्</string>
+    <string name="app_volume">एपको भोल्युम</string>
+    <string name="app_volume_title">प्रति-एप भोल्युम नियन्त्रण</string>
+    <string name="app_volume_summary">भोल्युम संवादमा प्रति-एप भोल्युम बटन देखाउनुहोस्</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">सही PIN हाल्दा स्वतः अनलक हुन्छ। यो इन्टर थिचेर पुष्टि गर्नुभन्दा अलि कम सुरक्षित छ।</string>
 </resources>

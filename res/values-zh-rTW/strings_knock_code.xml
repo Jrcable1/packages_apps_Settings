@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">敲擊碼</string>
+    <string name="knock_code_create_header">建立敲擊碼</string>
+    <string name="knock_code_create_hint">在方框內任意位置點按 4 至 8 次，然後點按“繼續”。</string>
+    <string name="knock_code_confirm_header">確認敲擊碼</string>
+    <string name="knock_code_confirm_hint">請再次輸入相同的點按序列。</string>
+    <string name="knock_code_mismatch">兩次輸入的敲擊碼不一致，請重試。</string>
+    <string name="knock_code_confirm_existing_header">確認敲擊碼</string>
+    <string name="knock_code_confirm_existing_details">你的敲擊碼用於驗證身份</string>
+    <string name="knock_code_wrong">敲擊碼錯誤，請重試。</string>
+    <string name="knock_code_too_many_failed_attempts">"錯誤次數過多，請於 <xliff:g id="NUMBER">%d</xliff:g> 秒後再試。"</string>
+    <string name="knock_code_too_short">敲擊碼至少需要 <xliff:g id="count">%1$d</xliff:g> 次點按。</string>
+    <string name="knock_code_continue">"繼續"</string>
+    <string name="knock_code_confirm_button">"確認"</string>
+    <string name="knock_code_grid_changed">網格已更改，請在新網格上建立敲擊碼。</string>
+    <string name="knock_code_current_summary">當前螢幕鎖定：%1$s，<xliff:g id="count">%2$d</xliff:g> 次點按</string>
+    <string name="knock_code_pad_description">敲擊碼點按區域</string>
+    <string name="knock_code_taps">已輸入 <xliff:g id="count" example="3">%1$d</xliff:g> 次點按</string>
+</resources>

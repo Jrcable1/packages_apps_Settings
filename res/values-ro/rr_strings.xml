@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">Vibrați când se activează acest gest</string>
     <string name="now_playing_title">Se redă acum</string>
     <string name="now_playing_summary">Identifică melodiile care se redau în apropiere</string>
+    <string name="incall_vibration_category">Opțiuni vibrații în apel</string>
+    <string name="incall_vibrate_connect_title">Vibrează la conectare</string>
+    <string name="incall_vibrate_call_wait_title">Vibrare la apel în așteptare</string>
+    <string name="incall_vibrate_disconnect_title">Vibrare la deconectare apel</string>
+    <string name="incall_vibrate_connect_summary">Când un apel este preluat</string>
+    <string name="incall_vibrate_call_wait_summary">Când un alt apel sosește în timpul unui apel</string>
+    <string name="incall_vibrate_disconnect_summary">Când un apel este încheiat</string>
+    <string name="game_space_title">Spațiu de joc</string>
+    <string name="game_space_summary">Îmbunătățește experiența de joc</string>
+    <string name="app_volume">Volum aplicație</string>
+    <string name="app_volume_title">Control volum per-aplicație</string>
+    <string name="app_volume_summary">Arată butonul de volum per aplicație în dialogul de volum</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Deblocați automat dacă introduceți un cod PIN corect. Acest lucru este puțin mai sigur decât apăsarea Enter pentru confirmare.</string>
 </resources>

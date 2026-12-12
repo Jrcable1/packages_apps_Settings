@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Kreirajte Knock Code</string>
+    <string name="knock_code_create_hint">Dodirnite 4 do 8 puta bilo gdje u kvadratu, zatim dodirnite Nastavi.</string>
+    <string name="knock_code_confirm_header">Potvrdite svoj Knock Code</string>
+    <string name="knock_code_confirm_hint">Ponovo unesite isti niz dodira.</string>
+    <string name="knock_code_mismatch">Dva Knock Code-a se ne podudaraju. Pokušajte ponovo.</string>
+    <string name="knock_code_confirm_existing_header">Potvrdite svoj Knock Code</string>
+    <string name="knock_code_confirm_existing_details">Vaš Knock Code potvrđuje da ste to vi</string>
+    <string name="knock_code_wrong">Pogrešan Knock Code. Pokušajte ponovo.</string>
+    <string name="knock_code_too_many_failed_attempts">"Previše pogrešnih pokušaja. Pokušajte ponovo za <xliff:g id="NUMBER">%d</xliff:g> s."</string>
+    <string name="knock_code_too_short">Vaš Knock Code mora imati najmanje <xliff:g id="count">%1$d</xliff:g> dodira.</string>
+    <string name="knock_code_continue">"Nastavi"</string>
+    <string name="knock_code_confirm_button">"Potvrdi"</string>
+    <string name="knock_code_grid_changed">Mreža je promijenjena. Kreirajte Knock Code na novoj mreži.</string>
+    <string name="knock_code_current_summary">Trenutno zaključavanje ekrana · %1$s, <xliff:g id="count">%2$d</xliff:g> dodira</string>
+    <string name="knock_code_pad_description">Područje za Knock Code</string>
+    <string name="knock_code_taps">Uneseno dodira: <xliff:g id="count" example="3">%1$d</xliff:g></string>
+</resources>

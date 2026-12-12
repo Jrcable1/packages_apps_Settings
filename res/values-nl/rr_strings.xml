@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">Trillen wanneer dit gebaar wordt uitgevoerd</string>
     <string name="now_playing_title">Nu aan het afspelen</string>
     <string name="now_playing_summary">Nummers in de buurt herkennen</string>
+    <string name="incall_vibration_category">Tijdens gesprek trilopties</string>
+    <string name="incall_vibrate_connect_title">Trillen bij verbinden</string>
+    <string name="incall_vibrate_call_wait_title">Trillen bij wachten</string>
+    <string name="incall_vibrate_disconnect_title">Trillen bij verbreken</string>
+    <string name="incall_vibrate_connect_summary">Wanneer een oproep wordt opgenomen</string>
+    <string name="incall_vibrate_call_wait_summary">Wanneer tijdens een oproep een andere oproep binnenkomt</string>
+    <string name="incall_vibrate_disconnect_summary">Wanneer een oproep wordt beëindigd</string>
+    <string name="game_space_title">Gamespace</string>
+    <string name="game_space_summary">Verbeter je game-ervaring</string>
+    <string name="app_volume">App-volume</string>
+    <string name="app_volume_title">Volume per app beheer</string>
+    <string name="app_volume_summary">Volumeknop per app in volumevenster weergeven</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Ontgrendel automatisch als u een juiste pincode invoert. Dit is iets minder veilig dan op Enter tikken om te bevestigen.</string>
 </resources>

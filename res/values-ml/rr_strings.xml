@@ -8,4 +8,17 @@
     <string name="gesture_wake">പൂർണ്ണമായി ഉണർത്തുക</string>
     <string name="doze_gesture_vibrate_summary">ഈ ജെസ്ചർ പ്രവർത്തിപ്പിക്കുമ്പോൾ വൈബ്രേറ്റ് ചെയ്യുക</string>
     <string name="now_playing_summary">സമീപത്ത് പ്ലേ ചെയ്യുന്ന പാട്ടുകൾ തിരിച്ചറിയുക</string>
+    <string name="incall_vibration_category">കോൾ സമയത്തെ വൈബ്രേഷൻ ഓപ്ഷനുകൾ</string>
+    <string name="incall_vibrate_connect_title">കണക്ട് ചെയ്യുമ്പോൾ വൈബ്രേറ്റ് ചെയ്യുക</string>
+    <string name="incall_vibrate_call_wait_title">കോൾ വെയ്റ്റിംഗ് സമയത്ത് വൈബ്രേറ്റ് ചെയ്യുക</string>
+    <string name="incall_vibrate_disconnect_title">വിച്ഛേദിക്കുമ്പോൾ വൈബ്രേറ്റ് ചെയ്യുക</string>
+    <string name="incall_vibrate_connect_summary">കോൾ എടുക്കുമ്പോൾ</string>
+    <string name="incall_vibrate_call_wait_summary">കോൾ നടക്കുമ്പോൾ മറ്റൊരു കോൾ വരുമ്പോൾ</string>
+    <string name="incall_vibrate_disconnect_summary">കോൾ അവസാനിപ്പിക്കുമ്പോൾ</string>
+    <string name="game_space_title">ഗെയിം സ്പേസ്</string>
+    <string name="game_space_summary">നിങ്ങളുടെ ഗെയിമിംഗ് അനുഭവം മെച്ചപ്പെടുത്തുക</string>
+    <string name="app_volume">ആപ്പ് വോളിയം</string>
+    <string name="app_volume_title">ആപ്പ് അനുസരിച്ചുള്ള വോളിയം നിയന്ത്രണം</string>
+    <string name="app_volume_summary">വോളിയം ഡയലോഗിൽ ഓരോ ആപ്പിനുമുള്ള വോളിയം ബട്ടൺ കാണിക്കുക</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">ശരിയായ PIN നൽകിയാൽ സ്വയം അൺലോക്ക് ചെയ്യും. എന്റർ അമർത്തി സ്ഥിരീകരിക്കുന്നതിനേക്കാൾ ഇത് അല്പം കുറവ് സുരക്ഷിതമാണ്.</string>
 </resources>

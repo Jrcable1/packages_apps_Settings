@@ -8,4 +8,17 @@
     <string name="gesture_wake">Guztiz piztu</string>
     <string name="doze_gesture_vibrate_summary">Dardara keinu hau egitean</string>
     <string name="now_playing_summary">Inguruan entzuten diren abestiak identifikatu</string>
+    <string name="incall_vibration_category">Deiaren dardara-aukerak</string>
+    <string name="incall_vibrate_connect_title">Dardara konektatzean</string>
+    <string name="incall_vibrate_call_wait_title">Bibratu deia zai dagoenean</string>
+    <string name="incall_vibrate_disconnect_title">Dardara deskonektatzean</string>
+    <string name="incall_vibrate_connect_summary">Deia erantzatean</string>
+    <string name="incall_vibrate_call_wait_summary">Deia dagoen bitartean beste dei bat sartzean</string>
+    <string name="incall_vibrate_disconnect_summary">Deia amaitzean</string>
+    <string name="game_space_title">Jokoen espazioa</string>
+    <string name="game_space_summary">Hobetu jokoaren esperientzia</string>
+    <string name="app_volume">Aplikazioaren bolumena</string>
+    <string name="app_volume_title">Aplikazio bakoitzaren bolumen-kontrola</string>
+    <string name="app_volume_summary">Erakutsi aplikazio bakoitzeko bolumen-botoia bolumen-elkarrizketan</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Zuzena den PIN-a sartzean automatikoki desblokeatuko da. Hau apur bat seguru gutxiago da, Sartu sakatuta berresten baduzu baino.</string>
 </resources>

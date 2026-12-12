@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">Bergetar apabila gerak isyarat ini dicetuskan</string>
     <string name="now_playing_title">Sedang Dimainkan</string>
     <string name="now_playing_summary">Kenal pasti lagu yang dimainkan berdekatan</string>
+    <string name="incall_vibration_category">Pilihan getaran panggilan</string>
+    <string name="incall_vibrate_connect_title">Bergetar semasa bersambung</string>
+    <string name="incall_vibrate_call_wait_title">Getar apabila menunggu panggilan</string>
+    <string name="incall_vibrate_disconnect_title">Bergetar semasa diputuskan</string>
+    <string name="incall_vibrate_connect_summary">Apabila panggilan dijawab</string>
+    <string name="incall_vibrate_call_wait_summary">Apabila panggilan lain masuk semasa panggilan</string>
+    <string name="incall_vibrate_disconnect_summary">Apabila panggilan ditamatkan</string>
+    <string name="game_space_title">Ruang permainan</string>
+    <string name="game_space_summary">Pertingkatkan pengalaman permainan anda</string>
+    <string name="app_volume">Kelantangan apl</string>
+    <string name="app_volume_title">Kawalan kelantangan setiap apl</string>
+    <string name="app_volume_summary">Tunjukkan butang kelantangan setiap apl dalam dialog kelantangan</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Buka kunci secara automatik jika anda memasukkan PIN yang betul. Ini kurang selamat sedikit berbanding menekan Enter untuk mengesahkan.</string>
 </resources>

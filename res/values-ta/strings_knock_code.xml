@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Knock Code ஐ உருவாக்கவும்</string>
+    <string name="knock_code_create_hint">சதுரத்தில் எங்கும் 4 முதல் 8 முறை தட்டவும், பிறகு தொடரவும் என்பதைத் தட்டவும்.</string>
+    <string name="knock_code_confirm_header">உங்கள் Knock Code ஐ உறுதிப்படுத்தவும்</string>
+    <string name="knock_code_confirm_hint">அதே வரிசையை மீண்டும் தட்டவும்.</string>
+    <string name="knock_code_mismatch">இரண்டு Knock Code களும் பொருந்தவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="knock_code_confirm_existing_header">உங்கள் Knock Code ஐ உறுதிப்படுத்தவும்</string>
+    <string name="knock_code_confirm_existing_details">உங்கள் Knock Code இது நீங்கள்தான் என்பதை உறுதிப்படுத்தும்</string>
+    <string name="knock_code_wrong">தவறான Knock Code. மீண்டும் முயலவும்.</string>
+    <string name="knock_code_too_many_failed_attempts">"பல தவறான முயற்சிகள். <xliff:g id="NUMBER">%d</xliff:g> வினாடிகளில் மீண்டும் முயற்சிக்கவும்."</string>
+    <string name="knock_code_too_short">உங்கள் Knock Code குறைந்தது <xliff:g id="count">%1$d</xliff:g> தட்டல்களாவது இருக்க வேண்டும்.</string>
+    <string name="knock_code_continue">"தொடர்க"</string>
+    <string name="knock_code_confirm_button">"உறுதிசெய்"</string>
+    <string name="knock_code_grid_changed">கட்டம் மாற்றப்பட்டது. புதிய கட்டத்தில் உங்கள் Knock Code ஐ உருவாக்கவும்.</string>
+    <string name="knock_code_current_summary">தற்போதைய திரைப் பூட்டு · %1$s, <xliff:g id="count">%2$d</xliff:g> தட்டல்கள்</string>
+    <string name="knock_code_pad_description">Knock Code தட்டல் பகுதி</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> தட்டல்கள் உள்ளிடப்பட்டன</string>
+</resources>

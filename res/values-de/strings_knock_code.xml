@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Klopfcode</string>
+    <string name="knock_code_create_header">Klopfcode erstellen</string>
+    <string name="knock_code_create_hint">Tippe 4- bis 8-mal irgendwo in das Quadrat und tippe dann auf Weiter.</string>
+    <string name="knock_code_confirm_header">Klopfcode bestätigen</string>
+    <string name="knock_code_confirm_hint">Tippe dieselbe Abfolge erneut.</string>
+    <string name="knock_code_mismatch">Die beiden Klopfcodes stimmen nicht überein. Versuche es erneut.</string>
+    <string name="knock_code_confirm_existing_header">Klopfcode bestätigen</string>
+    <string name="knock_code_confirm_existing_details">Dein Klopfcode bestätigt, dass du es bist</string>
+    <string name="knock_code_wrong">Falscher Klopfcode. Versuche es erneut.</string>
+    <string name="knock_code_too_many_failed_attempts">"Zu viele fehlerhafte Versuche. Bitte versuche es in <xliff:g id="NUMBER">%d</xliff:g> Sekunden erneut."</string>
+    <string name="knock_code_too_short">Dein Klopfcode muss mindestens <xliff:g id="count">%1$d</xliff:g> Tipps lang sein.</string>
+    <string name="knock_code_continue">"Weiter"</string>
+    <string name="knock_code_confirm_button">"Bestätigen"</string>
+    <string name="knock_code_grid_changed">Raster geändert. Erstelle deinen Klopfcode im neuen Raster.</string>
+    <string name="knock_code_current_summary">Aktuelle Bildschirmsperre · %1$s, <xliff:g id="count">%2$d</xliff:g> Tipps</string>
+    <string name="knock_code_pad_description">Klopfcode-Tippfläche</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> Tipper eingegeben</string>
+</resources>

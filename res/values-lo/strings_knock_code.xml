@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">ລະຫັດ Knock</string>
+    <string name="knock_code_create_header">ສ້າງລະຫັດ Knock</string>
+    <string name="knock_code_create_hint">ແຕະ 4 ຫາ 8 ຄັ້ງບ່ອນໃດກໍໄດ້ໃນສີ່ຫຼ່ຽມ ແລ້ວແຕະ ດຳເນີນການຕໍ່.</string>
+    <string name="knock_code_confirm_header">ຢືນຢັນລະຫັດ Knock ຂອງທ່ານ</string>
+    <string name="knock_code_confirm_hint">ແຕະລຳດັບດຽວກັນອີກຄັ້ງ.</string>
+    <string name="knock_code_mismatch">ລະຫັດ Knock ທັງສອງບໍ່ກົງກັນ. ລອງໃໝ່ອີກຄັ້ງ.</string>
+    <string name="knock_code_confirm_existing_header">ຢືນຢັນລະຫັດ Knock ຂອງທ່ານ</string>
+    <string name="knock_code_confirm_existing_details">ລະຫັດ Knock ຂອງທ່ານຢືນຢັນວ່າແມ່ນທ່ານ</string>
+    <string name="knock_code_wrong">ລະຫັດ Knock ບໍ່ຖືກຕ້ອງ. ລອງໃໝ່ອີກຄັ້ງ.</string>
+    <string name="knock_code_too_many_failed_attempts">"ມີ​ຄວາມ​ພະ​ຍາ​ຍາມ​ບໍ່​ຖືກ​ຕ້ອງ​ຫຼາຍ​ຄັ້ງ​ເກີນ​ໄປ. ລອງ​ໃໝ່​ອີກ​ໃນ <xliff:g id="NUMBER">%d</xliff:g> ​ວິ​ນາ​ທີ."</string>
+    <string name="knock_code_too_short">ລະຫັດ Knock ຕ້ອງມີຢ່າງໜ້ອຍ <xliff:g id="count">%1$d</xliff:g> ການແຕະ.</string>
+    <string name="knock_code_continue">"ສືບຕໍ່"</string>
+    <string name="knock_code_confirm_button">"ຢືນຢັນ"</string>
+    <string name="knock_code_grid_changed">ຕາຕະລາງປ່ຽນແລ້ວ. ສ້າງລະຫັດ Knock ຂອງທ່ານໃໝ່ໃນຕາຕະລາງໃໝ່.</string>
+    <string name="knock_code_current_summary">ການລັອກໜ້າຈໍປັດຈຸບັນ · %1$s, <xliff:g id="count">%2$d</xliff:g> ການແຕະ</string>
+    <string name="knock_code_pad_description">ພື້ນທີ່ແຕະລະຫັດ Knock</string>
+    <string name="knock_code_taps">ປ້ອນການແຕະ <xliff:g id="count" example="3">%1$d</xliff:g> ຄັ້ງແລ້ວ</string>
+</resources>

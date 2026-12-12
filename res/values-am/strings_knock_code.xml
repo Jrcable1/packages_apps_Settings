@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">የኖክ ኮድ</string>
+    <string name="knock_code_create_header">የኖክ ኮድ ፍጠር</string>
+    <string name="knock_code_create_hint">በካሬው ውስጥ በማንኛውም ቦታ ከ4 እስከ 8 ጊዜ ይንኩ፣ ከዚያ ቀጥል የሚለውን ይንኩ።</string>
+    <string name="knock_code_confirm_header">የኖክ ኮድዎን ያረጋግጡ</string>
+    <string name="knock_code_confirm_hint">ተመሳሳዩን ቅደም ተከተል እንደገና ይንኩ።</string>
+    <string name="knock_code_mismatch">ሁለቱ የኖክ ኮዶች አልተመሳሰሉም። እንደገና ይሞክሩ።</string>
+    <string name="knock_code_confirm_existing_header">የኖክ ኮድዎን ያረጋግጡ</string>
+    <string name="knock_code_confirm_existing_details">የኖክ ኮድዎ እርስዎ መሆንዎን ያረጋግጣል</string>
+    <string name="knock_code_wrong">የተሳሳተ የኖክ ኮድ። እንደገና ይሞክሩ።</string>
+    <string name="knock_code_too_many_failed_attempts">"ከልክ በላይ ብዙ የተሳሳቱ ሙከራዎች። በ<xliff:g id="NUMBER">%d</xliff:g> ሰከንዶች ውስጥ እንደገና ይሞክሩ።"</string>
+    <string name="knock_code_too_short">የኖክ ኮድዎ ቢያንስ <xliff:g id="count">%1$d</xliff:g> መታዎች ርዝመት ሊኖረው ይገባል።</string>
+    <string name="knock_code_continue">"ቀጥል"</string>
+    <string name="knock_code_confirm_button">"አረጋግጥ"</string>
+    <string name="knock_code_grid_changed">ፍርግርግ ተቀይሯል። የኖክ ኮድዎን በአዲሱ ፍርግርግ ላይ ይፍጠሩ።</string>
+    <string name="knock_code_current_summary">የአሁን ማያ ቁልፍ · %1$s, <xliff:g id="count">%2$d</xliff:g> መታዎች</string>
+    <string name="knock_code_pad_description">የኖክ ኮድ የመንኪያ ቦታ</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> መታዎች ገብተዋል</string>
+</resources>

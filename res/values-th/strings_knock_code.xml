@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">รหัสน็อก</string>
+    <string name="knock_code_create_header">สร้างรหัสน็อก</string>
+    <string name="knock_code_create_hint">แตะ 4 ถึง 8 ครั้งที่ใดก็ได้ในช่องสี่เหลี่ยม แล้วแตะ ต่อไป</string>
+    <string name="knock_code_confirm_header">ยืนยันรหัสน็อกของคุณ</string>
+    <string name="knock_code_confirm_hint">แตะลำดับเดิมอีกครั้ง</string>
+    <string name="knock_code_mismatch">รหัสน็อกทั้งสองไม่ตรงกัน ลองอีกครั้ง</string>
+    <string name="knock_code_confirm_existing_header">ยืนยันรหัสน็อกของคุณ</string>
+    <string name="knock_code_confirm_existing_details">รหัสน็อกของคุณยืนยันว่าเป็นคุณ</string>
+    <string name="knock_code_wrong">รหัสน็อกไม่ถูกต้อง ลองอีกครั้ง</string>
+    <string name="knock_code_too_many_failed_attempts">"ดำเนินการไม่ถูกต้องหลายครั้งเกินไป ลองอีกครั้งใน <xliff:g id="NUMBER">%d</xliff:g> วินาที"</string>
+    <string name="knock_code_too_short">รหัสน็อกของคุณต้องมีอย่างน้อย <xliff:g id="count">%1$d</xliff:g> ครั้ง</string>
+    <string name="knock_code_continue">"ต่อไป"</string>
+    <string name="knock_code_confirm_button">"ยืนยัน"</string>
+    <string name="knock_code_grid_changed">กริดเปลี่ยนแล้ว สร้างรหัสน็อกของคุณบนกริดใหม่</string>
+    <string name="knock_code_current_summary">การล็อกหน้าจอปัจจุบัน · %1$s, <xliff:g id="count">%2$d</xliff:g> ครั้ง</string>
+    <string name="knock_code_pad_description">พื้นที่แตะรหัสน็อก</string>
+    <string name="knock_code_taps">แตะแล้ว <xliff:g id="count" example="3">%1$d</xliff:g> ครั้ง</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Vuruş kodu</string>
+    <string name="knock_code_create_header">Vuruş kodu oluşturun</string>
+    <string name="knock_code_create_hint">Karenin herhangi bir yerine 4 ila 8 kez dokunun, ardından Devam\'a dokunun.</string>
+    <string name="knock_code_confirm_header">Vuruş kodunuzu onaylayın</string>
+    <string name="knock_code_confirm_hint">Aynı diziyi tekrar girin.</string>
+    <string name="knock_code_mismatch">İki vuruş kodu eşleşmedi. Tekrar deneyin.</string>
+    <string name="knock_code_confirm_existing_header">Vuruş kodunuzu onaylayın</string>
+    <string name="knock_code_confirm_existing_details">Vuruş kodunuz kimliğinizi doğrular</string>
+    <string name="knock_code_wrong">Vuruş kodu yanlış. Tekrar deneyin.</string>
+    <string name="knock_code_too_many_failed_attempts">"Çok fazla yanlış giriş yapıldı. <xliff:g id="NUMBER">%d</xliff:g> saniye içinde tekrar deneyin."</string>
+    <string name="knock_code_too_short">Vuruş kodunuz en az <xliff:g id="count">%1$d</xliff:g> vuruş uzunluğunda olmalıdır.</string>
+    <string name="knock_code_continue">"Devam"</string>
+    <string name="knock_code_confirm_button">"Onayla"</string>
+    <string name="knock_code_grid_changed">Izgara değişti. Vuruş kodunuzu yeni ızgarada oluşturun.</string>
+    <string name="knock_code_current_summary">Mevcut ekran kilidi · %1$s, <xliff:g id="count">%2$d</xliff:g> vuruş</string>
+    <string name="knock_code_pad_description">Vuruş kodu dokunma alanı</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> vuruş girildi</string>
+</resources>

@@ -2,4 +2,5 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="doze_gesture_vibrate_title">Taktil tilbakemelding</string>
     <string name="now_playing_title">Spelar no</string>
+    <string name="incall_vibrate_call_wait_title">Vibrer ved samtale ventar</string>
 </resources>

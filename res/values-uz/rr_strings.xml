@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_title">Haptik javob</string>
     <string name="doze_gesture_vibrate_summary">Bu ishora bajarilganda tebranish</string>
     <string name="now_playing_summary">Atrofda ijro etilayotgan qo\'shiqlarni aniqlash</string>
+    <string name="incall_vibration_category">Qo‘ng‘iroq paytidagi tebranish sozlamalari</string>
+    <string name="incall_vibrate_connect_title">Ulanganda tebranish</string>
+    <string name="incall_vibrate_call_wait_title">Kutish rejimidagi qo‘ng‘iroqda tebranish</string>
+    <string name="incall_vibrate_disconnect_title">Uzilganda tebranish</string>
+    <string name="incall_vibrate_connect_summary">Qo‘ng‘iroq qabul qilinganda</string>
+    <string name="incall_vibrate_call_wait_summary">Qo‘ng‘iroq vaqtida boshqa qo‘ng‘iroq kelganda</string>
+    <string name="incall_vibrate_disconnect_summary">Qo‘ng‘iroq tugatilganda</string>
+    <string name="game_space_title">O‘yin maydoni</string>
+    <string name="game_space_summary">O‘yin tajribangizni yaxshilang</string>
+    <string name="app_volume">Ilova ovozi</string>
+    <string name="app_volume_title">Ilovalar bo‘yicha ovoz boshqaruvi</string>
+    <string name="app_volume_summary">Ovoz oynasiga ilovalar bo‘yicha ovoz tugmasini chiqarish</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">To‘g‘ri PIN kiritilsa, avtomatik ochiladi. Bu Enter tugmasini bosib tasdiqlashdan biroz kamroq xavfsiz.</string>
 </resources>

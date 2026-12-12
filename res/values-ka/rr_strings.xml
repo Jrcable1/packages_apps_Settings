@@ -8,4 +8,17 @@
     <string name="gesture_wake">სრულად ჩართვა</string>
     <string name="doze_gesture_vibrate_summary">ვიბრაცია ამ ჟესტის გააქტიურებისას</string>
     <string name="now_playing_summary">მიმდებარედ დაკვრადი სიმღერების ამოცნობა</string>
+    <string name="incall_vibration_category">ზარის დროს ვიბრაციის პარამეტრები</string>
+    <string name="incall_vibrate_connect_title">ვიბრაცია დაკავშირებისას</string>
+    <string name="incall_vibrate_call_wait_title">ვიბრაცია ზარის ლოდინისას</string>
+    <string name="incall_vibrate_disconnect_title">ვიბრაცია გათიშვისას</string>
+    <string name="incall_vibrate_connect_summary">ზარის მიღებისას</string>
+    <string name="incall_vibrate_call_wait_summary">როცა ზარის დროს სხვა ზარი შემოდის</string>
+    <string name="incall_vibrate_disconnect_summary">ზარის დასრულებისას</string>
+    <string name="game_space_title">სათამაშო სივრცე</string>
+    <string name="game_space_summary">გააუმჯობესე შენი სათამაშო გამოცდილება</string>
+    <string name="app_volume">აპის ხმა</string>
+    <string name="app_volume_title">აპის მიხედვით ხმის კონტროლი</string>
+    <string name="app_volume_summary">აპის მიხედვით ხმის ღილაკის ჩვენება ხმის დიალოგში</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">ავტომატურად განიბლოკება, თუ სწორ PIN-კოდს შეიყვან. ეს ოდნავ ნაკლებად უსაფრთხოა, ვიდრე Enter-ზე დაჭერით დადასტურება.</string>
 </resources>

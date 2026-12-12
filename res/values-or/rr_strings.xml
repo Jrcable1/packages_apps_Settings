@@ -8,4 +8,17 @@
     <string name="gesture_wake">ସମ୍ପୂର୍ଣ୍ଣ ଜାଗ୍ରତ କରନ୍ତୁ</string>
     <string name="doze_gesture_vibrate_summary">ଏହି ଅଙ୍ଗଭଙ୍ଗୀ ସକ୍ରିୟ ହେଲେ ଭାଇବ୍ରେଟ କରନ୍ତୁ</string>
     <string name="now_playing_summary">ନିକଟରେ ବାଜୁଥିବା ଗୀତ ଚିହ୍ନଟ କରନ୍ତୁ</string>
+    <string name="incall_vibration_category">କଲ ସମୟରେ କମ୍ପନ ବିକଳ୍ପ</string>
+    <string name="incall_vibrate_connect_title">ସଂଯୋଗ ସମୟରେ କମ୍ପନ</string>
+    <string name="incall_vibrate_call_wait_title">କଲ ଅପେକ୍ଷାରେ ଥିବାବେଳେ କମ୍ପନ</string>
+    <string name="incall_vibrate_disconnect_title">ବିଚ୍ଛିନ୍ନ ସମୟରେ କମ୍ପନ</string>
+    <string name="incall_vibrate_connect_summary">କଲ ଉଠାଇଲେ</string>
+    <string name="incall_vibrate_call_wait_summary">କଲ ଚାଲୁଥିବା ସମୟରେ ଅନ୍ୟ କଲ ଆସିଲେ</string>
+    <string name="incall_vibrate_disconnect_summary">କଲ କଟିଗଲେ</string>
+    <string name="game_space_title">ଗେମ ସ୍ପେସ</string>
+    <string name="game_space_summary">ଆପଣଙ୍କ ଗେମିଂ ଅଭିଜ୍ଞତାକୁ ଉନ୍ନତ କରନ୍ତୁ</string>
+    <string name="app_volume">ଆପ ଭଲ୍ୟୁମ</string>
+    <string name="app_volume_title">ପ୍ରତି-ଆପ ଭଲ୍ୟୁମ ନିୟନ୍ତ୍ରଣ</string>
+    <string name="app_volume_summary">ଭଲ୍ୟୁମ ଡାଏଲଗରେ ପ୍ରତି-ଆପ ଭଲ୍ୟୁମ ବଟନ ଦେଖାନ୍ତୁ</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">ସଠିକ PIN ଲେଖିଲେ ସ୍ୱୟଂ ଅନଲକ ହେବ। ଏହା ଏଣ୍ଟର ଦବାଇ ନିଶ୍ଚିତ କରିବା ଅପେକ୍ଷା ଟିକେ କମ ସୁରକ୍ଷିତ।</string>
 </resources>

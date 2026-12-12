@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Kód klepáním</string>
+    <string name="knock_code_create_header">Vytvořit kód klepáním</string>
+    <string name="knock_code_create_hint">Klepněte 4 až 8krát kamkoli do čtverce a poté klepněte na Pokračovat.</string>
+    <string name="knock_code_confirm_header">Potvrďte svůj kód klepáním</string>
+    <string name="knock_code_confirm_hint">Zadejte stejnou posloupnost znovu.</string>
+    <string name="knock_code_mismatch">Kódy klepáním se neshodují. Zkuste to znovu.</string>
+    <string name="knock_code_confirm_existing_header">Potvrďte svůj kód klepáním</string>
+    <string name="knock_code_confirm_existing_details">Váš kód klepáním ověří, že jste to vy</string>
+    <string name="knock_code_wrong">Špatný kód klepáním. Zkuste to znovu.</string>
+    <string name="knock_code_too_many_failed_attempts">"Příliš mnoho neplatných pokusů. Zkuste to znovu za <xliff:g id="NUMBER">%d</xliff:g> s."</string>
+    <string name="knock_code_too_short">Váš kód klepáním musí mít alespoň <xliff:g id="count">%1$d</xliff:g> klepnutí.</string>
+    <string name="knock_code_continue">"Pokračovat"</string>
+    <string name="knock_code_confirm_button">"Potvrdit"</string>
+    <string name="knock_code_grid_changed">Mřížka se změnila. Vytvořte kód klepáním na nové mřížce.</string>
+    <string name="knock_code_current_summary">Aktuální zámek obrazovky · %1$s, <xliff:g id="count">%2$d</xliff:g> klepnutí</string>
+    <string name="knock_code_pad_description">Oblast kódu klepáním</string>
+    <string name="knock_code_taps">Zadáno klepnutí: <xliff:g id="count" example="3">%1$d</xliff:g></string>
+</resources>

@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">Энэ зангааг ашиглах үед чичрэх</string>
     <string name="now_playing_title">Одоо тоглуулж буй</string>
     <string name="now_playing_summary">Ойролцоо тоглуулж буй дууг таних</string>
+    <string name="incall_vibration_category">Дуудлагын үеийн чичиргээний сонголт</string>
+    <string name="incall_vibrate_connect_title">Холбогдох үед чичиргээ</string>
+    <string name="incall_vibrate_call_wait_title">Хүлээлтийн дуудлагад чичрэх</string>
+    <string name="incall_vibrate_disconnect_title">Салгах үед чичиргээ</string>
+    <string name="incall_vibrate_connect_summary">Дуудлагад хариулах үед</string>
+    <string name="incall_vibrate_call_wait_summary">Дуудлагын үед өөр дуудлага ирэх үед</string>
+    <string name="incall_vibrate_disconnect_summary">Дуудлагыг таслах үед</string>
+    <string name="game_space_title">Тоглоомын орон зай</string>
+    <string name="game_space_summary">Тоглоомын туршлагаа сайжруулах</string>
+    <string name="app_volume">Аппын дуу</string>
+    <string name="app_volume_title">Аппын дууны хяналт</string>
+    <string name="app_volume_summary">Дууны цонхонд апп тус бүрийн дууны товчийг харуулах</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Зөв PIN оруулахад автоматаар түгжээг тайлна. Энэ нь Enter дарж баталгаажуулахаас бага зэрэг аюулгүй байдал муутай.</string>
 </resources>

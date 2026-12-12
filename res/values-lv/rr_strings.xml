@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_title">Haptiskā atgriezeniskā saite</string>
     <string name="doze_gesture_vibrate_summary">Vibrēt, kad tiek izmantots šis žests</string>
     <string name="now_playing_summary">Identificēt apkārtnē atskaņotās dziesmas</string>
+    <string name="incall_vibration_category">Vibrācijas opcijas zvana laikā</string>
+    <string name="incall_vibrate_connect_title">Vibrēt, savienojot</string>
+    <string name="incall_vibrate_call_wait_title">Vibrēt, gaidot zvanu</string>
+    <string name="incall_vibrate_disconnect_title">Vibrēt, atvienojot</string>
+    <string name="incall_vibrate_connect_summary">Kad zvans tiek pieņemts</string>
+    <string name="incall_vibrate_call_wait_summary">Kad zvana laikā ienāk cits zvans</string>
+    <string name="incall_vibrate_disconnect_summary">Kad zvans tiek beigts</string>
+    <string name="game_space_title">Spēļu telpa</string>
+    <string name="game_space_summary">Uzlabojiet spēļu pieredzi</string>
+    <string name="app_volume">Lietotņu skaļums</string>
+    <string name="app_volume_title">Skaļuma vadība katrai lietotnei</string>
+    <string name="app_volume_summary">Rādīt skaļuma pogu katrai lietotnei skaļuma dialogā</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Atbloķēt automātiski, ievadot pareizu PIN. Tas ir nedaudz mazāk drošs nekā Enter nospiešana apstiprināšanai.</string>
 </resources>

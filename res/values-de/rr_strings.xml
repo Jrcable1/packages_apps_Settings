@@ -8,4 +8,17 @@
     <string name="gesture_wake">Vollständig aufwecken</string>
     <string name="doze_gesture_vibrate_summary">Bei Aufruf dieser Geste vibrieren</string>
     <string name="now_playing_summary">In der Nähe spielende Songs erkennen</string>
+    <string name="incall_vibration_category">Einst. für Vibration während Telefonaten</string>
+    <string name="incall_vibrate_connect_title">Bei hergestellter Verbindung vibrieren</string>
+    <string name="incall_vibrate_call_wait_title">Beim Anklopfen vibrieren</string>
+    <string name="incall_vibrate_disconnect_title">Beim Trennen der Verbindung vibrieren</string>
+    <string name="incall_vibrate_connect_summary">Wenn ein Anruf angenommen wird</string>
+    <string name="incall_vibrate_call_wait_summary">Wenn während eines Anrufs ein weiterer Anruf eingeht</string>
+    <string name="incall_vibrate_disconnect_summary">Wenn ein Anruf beendet wird</string>
+    <string name="game_space_title">Spielbereich</string>
+    <string name="game_space_summary">Verbessere dein Spielerlebnis</string>
+    <string name="app_volume">App-Lautstärke</string>
+    <string name="app_volume_title">Lautstärkeregler für Apps</string>
+    <string name="app_volume_summary">Lautstärkeregler für Apps im Lautstärkepanel anzeigen</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Automatisch entsperren bei korrekter PIN-Eingabe. Diese Option ist etwas unsicherer, als zum Bestätigen auf „Eingabe“ tippen zu müssen.</string>
 </resources>

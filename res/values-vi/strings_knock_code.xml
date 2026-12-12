@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Mã gõ</string>
+    <string name="knock_code_create_header">Tạo Mã gõ</string>
+    <string name="knock_code_create_hint">Chạm 4 đến 8 lần vào bất kỳ đâu trong ô vuông, sau đó chạm Tiếp tục.</string>
+    <string name="knock_code_confirm_header">Xác nhận Mã gõ</string>
+    <string name="knock_code_confirm_hint">Chạm lại đúng chuỗi đó.</string>
+    <string name="knock_code_mismatch">Hai Mã gõ không khớp. Vui lòng thử lại.</string>
+    <string name="knock_code_confirm_existing_header">Xác nhận Mã gõ</string>
+    <string name="knock_code_confirm_existing_details">Mã gõ của bạn xác minh đây là bạn</string>
+    <string name="knock_code_wrong">Mã gõ sai. Vui lòng thử lại.</string>
+    <string name="knock_code_too_many_failed_attempts">"Quá nhiều lần thử sai. Hãy thử lại sau <xliff:g id="NUMBER">%d</xliff:g> giây."</string>
+    <string name="knock_code_too_short">Mã gõ phải có ít nhất <xliff:g id="count">%1$d</xliff:g> lần chạm.</string>
+    <string name="knock_code_continue">"Tiếp tục"</string>
+    <string name="knock_code_confirm_button">"Xác nhận"</string>
+    <string name="knock_code_grid_changed">Lưới đã thay đổi. Hãy tạo Mã gõ mới trên lưới này.</string>
+    <string name="knock_code_current_summary">Khóa màn hình hiện tại · %1$s, <xliff:g id="count">%2$d</xliff:g> lần chạm</string>
+    <string name="knock_code_pad_description">Vùng chạm Mã gõ</string>
+    <string name="knock_code_taps">Đã nhập <xliff:g id="count" example="3">%1$d</xliff:g> lần chạm</string>
+</resources>

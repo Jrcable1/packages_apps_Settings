@@ -8,4 +8,17 @@
     <string name="now_playing_title">"闻曲知音"</string>
     <string name="doze_gesture_vibrate_summary">触发此手势时振动</string>
     <string name="now_playing_summary">识别附近播放的歌曲</string>
+    <string name="incall_vibration_category">通话振动选项</string>
+    <string name="incall_vibrate_connect_title">接通时振动</string>
+    <string name="incall_vibrate_call_wait_title">呼叫等待时振动</string>
+    <string name="incall_vibrate_disconnect_title">挂断时振动</string>
+    <string name="incall_vibrate_connect_summary">接听电话时</string>
+    <string name="incall_vibrate_call_wait_summary">通话期间有其他来电时</string>
+    <string name="incall_vibrate_disconnect_summary">挂断电话时</string>
+    <string name="game_space_title">游戏空间</string>
+    <string name="game_space_summary">增强你的游戏体验</string>
+    <string name="app_volume">应用音量</string>
+    <string name="app_volume_title">每个应用的音量控制</string>
+    <string name="app_volume_summary">在音量对话框中显示每个应用的音量按钮</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">输入正确的 PIN 码后自动解锁。注意：这比点击回车确认的安全性稍低。</string>
 </resources>

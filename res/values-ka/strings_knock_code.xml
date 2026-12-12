@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">კაკუნის კოდი</string>
+    <string name="knock_code_create_header">კაკუნის კოდის შექმნა</string>
+    <string name="knock_code_create_hint">შეეხე 4-დან 8-ჯერ კვადრატის ნებისმიერ ადგილას, შემდეგ დააჭირე გაგრძელებას.</string>
+    <string name="knock_code_confirm_header">დაადასტურე კაკუნის კოდი</string>
+    <string name="knock_code_confirm_hint">შეეხე იგივე მიმდევრობას კიდევ ერთხელ.</string>
+    <string name="knock_code_mismatch">ორი კაკუნის კოდი არ დაემთხვა. სცადე ხელახლა.</string>
+    <string name="knock_code_confirm_existing_header">დაადასტურე კაკუნის კოდი</string>
+    <string name="knock_code_confirm_existing_details">თქვენი Knock Code ადასტურებს, რომ თქვენ ხართ</string>
+    <string name="knock_code_wrong">კაკუნის კოდი არასწორია. სცადე ხელახლა.</string>
+    <string name="knock_code_too_many_failed_attempts">"ძალიან ბევრი არასწორი მცდელობა. სცადეთ ხელახლა <xliff:g id="NUMBER">%d</xliff:g> წამში."</string>
+    <string name="knock_code_too_short">შენი კაკუნის კოდი უნდა იყოს მინიმუმ <xliff:g id="count">%1$d</xliff:g> შეხების სიგრძის.</string>
+    <string name="knock_code_continue">"გაგრძელება"</string>
+    <string name="knock_code_confirm_button">"დადასტურება"</string>
+    <string name="knock_code_grid_changed">ბადე შეიცვალა. შექმენი კაკუნის კოდი ახალ ბადეზე.</string>
+    <string name="knock_code_current_summary">ეკრანის ამჟამინდელი ჩაკეტვა · %1$s, <xliff:g id="count">%2$d</xliff:g> შეხება</string>
+    <string name="knock_code_pad_description">კაკუნის კოდის შეხების ზონა</string>
+    <string name="knock_code_taps">შეყვანილია შეხებები: <xliff:g id="count" example="3">%1$d</xliff:g></string>
+</resources>

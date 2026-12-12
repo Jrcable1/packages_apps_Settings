@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">ဤလက်ဟန်ကို အသုံးပြုသောအခါ တုန်ခါရန်</string>
     <string name="now_playing_title">ယခုဖွင့်နေသည်</string>
     <string name="now_playing_summary">အနီးရှိ ဖွင့်နေသော သီချင်းများကို ခွဲခြားရန်</string>
+    <string name="incall_vibration_category">ဖုန်းခေါ်ဆိုမှုအတွင်း တုန်ခါမှုရွေးချယ်စရာများ</string>
+    <string name="incall_vibrate_connect_title">ချိတ်ဆက်သည့်အခါ တုန်ခါရန်</string>
+    <string name="incall_vibrate_call_wait_title">ခေါ်ဆိုမှုစောင့်ဆိုင်းစဉ် တုန်ခါရန်</string>
+    <string name="incall_vibrate_disconnect_title">ဖြတ်တောက်သည့်အခါ တုန်ခါရန်</string>
+    <string name="incall_vibrate_connect_summary">ခေါ်ဆိုမှုကို ကိုင်လိုက်သည့်အခါ</string>
+    <string name="incall_vibrate_call_wait_summary">ခေါ်ဆိုနေစဉ် အခြားခေါ်ဆိုမှု ဝင်လာသည့်အခါ</string>
+    <string name="incall_vibrate_disconnect_summary">ခေါ်ဆိုမှုကို ချလိုက်သည့်အခါ</string>
+    <string name="game_space_title">ဂိမ်းနေရာ</string>
+    <string name="game_space_summary">သင့်ဂိမ်းဆော့ခြင်းအတွေ့အကြုံကို ပိုကောင်းအောင်လုပ်ပါ</string>
+    <string name="app_volume">အက်ပ်အသံအတိုး</string>
+    <string name="app_volume_title">အက်ပ်တစ်ခုချင်းစီ၏ အသံထိန်းချုပ်မှု</string>
+    <string name="app_volume_summary">အသံဒိုင်ယာလော့ခ်တွင် အက်ပ်အသံခလုတ်ကို ပြရန်</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">မှန်ကန်သော PIN ကို ရိုက်ထည့်လျှင် အလိုအလျောက် လော့ခ်ဖွင့်မည်။ Enter နှိပ်ပြီး အတည်ပြုခြင်းထက် လုံခြုံမှု အနည်းငယ်နိမ့်သည်။</string>
 </resources>

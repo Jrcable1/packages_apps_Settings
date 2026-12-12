@@ -8,4 +8,17 @@
     <string name="gesture_wake">Herätä kokonaan</string>
     <string name="doze_gesture_vibrate_summary">Värise, kun tämä ele suoritetaan</string>
     <string name="now_playing_summary">Tunnista lähellä soivat kappaleet</string>
+    <string name="incall_vibration_category">Värinän asetukset puhelun aikana</string>
+    <string name="incall_vibrate_connect_title">Värise yhdistettäessä</string>
+    <string name="incall_vibrate_call_wait_title">Värinä puhelun odottaessa</string>
+    <string name="incall_vibrate_disconnect_title">Värinä katkaistaessa</string>
+    <string name="incall_vibrate_connect_summary">Kun puhelu vastataan</string>
+    <string name="incall_vibrate_call_wait_summary">Kun puhelun aikana tulee toinen puhelu</string>
+    <string name="incall_vibrate_disconnect_summary">Kun puhelu lopetetaan</string>
+    <string name="game_space_title">Pelitila</string>
+    <string name="game_space_summary">Paranna pelikokemustasi</string>
+    <string name="app_volume">Sovelluksen äänenvoimakkuus</string>
+    <string name="app_volume_title">Sovelluskohtainen äänenvoimakkuuden säätö</string>
+    <string name="app_volume_summary">Näytä sovelluskohtainen äänenvoimakkuuden painike äänenvoimakkuuden valintaikkunassa</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Avaa lukitus automaattisesti, jos syötät oikean PIN-koodin. Tämä on hieman vähemmän turvallinen kuin napauttamalla Enter vahvistaaksesi.</string>
 </resources>

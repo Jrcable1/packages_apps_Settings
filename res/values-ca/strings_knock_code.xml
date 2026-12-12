@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Codi de cop</string>
+    <string name="knock_code_create_header">Crea un Codi de cop</string>
+    <string name="knock_code_create_hint">Toca de 4 a 8 vegades en qualsevol lloc del quadrat i després toca Continua.</string>
+    <string name="knock_code_confirm_header">Confirma el teu Codi de cop</string>
+    <string name="knock_code_confirm_hint">Torna a tocar la mateixa seqüència.</string>
+    <string name="knock_code_mismatch">Els dos Codis de cop no coincideixen. Torna-ho a provar.</string>
+    <string name="knock_code_confirm_existing_header">Confirma el teu Codi de cop</string>
+    <string name="knock_code_confirm_existing_details">El Codi de cop verifica que ets tu</string>
+    <string name="knock_code_wrong">Codi de cop incorrecte. Torna-ho a provar.</string>
+    <string name="knock_code_too_many_failed_attempts">"Has superat el nombre d\'intents incorrectes permesos. Torna-ho a provar d\'aquí a <xliff:g id="NUMBER">%d</xliff:g> segons."</string>
+    <string name="knock_code_too_short">El Codi de cop ha de tenir com a mínim <xliff:g id="count">%1$d</xliff:g> tocs.</string>
+    <string name="knock_code_continue">"Continua"</string>
+    <string name="knock_code_confirm_button">"Confirma"</string>
+    <string name="knock_code_grid_changed">La graella ha canviat. Crea el teu Codi de cop a la nova graella.</string>
+    <string name="knock_code_current_summary">Bloqueig actual · %1$s, <xliff:g id="count">%2$d</xliff:g> tocs</string>
+    <string name="knock_code_pad_description">Àrea de toc del Codi de cop</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> tocs introduïts</string>
+</resources>

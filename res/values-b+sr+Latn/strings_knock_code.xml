@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Kod za kucanje</string>
+    <string name="knock_code_create_header">Napravite kod za kucanje</string>
+    <string name="knock_code_create_hint">Dodirnite između 4 i 8 puta bilo gde u kvadratu, pa dodirnite Nastavi.</string>
+    <string name="knock_code_confirm_header">Potvrdite kod za kucanje</string>
+    <string name="knock_code_confirm_hint">Ponovite isti niz dodira.</string>
+    <string name="knock_code_mismatch">Dva koda za kucanje se ne poklapaju. Probajte ponovo.</string>
+    <string name="knock_code_confirm_existing_header">Potvrdite kod za kucanje</string>
+    <string name="knock_code_confirm_existing_details">Vaš kod za kucanje potvrđuje da ste to vi</string>
+    <string name="knock_code_wrong">Pogrešan kod za kucanje. Probajte ponovo.</string>
+    <string name="knock_code_too_many_failed_attempts">"Previše netačnih pokušaja. Probajte ponovo za <xliff:g id="NUMBER">%d</xliff:g> sek."</string>
+    <string name="knock_code_too_short">Kod za kucanje mora imati najmanje <xliff:g id="count">%1$d</xliff:g> dodira.</string>
+    <string name="knock_code_continue">"Nastavi"</string>
+    <string name="knock_code_confirm_button">"Potvrdi"</string>
+    <string name="knock_code_grid_changed">Mreža je promenjena. Napravite kod za kucanje na novoj mreži.</string>
+    <string name="knock_code_current_summary">Trenutno zaključavanje ekrana · %1$s, <xliff:g id="count">%2$d</xliff:g> dodira</string>
+    <string name="knock_code_pad_description">Područje za kod za kucanje</string>
+    <string name="knock_code_taps">Uneto dodira: <xliff:g id="count" example="3">%1$d</xliff:g></string>
+</resources>

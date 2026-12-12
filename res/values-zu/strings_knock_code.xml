@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Ikhodi Yokugquma</string>
+    <string name="knock_code_create_header">Dala iKhodi Yokugquma</string>
+    <string name="knock_code_create_hint">Thinta izikhathi ezingu-4 kuya kwezingu-8 noma kuphi esikwareni, bese uthinta Qhubeka.</string>
+    <string name="knock_code_confirm_header">Qinisekisa iKhodi yakho Yokugquma</string>
+    <string name="knock_code_confirm_hint">Thinta ukulandelana okufanayo futhi.</string>
+    <string name="knock_code_mismatch">Amakhodi amabili Okugquma awahambisani. Zama futhi.</string>
+    <string name="knock_code_confirm_existing_header">Qinisekisa iKhodi yakho Yokugquma</string>
+    <string name="knock_code_confirm_existing_details">IKhodi yakho Yokugquma iqinisekisa ukuthi nguwe</string>
+    <string name="knock_code_wrong">Ikhodi yokuqhaqhaza engalungile. Zama futhi.</string>
+    <string name="knock_code_too_many_failed_attempts">"Imizamo eminingi engalungile. Zama futhi kumasekhondi angu-<xliff:g id="NUMBER">%d</xliff:g>."</string>
+    <string name="knock_code_too_short">Ikhodi yakho yokuqhaqhaza kumele ibe nezithinta ezingu-<xliff:g id="count">%1$d</xliff:g> noma ngaphezulu.</string>
+    <string name="knock_code_continue">"Qhubeka"</string>
+    <string name="knock_code_confirm_button">"Qinisekisa"</string>
+    <string name="knock_code_grid_changed">Igridi ishintshiwe. Dala iKhodi yakho Yokugquma kugridi entsha.</string>
+    <string name="knock_code_current_summary">Ukukhiya isikrini samanje · %1$s, ukuthinta okungu-<xliff:g id="count">%2$d</xliff:g></string>
+    <string name="knock_code_pad_description">Indawo yokuthinta yeKhodi Yokugquma</string>
+    <string name="knock_code_taps">Ukuthinta okungu-<xliff:g id="count" example="3">%1$d</xliff:g> kufakiwe</string>
+</resources>

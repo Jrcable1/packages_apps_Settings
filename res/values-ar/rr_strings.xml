@@ -8,4 +8,17 @@
     <string name="gesture_wake">تشغيل كامل</string>
     <string name="doze_gesture_vibrate_summary">الاهتزاز عند تنفيذ هذه الإيماءة</string>
     <string name="now_playing_summary">تحديد الأغاني المسموعة قريبًا</string>
+    <string name="incall_vibration_category">إعدادات الإهتزاز أثناء المكالمة</string>
+    <string name="incall_vibrate_connect_title">إهتزاز عند الرد على المكالمة</string>
+    <string name="incall_vibrate_call_wait_title">الاهتزاز أثناء انتظار المكالمة</string>
+    <string name="incall_vibrate_disconnect_title">إهتزاز عند قطع المكالمة</string>
+    <string name="incall_vibrate_connect_summary">عند الرد على مكالمة</string>
+    <string name="incall_vibrate_call_wait_summary">عند وصول مكالمة أخرى أثناء مكالمة</string>
+    <string name="incall_vibrate_disconnect_summary">عند إنهاء مكالمة</string>
+    <string name="game_space_title">مساحة الألعاب</string>
+    <string name="game_space_summary">حسّن تجربتك في الألعاب</string>
+    <string name="app_volume">صوت التطبيقات</string>
+    <string name="app_volume_title">التحكم في الصوت لكل تطبيق</string>
+    <string name="app_volume_summary">إظهار زر الصوت لكل تطبيق في خانة الصوت</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">الفعل من (إلغاء) القُفْل تلقائيًا إذا الفعل من (إدخال) رَقَم التعريف الشخصي الصحيح.  يعد هذا أقل أمانًا قليلاً من النقر على إدخال للتأكيد.</string>
 </resources>

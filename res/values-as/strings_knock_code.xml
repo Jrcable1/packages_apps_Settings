@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Knock Code সৃষ্টি কৰক</string>
+    <string name="knock_code_create_hint">বৰ্গটোৰ যিকোনো ঠাইত ৪ৰ পৰা ৮ বাৰলৈ টিপক, তাৰ পিছত চলাই ৰাখক টিপক।</string>
+    <string name="knock_code_confirm_header">আপোনাৰ Knock Code নিশ্চিত কৰক</string>
+    <string name="knock_code_confirm_hint">একেটা ক্ৰম আকৌ টিপক।</string>
+    <string name="knock_code_mismatch">দুটা Knock Code মিলা নাই। আকৌ চেষ্টা কৰক।</string>
+    <string name="knock_code_confirm_existing_header">আপোনাৰ Knock Code নিশ্চিত কৰক</string>
+    <string name="knock_code_confirm_existing_details">আপোনাৰ Knock Code এ প্ৰমাণ কৰে যে আপুনি আপুনিয়েই</string>
+    <string name="knock_code_wrong">ভুল Knock Code। আকৌ চেষ্টা কৰক।</string>
+    <string name="knock_code_too_many_failed_attempts">"বহুসংখ্যক ভুল প্ৰয়াস। <xliff:g id="NUMBER">%d</xliff:g> ছেকেণ্ডত পুনৰ চেষ্টা কৰক।"</string>
+    <string name="knock_code_too_short">আপোনাৰ Knock Code অন্ততপক্ষে <xliff:g id="count">%1$d</xliff:g> টা টিপ থাকিব লাগিব।</string>
+    <string name="knock_code_continue">"অব্যাহত ৰাখক"</string>
+    <string name="knock_code_confirm_button">"নিশ্চিত কৰক"</string>
+    <string name="knock_code_grid_changed">গ্ৰিড সলনি হৈছে। নতুন গ্ৰিডত আপোনাৰ Knock Code সৃষ্টি কৰক।</string>
+    <string name="knock_code_current_summary">বৰ্তমানৰ স্ক্ৰীন লক · %1$s, <xliff:g id="count">%2$d</xliff:g> টা টিপ</string>
+    <string name="knock_code_pad_description">Knock Code টিপাৰ ক্ষেত্ৰ</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> টা টিপ দিয়া হৈছে</string>
+</resources>

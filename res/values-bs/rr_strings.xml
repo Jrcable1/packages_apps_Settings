@@ -8,4 +8,17 @@
     <string name="gesture_wake">Potpuno probudi</string>
     <string name="doze_gesture_vibrate_summary">Vibriraj kada se pokrene ovaj pokret</string>
     <string name="now_playing_summary">Prepoznaj pjesme koje se reproduciraju u blizini</string>
+    <string name="incall_vibration_category">Opcije vibracije tokom poziva</string>
+    <string name="incall_vibrate_connect_title">Vibracija pri povezivanju</string>
+    <string name="incall_vibrate_call_wait_title">Vibracija pri čekajućem pozivu</string>
+    <string name="incall_vibrate_disconnect_title">Vibracija pri prekidu veze</string>
+    <string name="incall_vibrate_connect_summary">Kada se poziv prihvati</string>
+    <string name="incall_vibrate_call_wait_summary">Kada tokom poziva stigne drugi poziv</string>
+    <string name="incall_vibrate_disconnect_summary">Kada se poziv završi</string>
+    <string name="game_space_title">Prostor za igre</string>
+    <string name="game_space_summary">Poboljšajte svoje iskustvo igranja</string>
+    <string name="app_volume">Jačina zvuka aplikacija</string>
+    <string name="app_volume_title">Kontrola jačine zvuka po aplikaciji</string>
+    <string name="app_volume_summary">Prikaži dugme za jačinu zvuka po aplikaciji u dijalogu jačine</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Automatski otključava kada unesete ispravan PIN. Ovo je malo manje sigurno nego dodir na Enter za potvrdu.</string>
 </resources>

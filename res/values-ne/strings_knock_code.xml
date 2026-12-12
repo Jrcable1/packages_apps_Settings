@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">नक कोड</string>
+    <string name="knock_code_create_header">नक कोड बनाउनुहोस्</string>
+    <string name="knock_code_create_hint">वर्गभित्र कहीँ पनि ४ देखि ८ पटकसम्म ट्याप गर्नुहोस्, त्यसपछि जारी राख्न ट्याप गर्नुहोस्।</string>
+    <string name="knock_code_confirm_header">आफ्नो नक कोड निश्चित गर्नुहोस्</string>
+    <string name="knock_code_confirm_hint">उही अनुक्रम फेरि ट्याप गर्नुहोस्।</string>
+    <string name="knock_code_mismatch">दुवै नक कोड मिलेनन्। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="knock_code_confirm_existing_header">आफ्नो नक कोड निश्चित गर्नुहोस्</string>
+    <string name="knock_code_confirm_existing_details">तपाईं नै हो भनी पुष्टि गर्न आफ्नो नक कोड</string>
+    <string name="knock_code_wrong">नक कोड गलत छ। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="knock_code_too_many_failed_attempts">"अत्यन्तै धेरै गलत प्रयास। <xliff:g id="NUMBER">%d</xliff:g> सेकेन्ड पछि पुन: प्रयास गर्नुहोस्।"</string>
+    <string name="knock_code_too_short">तपाईंको नक कोड कम्तीमा <xliff:g id="count">%1$d</xliff:g> ट्याप लामो हुनुपर्छ।</string>
+    <string name="knock_code_continue">"जारी राख्नुहोस्"</string>
+    <string name="knock_code_confirm_button">"पुष्टि गर्नुहोस्"</string>
+    <string name="knock_code_grid_changed">ग्रिड बदलियो। नयाँ ग्रिडमा आफ्नो नक कोड बनाउनुहोस्।</string>
+    <string name="knock_code_current_summary">हालको स्क्रिन लक · %1$s, <xliff:g id="count">%2$d</xliff:g> ट्याप</string>
+    <string name="knock_code_pad_description">नक कोड ट्याप क्षेत्र</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> ट्याप प्रविष्ट गरियो</string>
+</resources>

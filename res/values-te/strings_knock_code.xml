@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">నాక్ కోడ్</string>
+    <string name="knock_code_create_header">నాక్ కోడ్‌ను సృష్టించండి</string>
+    <string name="knock_code_create_hint">చతురస్రంలో ఎక్కడైనా 4 నుండి 8 సార్లు ట్యాప్ చేసి, ఆపై కొనసాగించు నొక్కండి.</string>
+    <string name="knock_code_confirm_header">మీ నాక్ కోడ్‌ను నిర్ధారించండి</string>
+    <string name="knock_code_confirm_hint">అదే క్రమాన్ని మళ్లీ ట్యాప్ చేయండి.</string>
+    <string name="knock_code_mismatch">రెండు నాక్ కోడ్‌లు సరిపోలలేదు. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="knock_code_confirm_existing_header">మీ నాక్ కోడ్‌ను నిర్ధారించండి</string>
+    <string name="knock_code_confirm_existing_details">మీ నాక్ కోడ్ మీరేనని ధృవీకరిస్తుంది</string>
+    <string name="knock_code_wrong">తప్పు నాక్ కోడ్. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="knock_code_too_many_failed_attempts">"చాలా ఎక్కువ తప్పు ప్రయత్నాలు చేశారు. <xliff:g id="NUMBER">%d</xliff:g> సెకన్లలో మళ్లీ ట్రై చేయండి."</string>
+    <string name="knock_code_too_short">మీ నాక్ కోడ్ కనీసం <xliff:g id="count">%1$d</xliff:g> ట్యాప్‌లు ఉండాలి.</string>
+    <string name="knock_code_continue">"కొనసాగించండి"</string>
+    <string name="knock_code_confirm_button">"నిర్ధారించండి"</string>
+    <string name="knock_code_grid_changed">గ్రిడ్ మారింది. కొత్త గ్రిడ్‌పై మీ నాక్ కోడ్‌ను సృష్టించండి.</string>
+    <string name="knock_code_current_summary">ప్రస్తుత స్క్రీన్ లాక్ · %1$s, <xliff:g id="count">%2$d</xliff:g> ట్యాప్‌లు</string>
+    <string name="knock_code_pad_description">నాక్ కోడ్ ట్యాప్ ప్రాంతం</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> ట్యాప్‌లు నమోదయ్యాయి</string>
+</resources>

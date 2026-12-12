@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">ノック コード</string>
+    <string name="knock_code_create_header">ノック コードを作成</string>
+    <string name="knock_code_create_hint">四角形の中を 4～8 回タップし、「続行」をタップしてください。</string>
+    <string name="knock_code_confirm_header">ノック コードを確認</string>
+    <string name="knock_code_confirm_hint">同じ順番でもう一度タップしてください。</string>
+    <string name="knock_code_mismatch">2 つのノック コードが一致しません。もう一度お試しください。</string>
+    <string name="knock_code_confirm_existing_header">ノック コードを確認</string>
+    <string name="knock_code_confirm_existing_details">ノック コードで本人確認します</string>
+    <string name="knock_code_wrong">ノック コードが違います。もう一度お試しください。</string>
+    <string name="knock_code_too_many_failed_attempts">"誤った回数が多すぎます。<xliff:g id="NUMBER">%d</xliff:g>秒後にもう一度お試しください。"</string>
+    <string name="knock_code_too_short">ノック コードは <xliff:g id="count">%1$d</xliff:g> 回以上のタップが必要です。</string>
+    <string name="knock_code_continue">"続行"</string>
+    <string name="knock_code_confirm_button">"確認"</string>
+    <string name="knock_code_grid_changed">グリッドが変更されました。新しいグリッドでノック コードを作成してください。</string>
+    <string name="knock_code_current_summary">現在の画面ロック · %1$s、<xliff:g id="count">%2$d</xliff:g> 回タップ</string>
+    <string name="knock_code_pad_description">ノック コードのタップ領域</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> 回タップ済み</string>
+</resources>

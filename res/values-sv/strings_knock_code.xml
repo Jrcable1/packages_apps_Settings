@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knackkod</string>
+    <string name="knock_code_create_header">Skapa en knackkod</string>
+    <string name="knock_code_create_hint">Tryck 4 till 8 gånger var som helst i rutan och tryck sedan på Fortsätt.</string>
+    <string name="knock_code_confirm_header">Bekräfta din knackkod</string>
+    <string name="knock_code_confirm_hint">Tryck samma sekvens igen.</string>
+    <string name="knock_code_mismatch">De två knackkoderna stämde inte överens. Försök igen.</string>
+    <string name="knock_code_confirm_existing_header">Bekräfta din knackkod</string>
+    <string name="knock_code_confirm_existing_details">Din knackkod verifierar att det är du</string>
+    <string name="knock_code_wrong">Fel knackkod. Försök igen.</string>
+    <string name="knock_code_too_many_failed_attempts">"För många felaktiga försök. Försök igen om <xliff:g id="NUMBER">%d</xliff:g> sekunder."</string>
+    <string name="knock_code_too_short">Din knackkod måste vara minst <xliff:g id="count">%1$d</xliff:g> tryck lång.</string>
+    <string name="knock_code_continue">"Fortsätt"</string>
+    <string name="knock_code_confirm_button">"Bekräfta"</string>
+    <string name="knock_code_grid_changed">Rutnätet ändrades. Skapa din knackkod på det nya rutnätet.</string>
+    <string name="knock_code_current_summary">Nuvarande skärmlås · %1$s, <xliff:g id="count">%2$d</xliff:g> tryck</string>
+    <string name="knock_code_pad_description">Område för knackkod</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> tryck angivna</string>
+</resources>

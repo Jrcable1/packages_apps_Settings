@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Buat Knock Code</string>
+    <string name="knock_code_create_hint">Ketuk 4 sampai 8 kali di mana saja dalam kotak, lalu ketuk Lanjutkan.</string>
+    <string name="knock_code_confirm_header">Konfirmasi Knock Code Anda</string>
+    <string name="knock_code_confirm_hint">Ketuk urutan yang sama sekali lagi.</string>
+    <string name="knock_code_mismatch">Kedua Knock Code tidak cocok. Coba lagi.</string>
+    <string name="knock_code_confirm_existing_header">Konfirmasi Knock Code Anda</string>
+    <string name="knock_code_confirm_existing_details">Knock Code Anda memverifikasi bahwa ini Anda</string>
+    <string name="knock_code_wrong">Knock Code salah. Coba lagi.</string>
+    <string name="knock_code_too_many_failed_attempts">"Terlalu banyak kesalahan pola. Coba kembali dalam <xliff:g id="NUMBER">%d</xliff:g> detik."</string>
+    <string name="knock_code_too_short">Knock Code Anda harus terdiri dari minimal <xliff:g id="count">%1$d</xliff:g> ketukan.</string>
+    <string name="knock_code_continue">"Lanjutkan"</string>
+    <string name="knock_code_confirm_button">"Konfirmasi"</string>
+    <string name="knock_code_grid_changed">Kisi berubah. Buat Knock Code Anda pada kisi yang baru.</string>
+    <string name="knock_code_current_summary">Kunci layar saat ini · %1$s, <xliff:g id="count">%2$d</xliff:g> ketukan</string>
+    <string name="knock_code_pad_description">Area ketuk Knock Code</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> ketukan dimasukkan</string>
+</resources>

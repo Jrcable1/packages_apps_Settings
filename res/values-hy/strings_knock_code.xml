@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Ստեղծեք Knock Code</string>
+    <string name="knock_code_create_hint">Հպեք 4-ից 8 անգամ ցանկացած տեղ քառակուսու մեջ, ապա հպեք Շարունակել։</string>
+    <string name="knock_code_confirm_header">Հաստատեք ձեր Knock Code-ը</string>
+    <string name="knock_code_confirm_hint">Կրկնեք նույն հաջորդականությունը։</string>
+    <string name="knock_code_mismatch">Երկու Knock Code-երը չեն համընկնում։ Փորձեք կրկին։</string>
+    <string name="knock_code_confirm_existing_header">Հաստատեք ձեր Knock Code-ը</string>
+    <string name="knock_code_confirm_existing_details">Ձեր Knock Code-ը հաստատում է, որ դուք եք</string>
+    <string name="knock_code_wrong">Սխալ Knock Code։ Փորձեք կրկին։</string>
+    <string name="knock_code_too_many_failed_attempts">"Չափից շատ սխալ փորձ է կատարվել: Նորից փորձեք <xliff:g id="NUMBER">%d</xliff:g> վայրկյանից:"</string>
+    <string name="knock_code_too_short">Ձեր Knock Code-ը պետք է լինի առնվազն <xliff:g id="count">%1$d</xliff:g> հպում երկար։</string>
+    <string name="knock_code_continue">"Շարունակել"</string>
+    <string name="knock_code_confirm_button">"Հաստատել"</string>
+    <string name="knock_code_grid_changed">Ցանցը փոխվել է։ Ստեղծեք ձեր Knock Code-ը նոր ցանցի վրա։</string>
+    <string name="knock_code_current_summary">Ընթացիկ էկրանի կողպում · %1$s, <xliff:g id="count">%2$d</xliff:g> հպում</string>
+    <string name="knock_code_pad_description">Knock Code-ի հպման տարածք</string>
+    <string name="knock_code_taps">Մուտքագրված է <xliff:g id="count" example="3">%1$d</xliff:g> հպում</string>
+</resources>

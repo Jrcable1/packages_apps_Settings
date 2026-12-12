@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Kloppatroon</string>
+    <string name="knock_code_create_header">Een kloppatroon maken</string>
+    <string name="knock_code_create_hint">Tik 4 tot 8 keer ergens in het vierkant en tik vervolgens op Doorgaan.</string>
+    <string name="knock_code_confirm_header">Bevestig je kloppatroon</string>
+    <string name="knock_code_confirm_hint">Tik dezelfde reeks nog een keer.</string>
+    <string name="knock_code_mismatch">De twee kloppatronen kwamen niet overeen. Probeer het opnieuw.</string>
+    <string name="knock_code_confirm_existing_header">Bevestig je kloppatroon</string>
+    <string name="knock_code_confirm_existing_details">Je kloppatroon bevestigt dat jij het bent</string>
+    <string name="knock_code_wrong">Onjuiste Knock Code. Probeer opnieuw.</string>
+    <string name="knock_code_too_many_failed_attempts">"Te veel onjuiste pogingen. Probeer het over <xliff:g id="NUMBER">%d</xliff:g> seconden opnieuw."</string>
+    <string name="knock_code_too_short">Je Knock Code moet minimaal <xliff:g id="count">%1$d</xliff:g> tikken lang zijn.</string>
+    <string name="knock_code_continue">"Doorgaan"</string>
+    <string name="knock_code_confirm_button">"Bevestigen"</string>
+    <string name="knock_code_grid_changed">Raster gewijzigd. Maak je Knock Code op het nieuwe raster.</string>
+    <string name="knock_code_current_summary">Huidige schermvergrendeling · %1$s, <xliff:g id="count">%2$d</xliff:g> tikken</string>
+    <string name="knock_code_pad_description">Tikgebied Knock Code</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> tikken ingevoerd</string>
+</resources>

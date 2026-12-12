@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">নক কোড</string>
+    <string name="knock_code_create_header">নক কোড তৈরি করুন</string>
+    <string name="knock_code_create_hint">বর্গক্ষেত্রের যেকোনো জায়গায় ৪ থেকে ৮ বার ট্যাপ করুন, তারপর চালিয়ে যান-এ ট্যাপ করুন।</string>
+    <string name="knock_code_confirm_header">আপনার নক কোড নিশ্চিত করুন</string>
+    <string name="knock_code_confirm_hint">একই ক্রম আবার ট্যাপ করুন।</string>
+    <string name="knock_code_mismatch">দুটি নক কোড মেলেনি। আবার চেষ্টা করুন।</string>
+    <string name="knock_code_confirm_existing_header">আপনার নক কোড নিশ্চিত করুন</string>
+    <string name="knock_code_confirm_existing_details">আপনার নক কোড যাচাই করে যে আপনিই আছেন</string>
+    <string name="knock_code_wrong">ভুল নক কোড। আবার চেষ্টা করুন।</string>
+    <string name="knock_code_too_many_failed_attempts">"অনেকবার ভুল প্রচেষ্টা করা হয়েছে৷ <xliff:g id="NUMBER">%d</xliff:g> সেকেন্ডের মধ্যে আবার চেষ্টা করুন৷"</string>
+    <string name="knock_code_too_short">আপনার নক কোডে কমপক্ষে <xliff:g id="count">%1$d</xliff:g>টি ট্যাপ থাকতে হবে।</string>
+    <string name="knock_code_continue">"চালিয়ে যান"</string>
+    <string name="knock_code_confirm_button">"কনফার্ম করুন"</string>
+    <string name="knock_code_grid_changed">গ্রিড বদলেছে। নতুন গ্রিডে আপনার নক কোড তৈরি করুন।</string>
+    <string name="knock_code_current_summary">বর্তমান স্ক্রিন লক · %1$s, <xliff:g id="count">%2$d</xliff:g>টি ট্যাপ</string>
+    <string name="knock_code_pad_description">নক কোড ট্যাপ এলাকা</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g>টি ট্যাপ দেওয়া হয়েছে</string>
+</resources>

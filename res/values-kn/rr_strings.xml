@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">ಈ ಸನ್ನೆ ಬಳಸಿದಾಗ ಕಂಪಿಸಿ</string>
     <string name="now_playing_title">ಈಗ ಪ್ಲೇ ಆಗುತ್ತಿದೆ</string>
     <string name="now_playing_summary">ಹತ್ತಿರದಲ್ಲಿ ಪ್ಲೇ ಆಗುತ್ತಿರುವ ಹಾಡುಗಳನ್ನು ಗುರುತಿಸಿ</string>
+    <string name="incall_vibration_category">ಕರೆಯ ಸಮಯದ ಕಂಪನ ಆಯ್ಕೆಗಳು</string>
+    <string name="incall_vibrate_connect_title">ಸಂಪರ್ಕಗೊಂಡಾಗ ಕಂಪಿಸು</string>
+    <string name="incall_vibrate_call_wait_title">ಕರೆ ನಿರೀಕ್ಷೆಯಲ್ಲಿ ಕಂಪಿಸು</string>
+    <string name="incall_vibrate_disconnect_title">ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಾಗ ವೈಬ್ರೇಟ್ ಮಾಡಿ</string>
+    <string name="incall_vibrate_connect_summary">ಕರೆ ಸ್ವೀಕರಿಸಿದಾಗ</string>
+    <string name="incall_vibrate_call_wait_summary">ಕರೆಯ ಸಮಯದಲ್ಲಿ ಇನ್ನೊಂದು ಕರೆ ಬಂದಾಗ</string>
+    <string name="incall_vibrate_disconnect_summary">ಕರೆ ಕಟ್ ಆದಾಗ</string>
+    <string name="game_space_title">ಗೇಮ್ ಸ್ಪೇಸ್</string>
+    <string name="game_space_summary">ನಿಮ್ಮ ಗೇಮಿಂಗ್ ಅನುಭವವನ್ನು ಉತ್ತಮಗೊಳಿಸಿ</string>
+    <string name="app_volume">ಆ್ಯಪ್ ವಾಲ್ಯೂಮ್</string>
+    <string name="app_volume_title">ಆ್ಯಪ್ ಪ್ರತಿ ವಾಲ್ಯೂಮ್ ನಿಯಂತ್ರಣ</string>
+    <string name="app_volume_summary">ವಾಲ್ಯೂಮ್ ಡೈಲಾಗ್‌ನಲ್ಲಿ ಆ್ಯಪ್ ಪ್ರತಿ ವಾಲ್ಯೂಮ್ ಬಟನ್ ತೋರಿಸಿ</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">ಸರಿಯಾದ ಪಿನ್ ನಮೂದಿಸಿದರೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅನ್‌ಲಾಕ್ ಆಗುತ್ತದೆ. ಇದು ಎಂಟರ್ ಒತ್ತಿ ದೃಢೀಕರಿಸುವುದಕ್ಕಿಂತ ಸ್ವಲ್ಪ ಕಡಿಮೆ ಸುರಕ್ಷಿತ.</string>
 </resources>

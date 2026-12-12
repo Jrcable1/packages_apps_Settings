@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Koputuskood</string>
+    <string name="knock_code_create_header">Loo koputuskood</string>
+    <string name="knock_code_create_hint">Koputa ruudus suvaliselt 4 kuni 8 korda ja seejärel koputa nuppu Jätka.</string>
+    <string name="knock_code_confirm_header">Kinnita oma koputuskood</string>
+    <string name="knock_code_confirm_hint">Koputa sama järjestust uuesti.</string>
+    <string name="knock_code_mismatch">Kaks koputuskoodi ei klappinud. Proovi uuesti.</string>
+    <string name="knock_code_confirm_existing_header">Kinnita oma koputuskood</string>
+    <string name="knock_code_confirm_existing_details">Sinu koputuskood kinnitab, et oled sina</string>
+    <string name="knock_code_wrong">Vale koputuskood. Proovi uuesti.</string>
+    <string name="knock_code_too_many_failed_attempts">"Liiga palju valesid katseid. Proovige uuesti <xliff:g id="NUMBER">%d</xliff:g> sekundi pärast."</string>
+    <string name="knock_code_too_short">Koputuskood peab olema vähemalt <xliff:g id="count">%1$d</xliff:g> koputust pikk.</string>
+    <string name="knock_code_continue">"Jätka"</string>
+    <string name="knock_code_confirm_button">"Kinnita"</string>
+    <string name="knock_code_grid_changed">Ruudustik muutus. Loo oma koputuskood uuel ruudustikul.</string>
+    <string name="knock_code_current_summary">Praegune ekraanilukk · %1$s, <xliff:g id="count">%2$d</xliff:g> koputust</string>
+    <string name="knock_code_pad_description">Koputuskoodi puuteala</string>
+    <string name="knock_code_taps">Sisestatud koputusi: <xliff:g id="count" example="3">%1$d</xliff:g></string>
+</resources>

@@ -2,4 +2,5 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="doze_gesture_vibrate_title">Adborth habtig</string>
     <string name="now_playing_title">Yn Chwarae Nawr</string>
+    <string name="incall_vibrate_call_wait_title">Dirgrynu wrth i alwad aros</string>
 </resources>

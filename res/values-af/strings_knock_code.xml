@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Klopkode</string>
+    <string name="knock_code_create_header">Skep \'n klopkode</string>
+    <string name="knock_code_create_hint">Tik 4 tot 8 keer enige plek in die vierkant en tik dan Gaan voort.</string>
+    <string name="knock_code_confirm_header">Bevestig jou klopkode</string>
+    <string name="knock_code_confirm_hint">Tik dieselfde reeks weer.</string>
+    <string name="knock_code_mismatch">Die twee klopkodes stem nie ooreen nie. Probeer weer.</string>
+    <string name="knock_code_confirm_existing_header">Bevestig jou klopkode</string>
+    <string name="knock_code_confirm_existing_details">Jou klopkode bevestig dat dit jy is</string>
+    <string name="knock_code_wrong">Verkeerde klopkode. Probeer weer.</string>
+    <string name="knock_code_too_many_failed_attempts">"Te veel verkeerde pogings. Probeer oor <xliff:g id="NUMBER">%d</xliff:g> sekondes weer."</string>
+    <string name="knock_code_too_short">Jou klopkode moet ten minste <xliff:g id="count">%1$d</xliff:g> tikke lank wees.</string>
+    <string name="knock_code_continue">"Gaan voort"</string>
+    <string name="knock_code_confirm_button">"Bevestig"</string>
+    <string name="knock_code_grid_changed">Rooster verander. Skep jou klopkode op die nuwe rooster.</string>
+    <string name="knock_code_current_summary">Huidige skermslot · %1$s, <xliff:g id="count">%2$d</xliff:g> tikke</string>
+    <string name="knock_code_pad_description">Tikarea vir klopkode</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> tikke ingevoer</string>
+</resources>

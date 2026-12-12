@@ -8,4 +8,17 @@
     <string name="now_playing_title">"En écoute"</string>
     <string name="doze_gesture_vibrate_summary">Vibrer lorsque ce geste est déclenché</string>
     <string name="now_playing_summary">Identifier les morceaux diffusés à proximité</string>
+    <string name="incall_vibration_category">Vibration pour les appels</string>
+    <string name="incall_vibrate_connect_title">Vibrer à la prise d\'appel</string>
+    <string name="incall_vibrate_call_wait_title">Vibrer en cas d\'appel en attente</string>
+    <string name="incall_vibrate_disconnect_title">Vibrer à la fin d\'appel</string>
+    <string name="incall_vibrate_connect_summary">Lorsqu\'un appel est décroché</string>
+    <string name="incall_vibrate_call_wait_summary">Lorsqu\'un autre appel arrive pendant un appel</string>
+    <string name="incall_vibrate_disconnect_summary">Lorsqu\'un appel est raccroché</string>
+    <string name="game_space_title">Espace jeu</string>
+    <string name="game_space_summary">Améliore votre expérience de jeu</string>
+    <string name="app_volume">Volume par application</string>
+    <string name="app_volume_title">Contrôle du volume par application</string>
+    <string name="app_volume_summary">Afficher le bouton de volume par application dans la fenêtre de volume</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Déverrouiller automatiquement si vous saisissez un code PIN correct. Ceci est légèrement moins sécurisé que d\'appuyer sur Entrée pour confirmer.</string>
 </resources>

@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">ញ័រនៅពេលធ្វើចលនានេះ</string>
     <string name="now_playing_title">កំពុងចាក់</string>
     <string name="now_playing_summary">ស្គាល់បទចម្រៀងដែលកំពុងចាក់នៅជិតៗ</string>
+    <string name="incall_vibration_category">ជម្រើសការញ័រពេលកំពុងហៅទូរស័ព្ទ</string>
+    <string name="incall_vibrate_connect_title">ញ័រពេលភ្ជាប់</string>
+    <string name="incall_vibrate_call_wait_title">ញ័រពេលមានការហៅរង់ចាំ</string>
+    <string name="incall_vibrate_disconnect_title">ញ័រពេលផ្ដាច់</string>
+    <string name="incall_vibrate_connect_summary">នៅពេលទទួលការហៅ</string>
+    <string name="incall_vibrate_call_wait_summary">នៅពេលមានការហៅចូលថ្មីក្នុងអំឡុងការហៅ</string>
+    <string name="incall_vibrate_disconnect_summary">នៅពេលបញ្ចប់ការហៅ</string>
+    <string name="game_space_title">កន្លែងហ្គេម</string>
+    <string name="game_space_summary">បង្កើនបទពិសោធន៍ល្បែងរបស់អ្នក</string>
+    <string name="app_volume">កម្រិតសំឡេងកម្មវិធី</string>
+    <string name="app_volume_title">ការគ្រប់គ្រងកម្រិតសំឡេងតាមកម្មវិធី</string>
+    <string name="app_volume_summary">បង្ហាញប៊ូតុងកម្រិតសំឡេងតាមកម្មវិធីនៅក្នុងប្រអប់កម្រិតសំឡេង</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">ដោះសោដោយស្វ័យប្រវត្តិ ប្រសិនបើអ្នកបញ្ចូល PIN ត្រឹមត្រូវ។ វាមានសុវត្ថិភាពតិចជាងបន្តិចបើធៀបនឹងការចុច Enter ដើម្បីបញ្ជាក់។</string>
 </resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">קוד דפיקות</string>
+    <string name="knock_code_create_header">יצירת קוד דפיקות</string>
+    <string name="knock_code_create_hint">הקישו 4 עד 8 פעמים בכל מקום בריבוע, ואז הקישו על המשך.</string>
+    <string name="knock_code_confirm_header">אישור קוד הדפיקות</string>
+    <string name="knock_code_confirm_hint">הקישו שוב את אותו הרצף.</string>
+    <string name="knock_code_mismatch">שני קודי הדפיקות אינם תואמים. נסו שוב.</string>
+    <string name="knock_code_confirm_existing_header">אישור קוד הדפיקות</string>
+    <string name="knock_code_confirm_existing_details">קוד הדפיקות מאמת שאתם אתם</string>
+    <string name="knock_code_wrong">קוד הדפיקות שגוי. נסו שוב.</string>
+    <string name="knock_code_too_many_failed_attempts">"יותר מדי ניסיונות שגויים. אפשר לנסות שוב בעוד <xliff:g id="NUMBER">%d</xliff:g> שניות."</string>
+    <string name="knock_code_too_short">קוד הדפיקות חייב להכיל לפחות <xliff:g id="count">%1$d</xliff:g> הקשות.</string>
+    <string name="knock_code_continue">"המשך"</string>
+    <string name="knock_code_confirm_button">"אישור"</string>
+    <string name="knock_code_grid_changed">הרשת השתנתה. צרו את קוד הדפיקות על הרשת החדשה.</string>
+    <string name="knock_code_current_summary">נעילת המסך הנוכחית · %1$s, <xliff:g id="count">%2$d</xliff:g> הקשות</string>
+    <string name="knock_code_pad_description">אזור הקשה של קוד הדפיקות</string>
+    <string name="knock_code_taps">הוזנו <xliff:g id="count" example="3">%1$d</xliff:g> הקשות</string>
+</resources>

@@ -8,4 +8,17 @@
     <string name="gesture_wake">Täielikult äratamine</string>
     <string name="doze_gesture_vibrate_summary">Vibreeri selle žesti kasutamisel</string>
     <string name="now_playing_summary">Tuvasta läheduses esitatavad laulud</string>
+    <string name="incall_vibration_category">Kõne vibratsiooni valikud</string>
+    <string name="incall_vibrate_connect_title">Vibreeri ühendamisel</string>
+    <string name="incall_vibrate_call_wait_title">Vibreeri kõne koputusel</string>
+    <string name="incall_vibrate_disconnect_title">Vibreeri katkemisel</string>
+    <string name="incall_vibrate_connect_summary">Kui kõne vastu võetakse</string>
+    <string name="incall_vibrate_call_wait_summary">Kui kõne ajal tuleb teine kõne</string>
+    <string name="incall_vibrate_disconnect_summary">Kui kõne lõpetatakse</string>
+    <string name="game_space_title">Mänguruum</string>
+    <string name="game_space_summary">Paranda oma mängukogemust</string>
+    <string name="app_volume">Rakenduse helitugevus</string>
+    <string name="app_volume_title">Rakendusepõhine helitugevuse juhtimine</string>
+    <string name="app_volume_summary">Kuva rakendusepõhise helitugevuse nuppu helitugevuse hüpikul</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Ava automaatselt õige PINi sisestamisel. See on natuke vähem turvaline, kui Enteri vajutamine kinnitamiseks.</string>
 </resources>

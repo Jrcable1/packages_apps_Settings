@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Knock Code үүсгэх</string>
+    <string name="knock_code_create_hint">Дэлгэцийн аль ч хэсэгт 4-8 удаа товшоод Үргэлжлүүлэх дарна уу.</string>
+    <string name="knock_code_confirm_header">Knock Code-оо баталгаажуулна уу</string>
+    <string name="knock_code_confirm_hint">Ижил дарааллыг дахин товшино уу.</string>
+    <string name="knock_code_mismatch">Хоёр Knock Code таарсангүй. Дахин оролдоно уу.</string>
+    <string name="knock_code_confirm_existing_header">Knock Code-оо баталгаажуулна уу</string>
+    <string name="knock_code_confirm_existing_details">Таны Knock Code таныг баталгаажуулна</string>
+    <string name="knock_code_wrong">Knock Code буруу байна. Дахин оролдоно уу.</string>
+    <string name="knock_code_too_many_failed_attempts">"Хэт олон удаа буруу оруулсан байна. <xliff:g id="NUMBER">%d</xliff:g> секундын дараа дахин оролдоно уу."</string>
+    <string name="knock_code_too_short">Таны Knock Code дор хаяж <xliff:g id="count">%1$d</xliff:g> товшилттай байх ёстой.</string>
+    <string name="knock_code_continue">"Үргэлжлүүлэх"</string>
+    <string name="knock_code_confirm_button">"Баталгаажуулах"</string>
+    <string name="knock_code_grid_changed">Тор өөрчлөгдлөө. Шинэ торон дээр Knock Code-оо үүсгэнэ үү.</string>
+    <string name="knock_code_current_summary">Одоогийн дэлгэцийн түгжээ · %1$s, <xliff:g id="count">%2$d</xliff:g> товшилт</string>
+    <string name="knock_code_pad_description">Knock Code товших талбар</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> товшилт оруулсан</string>
+</resources>

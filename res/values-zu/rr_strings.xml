@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_title">Impendulo yokuthinta</string>
     <string name="doze_gesture_vibrate_summary">Dlidliza uma lo kuthinta usebenza</string>
     <string name="now_playing_summary">Hlonza amaculo adlalwa eduze</string>
+    <string name="incall_vibration_category">Izinketho zokudlidliza ngesikhathi sekholi</string>
+    <string name="incall_vibrate_connect_title">Dlidliza uma kuxhunywa</string>
+    <string name="incall_vibrate_call_wait_title">Dlidliza uma kukhona ikholi elindile</string>
+    <string name="incall_vibrate_disconnect_title">Dlidliza uma kususwa ukuxhumana</string>
+    <string name="incall_vibrate_connect_summary">Uma ikholi iphendulwa</string>
+    <string name="incall_vibrate_call_wait_summary">Uma enye ikholi ingena ngesikhathi sekholi</string>
+    <string name="incall_vibrate_disconnect_summary">Uma ikholi inqanyuliwe</string>
+    <string name="game_space_title">Isikhala sokudlala</string>
+    <string name="game_space_summary">Thuthukisa ukudlala kwakho</string>
+    <string name="app_volume">Ivolumu yohlelo</string>
+    <string name="app_volume_title">Ukulawula ivolumu ngohlelo ngalunye</string>
+    <string name="app_volume_summary">Bonisa inkinobho yevolumu yohlelo ngalunye engxoxweni yevolumu</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Vula ngokuzenzakalelayo uma ufaka i-PIN elungile. Lokhu kuphephile kancane kunokuthinta u-Enter ukuze uqinisekise.</string>
 </resources>

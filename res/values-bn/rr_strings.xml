@@ -8,4 +8,17 @@
     <string name="gesture_wake">পুরোপুরি জাগান</string>
     <string name="doze_gesture_vibrate_summary">এই ইশারাটি সক্রিয় হলে কম্পন করুন</string>
     <string name="now_playing_summary">আশপাশে বাজতে থাকা গান শনাক্ত করুন</string>
+    <string name="incall_vibration_category">কলের ভেতরে কম্পন</string>
+    <string name="incall_vibrate_connect_title">সংযোগ হতেই কম্পন হোক</string>
+    <string name="incall_vibrate_call_wait_title">ভিন্ন কলে থাকলে কম্পন হোক</string>
+    <string name="incall_vibrate_disconnect_title">সংযোগ বিচ্ছিন্ন হলে ভাইব্রেট করুন</string>
+    <string name="incall_vibrate_connect_summary">কল ধরা হলে</string>
+    <string name="incall_vibrate_call_wait_summary">কলের সময় আরেকটি কল এলে</string>
+    <string name="incall_vibrate_disconnect_summary">কল কেটে গেলে</string>
+    <string name="game_space_title">গেম স্পেস</string>
+    <string name="game_space_summary">আপনার গেমিং অভিজ্ঞতা উন্নত করুন</string>
+    <string name="app_volume">অ্যাপ ভলিউম</string>
+    <string name="app_volume_title">প্রতি-অ্যাপ ভলিউম নিয়ন্ত্রণ</string>
+    <string name="app_volume_summary">ভলিউম ডায়ালগে প্রতি-অ্যাপ ভলিউম বোতাম দেখান</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">আপনি একটি সঠিক পিন ইনপুট করলে স্বয়ংক্রিয়ভাবে আনলক করুন।  নিশ্চিত করতে এন্টার ট্যাপ করার চেয়ে এটি কিছুটা কম নিরাপদ।</string>
 </resources>

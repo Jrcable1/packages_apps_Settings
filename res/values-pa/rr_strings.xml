@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">ਇਹ ਇਸ਼ਾਰਾ ਵਰਤਣ ʼਤੇ ਵਾਈਬ੍ਰੇਟ ਕਰੋ</string>
     <string name="now_playing_title">ਹੁਣ ਚੱਲ ਰਿਹਾ ਹੈ</string>
     <string name="now_playing_summary">ਨੇੜੇ ਵੱਜ ਰਹੇ ਗਾਣਿਆਂ ਦੀ ਪਛਾਣ ਕਰੋ</string>
+    <string name="incall_vibration_category">ਕਾਲ ਦੌਰਾਨ ਵਾਈਬ੍ਰੇਸ਼ਨ ਵਿਕਲਪ</string>
+    <string name="incall_vibrate_connect_title">ਜੁੜਨ ʼਤੇ ਵਾਈਬ੍ਰੇਟ ਕਰੋ</string>
+    <string name="incall_vibrate_call_wait_title">ਕਾਲ ਉਡੀਕ \'ਤੇ ਵਾਈਬ੍ਰੇਟ ਕਰੋ</string>
+    <string name="incall_vibrate_disconnect_title">ਡਿਸਕਨੈਕਟ ʼਤੇ ਵਾਈਬ੍ਰੇਟ ਕਰੋ</string>
+    <string name="incall_vibrate_connect_summary">ਜਦੋਂ ਕਾਲ ਚੁੱਕੀ ਜਾਵੇ</string>
+    <string name="incall_vibrate_call_wait_summary">ਕਾਲ ਦੌਰਾਨ ਕੋਈ ਹੋਰ ਕਾਲ ਆਉਣ ʼਤੇ</string>
+    <string name="incall_vibrate_disconnect_summary">ਜਦੋਂ ਕਾਲ ਕੱਟੀ ਜਾਵੇ</string>
+    <string name="game_space_title">ਗੇਮ ਸਪੇਸ</string>
+    <string name="game_space_summary">ਆਪਣਾ ਗੇਮਿੰਗ ਤਜਰਬਾ ਬਿਹਤਰ ਬਣਾਓ</string>
+    <string name="app_volume">ਐਪ ਵੌਲਿਊਮ</string>
+    <string name="app_volume_title">ਪ੍ਰਤੀ-ਐਪ ਵੌਲਿਊਮ ਕੰਟਰੋਲ</string>
+    <string name="app_volume_summary">ਵੌਲਿਊਮ ਡਾਇਲਾਗ ਵਿੱਚ ਪ੍ਰਤੀ-ਐਪ ਵੌਲਿਊਮ ਬਟਨ ਦਿਖਾਓ</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">ਸਹੀ PIN ਦਰਜ ਕਰਨ ʼਤੇ ਆਪਣੇ ਆਪ ਅਨਲਾਕ ਹੋਵੇਗਾ। ਇਹ ਪੁਸ਼ਟੀ ਲਈ Enter ਦਬਾਉਣ ਨਾਲੋਂ ਥੋੜ੍ਹਾ ਘੱਟ ਸੁਰੱਖਿਅਤ ਹੈ।</string>
 </resources>

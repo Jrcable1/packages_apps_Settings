@@ -7,4 +7,10 @@
     <string name="gesture_wake">Potpuno probudi</string>
     <string name="doze_gesture_vibrate_summary">Vibriraj kada se ova radnja aktivira</string>
     <string name="now_playing_summary">Prepoznaj pesme koje se reprodukuju u blizini</string>
+    <string name="incall_vibrate_connect_summary">Kada se poziv prihvati</string>
+    <string name="incall_vibrate_call_wait_summary">Kada drugi poziv stigne tokom poziva</string>
+    <string name="incall_vibrate_disconnect_summary">Kada se poziv prekine</string>
+    <string name="game_space_title">Prostor za igre</string>
+    <string name="game_space_summary">Poboljšajte svoje iskustvo igre</string>
+    <string name="app_volume">Jačina zvuka aplikacije</string>
 </resources>

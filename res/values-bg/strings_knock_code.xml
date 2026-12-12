@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Код с почуквания</string>
+    <string name="knock_code_create_header">Създай код с почуквания</string>
+    <string name="knock_code_create_hint">Почукай от 4 до 8 пъти навсякъде в квадрата, после докосни „Напред“.</string>
+    <string name="knock_code_confirm_header">Потвърди кода си с почуквания</string>
+    <string name="knock_code_confirm_hint">Повтори същата последователност.</string>
+    <string name="knock_code_mismatch">Двата кода с почуквания не съвпаднаха. Опитай отново.</string>
+    <string name="knock_code_confirm_existing_header">Потвърди кода си с почуквания</string>
+    <string name="knock_code_confirm_existing_details">Кодът ти с почуквания потвърждава, че си ти</string>
+    <string name="knock_code_wrong">Грешен код с почуквания. Опитай отново.</string>
+    <string name="knock_code_too_many_failed_attempts">"Твърде много неправилни опити. Опитайте отново след <xliff:g id="NUMBER">%d</xliff:g> секунди."</string>
+    <string name="knock_code_too_short">Кодът с почуквания трябва да е поне <xliff:g id="count">%1$d</xliff:g> почуквания.</string>
+    <string name="knock_code_continue">"Напред"</string>
+    <string name="knock_code_confirm_button">"Потвърждаване"</string>
+    <string name="knock_code_grid_changed">Мрежата е променена. Създай кода си с почуквания на новата мрежа.</string>
+    <string name="knock_code_current_summary">Текущо заключване на екрана · %1$s, <xliff:g id="count">%2$d</xliff:g> почуквания</string>
+    <string name="knock_code_pad_description">Зона за код с почуквания</string>
+    <string name="knock_code_taps">Въведени почуквания: <xliff:g id="count" example="3">%1$d</xliff:g></string>
+</resources>

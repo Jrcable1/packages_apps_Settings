@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">हा गेश्चर वापरल्यावर व्हायब्रेट करा</string>
     <string name="now_playing_title">आता वाजत आहे</string>
     <string name="now_playing_summary">जवळपास वाजणारी गाणी ओळखा</string>
+    <string name="incall_vibration_category">कॉल दरम्यान कंपन पर्याय</string>
+    <string name="incall_vibrate_connect_title">जोडल्यावर कंपन</string>
+    <string name="incall_vibrate_call_wait_title">कॉल वेटिंगवर कंप</string>
+    <string name="incall_vibrate_disconnect_title">डिस्कनेक्ट झाल्यावर कंपन</string>
+    <string name="incall_vibrate_connect_summary">कॉल उचलल्यावर</string>
+    <string name="incall_vibrate_call_wait_summary">कॉल सुरू असताना दुसरा कॉल आल्यावर</string>
+    <string name="incall_vibrate_disconnect_summary">कॉल बंद केल्यावर</string>
+    <string name="game_space_title">गेम स्पेस</string>
+    <string name="game_space_summary">तुमचा गेमिंग अनुभव वाढवा</string>
+    <string name="app_volume">ॲप आवाज</string>
+    <string name="app_volume_title">प्रति-ॲप आवाज नियंत्रण</string>
+    <string name="app_volume_summary">आवाज डायलॉगमध्ये प्रति-ॲप आवाज बटण दाखवा</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">योग्य PIN टाकल्यास आपोआप अनलॉक होईल. हे एंटर दाबून पुष्टी करण्यापेक्षा थोडे कमी सुरक्षित आहे.</string>
 </resources>

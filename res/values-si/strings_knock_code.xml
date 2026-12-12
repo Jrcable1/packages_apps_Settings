@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Knock Code එකක් සාදන්න</string>
+    <string name="knock_code_create_hint">චතුරස්‍රය ඕනෑම තැනක 4 සිට 8 වතාවක් තට්ටු කර, ඉදිරිය තට්ටු කරන්න.</string>
+    <string name="knock_code_confirm_header">ඔබේ Knock Code එක තහවුරු කරන්න</string>
+    <string name="knock_code_confirm_hint">එම අනුපිළිවෙල නැවත තට්ටු කරන්න.</string>
+    <string name="knock_code_mismatch">Knock Code දෙක නොගැලපේ. නැවත උත්සාහ කරන්න.</string>
+    <string name="knock_code_confirm_existing_header">ඔබේ Knock Code එක තහවුරු කරන්න</string>
+    <string name="knock_code_confirm_existing_details">ඔබේ Knock Code එක ඔබ බව තහවුරු කරයි</string>
+    <string name="knock_code_wrong">වැරදි Knock Code එකකි. නැවත උත්සාහ කරන්න.</string>
+    <string name="knock_code_too_many_failed_attempts">"වැරදි උත්සාහයන් ගණන වැඩියි. තත්පර <xliff:g id="NUMBER">%d</xliff:g> කින් නැවත උත්සාහ කරන්න."</string>
+    <string name="knock_code_too_short">ඔබේ Knock Code එකේ අවම වශයෙන් තට්ටු <xliff:g id="count">%1$d</xliff:g>ක් තිබිය යුතුය.</string>
+    <string name="knock_code_continue">"ඉදිරියට යන්න"</string>
+    <string name="knock_code_confirm_button">"තහවුරු කරන්න"</string>
+    <string name="knock_code_grid_changed">ජාලකය වෙනස් විය. නව ජාලකයේ ඔබේ Knock Code එක සාදන්න.</string>
+    <string name="knock_code_current_summary">වර්තමාන තිර අගුල · %1$s, තට්ටු <xliff:g id="count">%2$d</xliff:g></string>
+    <string name="knock_code_pad_description">Knock Code තට්ටු කරන ප්‍රදේශය</string>
+    <string name="knock_code_taps">තට්ටු <xliff:g id="count" example="3">%1$d</xliff:g> ඇතුළත් කර ඇත</string>
+</resources>

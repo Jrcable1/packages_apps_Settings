@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">Rung khi thực hiện cử chỉ</string>
     <string name="now_playing_title">"Phát hiện nhạc"</string>
     <string name="now_playing_summary">Nhận diện bài hát đang phát gần đây</string>
+    <string name="incall_vibration_category">Tùy chọn rung trong cuộc gọi</string>
+    <string name="incall_vibrate_connect_title">Rung khi kết nối</string>
+    <string name="incall_vibrate_call_wait_title">Rung khi chờ cuộc gọi</string>
+    <string name="incall_vibrate_disconnect_title">Rung khi ngắt kết nối</string>
+    <string name="incall_vibrate_connect_summary">Khi cuộc gọi được trả lời</string>
+    <string name="incall_vibrate_call_wait_summary">Khi có cuộc gọi khác đến trong lúc gọi</string>
+    <string name="incall_vibrate_disconnect_summary">Khi cuộc gọi kết thúc</string>
+    <string name="game_space_title">Không gian trò chơi</string>
+    <string name="game_space_summary">Cải thiện trải nghiệm chơi game</string>
+    <string name="app_volume">Âm thanh ứng dụng</string>
+    <string name="app_volume_title">Kiểm soát âm lượng mỗi ứng dụng</string>
+    <string name="app_volume_summary">Hiển thị nút âm lượng cho mỗi ứng dụng vào hộp thoại âm lượng</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Mở khóa ngay khi nhập đúng mã PIN. Có thể bảo mật sẽ kém hơn việc ấn xác nhận mở khóa.</string>
 </resources>

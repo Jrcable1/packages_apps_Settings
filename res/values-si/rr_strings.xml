@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">මෙම ඉංගිතය ක්‍රියාත්මක වන විට කම්පනය වන්න</string>
     <string name="now_playing_title">දැන් වාදනය වෙමින්</string>
     <string name="now_playing_summary">අවට වාදනය වන ගීත හඳුනා ගන්න</string>
+    <string name="incall_vibration_category">ඇමතුම් ඇතුළත කම්පන විකල්ප</string>
+    <string name="incall_vibrate_connect_title">සම්බන්ධ වන විට කම්පනය</string>
+    <string name="incall_vibrate_call_wait_title">ඇමතුම් රැඳී සිටියදී කම්පනය කරන්න</string>
+    <string name="incall_vibrate_disconnect_title">විසන්ධි වන විට කම්පනය</string>
+    <string name="incall_vibrate_connect_summary">ඇමතුමකට පිළිතුරු දෙන විට</string>
+    <string name="incall_vibrate_call_wait_summary">ඇමතුමක් අතරතුර තවත් ඇමතුමක් පැමිණි විට</string>
+    <string name="incall_vibrate_disconnect_summary">ඇමතුමක් අවසන් කරන විට</string>
+    <string name="game_space_title">ක්‍රීඩා අවකාශය</string>
+    <string name="game_space_summary">ඔබේ ක්‍රීඩා අත්දැකීම වැඩිදියුණු කරන්න</string>
+    <string name="app_volume">යෙදුම් හඬ පරිමාව</string>
+    <string name="app_volume_title">යෙදුම් අනුව පරිමා පාලනය</string>
+    <string name="app_volume_summary">පරිමා සංවාදයට යෙදුම් අනුව පරිමා බොත්තම පෙන්වන්න</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">නිවැරදි PIN එකක් ඇතුළත් කළහොත් ස්වයංක්‍රීයව අගුලු ඇරේ. මෙය Enter තට්ටු කර තහවුරු කිරීමට වඩා තරමක් අඩු ආරක්ෂිතය.</string>
 </resources>

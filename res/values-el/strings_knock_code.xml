@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Δημιουργία Knock Code</string>
+    <string name="knock_code_create_hint">Πατήστε 4 έως 8 φορές οπουδήποτε στο τετράγωνο και μετά πατήστε Συνέχεια.</string>
+    <string name="knock_code_confirm_header">Επιβεβαιώστε τον Knock Code σας</string>
+    <string name="knock_code_confirm_hint">Πατήστε ξανά την ίδια ακολουθία.</string>
+    <string name="knock_code_mismatch">Οι δύο Knock Code δεν ταιριάζουν. Δοκιμάστε ξανά.</string>
+    <string name="knock_code_confirm_existing_header">Επιβεβαιώστε τον Knock Code σας</string>
+    <string name="knock_code_confirm_existing_details">Ο Knock Code σας επιβεβαιώνει ότι είστε εσείς</string>
+    <string name="knock_code_wrong">Λανθασμένος Knock Code. Δοκιμάστε ξανά.</string>
+    <string name="knock_code_too_many_failed_attempts">"Πάρα πολλές αποτυχημένες προσπάθειες. Δοκιμάστε ξανά σε <xliff:g id="NUMBER">%d</xliff:g> δευτερόλεπτα."</string>
+    <string name="knock_code_too_short">Ο Knock Code σας πρέπει να έχει τουλάχιστον <xliff:g id="count">%1$d</xliff:g> πατήματα.</string>
+    <string name="knock_code_continue">"Συνέχεια"</string>
+    <string name="knock_code_confirm_button">"Επιβεβαίωση"</string>
+    <string name="knock_code_grid_changed">Το πλέγμα άλλαξε. Δημιουργήστε τον Knock Code σας στο νέο πλέγμα.</string>
+    <string name="knock_code_current_summary">Τρέχον κλείδωμα οθόνης · %1$s, <xliff:g id="count">%2$d</xliff:g> πατήματα</string>
+    <string name="knock_code_pad_description">Περιοχή πατήματος Knock Code</string>
+    <string name="knock_code_taps">Έχουν εισαχθεί <xliff:g id="count" example="3">%1$d</xliff:g> πατήματα</string>
+</resources>

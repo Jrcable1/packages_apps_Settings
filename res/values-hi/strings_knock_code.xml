@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">नॉक कोड</string>
+    <string name="knock_code_create_header">नॉक कोड बनाएं</string>
+    <string name="knock_code_create_hint">वर्ग में कहीं भी 4 से 8 बार टैप करें, फिर जारी रखें टैप करें।</string>
+    <string name="knock_code_confirm_header">अपना नॉक कोड दोबारा डालें</string>
+    <string name="knock_code_confirm_hint">वही क्रम फिर से टैप करें।</string>
+    <string name="knock_code_mismatch">दोनों नॉक कोड मेल नहीं खाए। फिर कोशिश करें।</string>
+    <string name="knock_code_confirm_existing_header">अपना नॉक कोड दोबारा डालें</string>
+    <string name="knock_code_confirm_existing_details">आपका नॉक कोड पुष्टि करता है कि आप ही हैं</string>
+    <string name="knock_code_wrong">गलत नॉक कोड। फिर से कोशिश करें।</string>
+    <string name="knock_code_too_many_failed_attempts">"बहुत सारे गलत प्रयास. <xliff:g id="NUMBER">%d</xliff:g> सेकंड में फिर से प्रयास करें."</string>
+    <string name="knock_code_too_short">आपका नॉक कोड कम से कम <xliff:g id="count">%1$d</xliff:g> टैप का होना चाहिए।</string>
+    <string name="knock_code_continue">"जारी रखें"</string>
+    <string name="knock_code_confirm_button">"पुष्टि करें"</string>
+    <string name="knock_code_grid_changed">ग्रिड बदल गई। नई ग्रिड पर अपना नॉक कोड बनाएं।</string>
+    <string name="knock_code_current_summary">मौजूदा स्क्रीन लॉक · %1$s, <xliff:g id="count">%2$d</xliff:g> टैप</string>
+    <string name="knock_code_pad_description">नॉक कोड टैप क्षेत्र</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> टैप दर्ज हुए</string>
+</resources>

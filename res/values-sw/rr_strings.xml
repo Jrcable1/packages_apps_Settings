@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_title">Mtetemo wa kugusa</string>
     <string name="doze_gesture_vibrate_summary">Tetema ishara hii inapotumika</string>
     <string name="now_playing_summary">Tambua nyimbo zinazocheza karibu</string>
+    <string name="incall_vibration_category">Chaguo za mtetemo wakati wa simu</string>
+    <string name="incall_vibrate_connect_title">Tetema unapounganishwa</string>
+    <string name="incall_vibrate_call_wait_title">Tetema simu ya pili inapoingia</string>
+    <string name="incall_vibrate_disconnect_title">Tetema unapokatwa</string>
+    <string name="incall_vibrate_connect_summary">Simu inapopokelewa</string>
+    <string name="incall_vibrate_call_wait_summary">Simu nyingine inapoingia wakati wa simu</string>
+    <string name="incall_vibrate_disconnect_summary">Simu inapokatwa</string>
+    <string name="game_space_title">Nafasi ya michezo</string>
+    <string name="game_space_summary">Boresha uzoefu wako wa michezo</string>
+    <string name="app_volume">Sauti ya programu</string>
+    <string name="app_volume_title">Udhibiti wa sauti ya kila programu</string>
+    <string name="app_volume_summary">Onyesha kitufe cha sauti ya kila programu kwenye kidirisha cha sauti</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Fungua kiotomatiki ukiingiza PIN sahihi. Hii si salama sana kidogo kuliko kugusa Enter kuthibitisha.</string>
 </resources>

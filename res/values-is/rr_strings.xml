@@ -8,4 +8,17 @@
     <string name="gesture_wake">Vekja alveg</string>
     <string name="doze_gesture_vibrate_summary">Titra þegar þessi bending er notuð</string>
     <string name="now_playing_summary">Greina lög sem spila í nágrenninu</string>
+    <string name="incall_vibration_category">Titringsvalkostir í símtölum</string>
+    <string name="incall_vibrate_connect_title">Titra við tengingu</string>
+    <string name="incall_vibrate_call_wait_title">Titra þegar símtal er í bið</string>
+    <string name="incall_vibrate_disconnect_title">Titra við aftengingu</string>
+    <string name="incall_vibrate_connect_summary">Þegar símtali er svarað</string>
+    <string name="incall_vibrate_call_wait_summary">Þegar annað símtal berst meðan á símtali stendur</string>
+    <string name="incall_vibrate_disconnect_summary">Þegar símtali er lokið</string>
+    <string name="game_space_title">Leikjarými</string>
+    <string name="game_space_summary">Bættu leikjaupplifunina</string>
+    <string name="app_volume">Hljóðstyrkur forrits</string>
+    <string name="app_volume_title">Hljóðstyrkur eftir forriti</string>
+    <string name="app_volume_summary">Sýna hnapp fyrir hljóðstyrk eftir forriti í hljóðstyrksglugga</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Opnast sjálfkrafa ef þú slærð inn rétt PIN-númer. Þetta er örlítið minna öruggt en að ýta á Enter til staðfestingar.</string>
 </resources>

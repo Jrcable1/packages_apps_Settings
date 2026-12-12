@@ -8,4 +8,17 @@
     <string name="gesture_wake">Полностью включить</string>
     <string name="doze_gesture_vibrate_summary">Вибрировать при выполнении этого жеста</string>
     <string name="now_playing_summary">Распознавать песни, которые играют рядом</string>
+    <string name="incall_vibration_category">Параметры вибрации при вызове</string>
+    <string name="incall_vibrate_connect_title">При подключении</string>
+    <string name="incall_vibrate_call_wait_title">Вибрировать при ожидании</string>
+    <string name="incall_vibrate_disconnect_title">При отключении</string>
+    <string name="incall_vibrate_connect_summary">Когда звонок принят</string>
+    <string name="incall_vibrate_call_wait_summary">Когда во время звонка поступает другой звонок</string>
+    <string name="incall_vibrate_disconnect_summary">Когда звонок завершён</string>
+    <string name="game_space_title">Игровое пространство</string>
+    <string name="game_space_summary">Улучшите игровой опыт</string>
+    <string name="app_volume">Громкость приложения</string>
+    <string name="app_volume_title">Громкость для каждого приложения</string>
+    <string name="app_volume_summary">Кнопка регулировки громкости для каждого приложения в диалоговом окне громкости</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Разблокировать автоматически, если введён правильный PIN-код. Это менее безопасно, чем нажатие кнопки подтверждения.</string>
 </resources>

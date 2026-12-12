@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="knock_code_too_many_failed_attempts">Rinn thu cus oidhirp a dh’fhàillig. Feuch ris a-rithist an ceann <xliff:g id="number">%d</xliff:g> diog(an).</string>
+    <string name="knock_code_continue">Air adhart</string>
+    <string name="knock_code_confirm_button">Dearbh</string>
+</resources>

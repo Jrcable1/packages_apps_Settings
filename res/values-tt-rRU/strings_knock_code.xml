@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="knock_code_too_many_failed_attempts">Хаталы омтылышлар артык күп. <xliff:g id="number">%d</xliff:g> секундтан тагын кабатлап карагыз.</string>
+    <string name="knock_code_continue">Дәвам итү</string>
+</resources>

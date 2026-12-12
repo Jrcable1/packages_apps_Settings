@@ -8,4 +8,17 @@
     <string name="gesture_wake">Úplne zobudiť</string>
     <string name="doze_gesture_vibrate_summary">Vibrovať pri aktivovaní tohto gesta</string>
     <string name="now_playing_summary">Rozpoznať skladby hrané v okolí</string>
+    <string name="incall_vibration_category">Možnosti vibrácií pri hovore</string>
+    <string name="incall_vibrate_connect_title">Zavibrovať pri zdvihnutí hovoru</string>
+    <string name="incall_vibrate_call_wait_title">Vibrovať pri čakajúcom hovore</string>
+    <string name="incall_vibrate_disconnect_title">Zavibrovať pri ukončení hovoru</string>
+    <string name="incall_vibrate_connect_summary">Pri prijatí hovoru</string>
+    <string name="incall_vibrate_call_wait_summary">Pri prichádzajúcom hovore počas hovoru</string>
+    <string name="incall_vibrate_disconnect_summary">Pri ukončení hovoru</string>
+    <string name="game_space_title">Herný priestor</string>
+    <string name="game_space_summary">Vylepšite si herný zážitok</string>
+    <string name="app_volume">Hlasitosť aplikácie</string>
+    <string name="app_volume_title">Ovládanie hlasitosti podľa aplikácie</string>
+    <string name="app_volume_summary">Zobraziť tlačidlo hlasitosti pre jednotlivé aplikácie v dialógovom okne hlasitosti</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Automaticky odomknúť po zadaní správneho PIN kódu. Potvrdenie tlačidlom Enter je o trochu bezpečnejšie.</string>
 </resources>

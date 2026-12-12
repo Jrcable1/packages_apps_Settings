@@ -8,4 +8,17 @@
     <string name="gesture_wake">Tamamen uyandır</string>
     <string name="doze_gesture_vibrate_summary">Bu hareket tetiklendiğinde titret</string>
     <string name="now_playing_summary">Yakındaki çalan şarkıları tanımla</string>
+    <string name="incall_vibration_category">Arama titreşimi</string>
+    <string name="incall_vibrate_connect_title">Bağlandığında titret</string>
+    <string name="incall_vibrate_call_wait_title">Arama bekletildiğinde titret</string>
+    <string name="incall_vibrate_disconnect_title">Bağlantı kesildiğinde titret</string>
+    <string name="incall_vibrate_connect_summary">Bir arama yanıtlandığında</string>
+    <string name="incall_vibrate_call_wait_summary">Aramada iken başka bir arama geldiğinde</string>
+    <string name="incall_vibrate_disconnect_summary">Bir arama sonlandırıldığında</string>
+    <string name="game_space_title">Oyun alanı</string>
+    <string name="game_space_summary">Oyun deneyiminizi geliştirin</string>
+    <string name="app_volume">Uygulama ses düzeyi</string>
+    <string name="app_volume_title">Uygulama başına ses kontrolü</string>
+    <string name="app_volume_summary">Ses düzeyi iletişim kutusunda uygulama başına ses tuşlarını göster</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Doğru PIN\'i girerseniz kilit otomatik olarak açılır. Bu, onaylamak için Enter tuşuna basmaktan biraz daha az güvenlidir.</string>
 </resources>

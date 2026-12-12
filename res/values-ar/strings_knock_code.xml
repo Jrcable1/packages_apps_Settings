@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">رمز الطرق</string>
+    <string name="knock_code_create_header">إنشاء رمز طرق</string>
+    <string name="knock_code_create_hint">اضغط من 4 إلى 8 مرات في أي مكان داخل المربع، ثم اضغط على متابعة.</string>
+    <string name="knock_code_confirm_header">أكّد رمز الطرق</string>
+    <string name="knock_code_confirm_hint">كرّر النقرات نفسها.</string>
+    <string name="knock_code_mismatch">رمزا الطرق غير متطابقين. حاول مرة أخرى.</string>
+    <string name="knock_code_confirm_existing_header">أكّد رمز الطرق</string>
+    <string name="knock_code_confirm_existing_details">رمز الطرق يتحقق من أنك أنت</string>
+    <string name="knock_code_wrong">رمز الطرق غير صحيح. حاول مرة أخرى.</string>
+    <string name="knock_code_too_many_failed_attempts">"تم إجراء عدد كبير جدًا من المحاولات غير الصحيحة. أعد المحاولة خلال <xliff:g id="NUMBER">%d</xliff:g> من الثواني."</string>
+    <string name="knock_code_too_short">يجب أن يتكون رمز الطرق من <xliff:g id="count">%1$d</xliff:g> نقرات على الأقل.</string>
+    <string name="knock_code_continue">"متابعة"</string>
+    <string name="knock_code_confirm_button">"تأكيد"</string>
+    <string name="knock_code_grid_changed">تغيّرت الشبكة. أنشئ رمز الطرق على الشبكة الجديدة.</string>
+    <string name="knock_code_current_summary">قفل الشاشة الحالي · %1$s، <xliff:g id="count">%2$d</xliff:g> نقرات</string>
+    <string name="knock_code_pad_description">منطقة رمز الطرق</string>
+    <string name="knock_code_taps">تم إدخال <xliff:g id="count" example="3">%1$d</xliff:g> نقرات</string>
+</resources>

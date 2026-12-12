@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">یہ اشارہ استعمال ہونے پر وائبریٹ کریں</string>
     <string name="now_playing_title">اب چل رہا ہے</string>
     <string name="now_playing_summary">قریب چلنے والے گانوں کی شناخت کریں</string>
+    <string name="incall_vibration_category">کال میں تھرتھراہٹ کے اختیارات</string>
+    <string name="incall_vibrate_connect_title">کنیکٹ ہونے پر تھرتھراہٹ</string>
+    <string name="incall_vibrate_call_wait_title">کال ویٹنگ پر تھرتھراہٹ کریں۔</string>
+    <string name="incall_vibrate_disconnect_title">ڈس-کنیکٹ ہونے پر تھرتھراہٹ</string>
+    <string name="incall_vibrate_connect_summary">کال اٹھائی جائے تو</string>
+    <string name="incall_vibrate_call_wait_summary">کال کے دوران کوئی اور کال آئے تو</string>
+    <string name="incall_vibrate_disconnect_summary">کال بند ہو جائے تو</string>
+    <string name="game_space_title">گیم اسپیس</string>
+    <string name="game_space_summary">اپنا گیمنگ تجربہ بہتر بنائیں</string>
+    <string name="app_volume">App والیم</string>
+    <string name="app_volume_title">Per-app والیم کا اختیار</string>
+    <string name="app_volume_summary">والیوم ڈائیلاگ میں فی ایپ والیوم بٹن دکھائیں۔</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">اگر آپ درست پن داخل کرتے ہیں تو خود بخود غیر مقفل کریں۔ یہ تصدیق کرنے کے لیے Enter کو تھپتھپانے سے قدرے کم محفوظ ہے۔</string>
 </resources>

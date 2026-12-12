@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Código de Batidas</string>
+    <string name="knock_code_create_header">Criar um Código de Batidas</string>
+    <string name="knock_code_create_hint">Toque de 4 a 8 vezes em qualquer lugar do quadrado e depois toque em Continuar.</string>
+    <string name="knock_code_confirm_header">Confirme seu Código de Batidas</string>
+    <string name="knock_code_confirm_hint">Toque a mesma sequência novamente.</string>
+    <string name="knock_code_mismatch">Os dois Códigos de Batidas não coincidem. Tente novamente.</string>
+    <string name="knock_code_confirm_existing_header">Confirme seu Código de Batidas</string>
+    <string name="knock_code_confirm_existing_details">Seu Código de Batidas confirma que é você</string>
+    <string name="knock_code_wrong">Código de Batidas incorreto. Tente novamente.</string>
+    <string name="knock_code_too_many_failed_attempts">"Excesso de tentativas incorretas. Tente novamente em <xliff:g id="NUMBER">%d</xliff:g> segundos."</string>
+    <string name="knock_code_too_short">Seu Código de Batidas deve ter pelo menos <xliff:g id="count">%1$d</xliff:g> toques.</string>
+    <string name="knock_code_continue">"Continuar"</string>
+    <string name="knock_code_confirm_button">"Confirmar"</string>
+    <string name="knock_code_grid_changed">A grade mudou. Crie seu Código de Batidas na nova grade.</string>
+    <string name="knock_code_current_summary">Bloqueio de tela atual · %1$s, <xliff:g id="count">%2$d</xliff:g> toques</string>
+    <string name="knock_code_pad_description">Área de toque do Código de Batidas</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> toques registrados</string>
+</resources>

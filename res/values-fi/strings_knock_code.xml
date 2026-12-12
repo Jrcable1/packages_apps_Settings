@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Luo Knock Code</string>
+    <string name="knock_code_create_hint">Napauta ruudun alueella 4–8 kertaa ja napauta sitten Jatka.</string>
+    <string name="knock_code_confirm_header">Vahvista Knock Code</string>
+    <string name="knock_code_confirm_hint">Napauta sama järjestys uudelleen.</string>
+    <string name="knock_code_mismatch">Knock Codet eivät täsmänneet. Yritä uudelleen.</string>
+    <string name="knock_code_confirm_existing_header">Vahvista Knock Code</string>
+    <string name="knock_code_confirm_existing_details">Knock Codesi vahvistaa, että olet sinä</string>
+    <string name="knock_code_wrong">Väärä Knock Code. Yritä uudelleen.</string>
+    <string name="knock_code_too_many_failed_attempts">"Liian monta virheellistä yritystä. Yritä uudelleen <xliff:g id="NUMBER">%d</xliff:g> sekunnin kuluttua."</string>
+    <string name="knock_code_too_short">Knock Coden on oltava vähintään <xliff:g id="count">%1$d</xliff:g> napautusta pitkä.</string>
+    <string name="knock_code_continue">"Jatka"</string>
+    <string name="knock_code_confirm_button">"Vahvista"</string>
+    <string name="knock_code_grid_changed">Ruudukko muuttui. Luo Knock Code uudelleen uudella ruudukolla.</string>
+    <string name="knock_code_current_summary">Nykyinen näytön lukitus · %1$s, <xliff:g id="count">%2$d</xliff:g> napautusta</string>
+    <string name="knock_code_pad_description">Knock Coden napautusalue</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> napautusta annettu</string>
+</resources>

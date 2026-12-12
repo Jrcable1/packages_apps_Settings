@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Vzor klepnutí</string>
+    <string name="knock_code_create_header">Vytvorte vzor klepnutí</string>
+    <string name="knock_code_create_hint">Klepnite na ľubovoľné miesto v štvorci 4- až 8-krát a potom klepnite na Pokračovať.</string>
+    <string name="knock_code_confirm_header">Potvrďte svoj vzor klepnutí</string>
+    <string name="knock_code_confirm_hint">Zopakujte rovnakú postupnosť klepnutí.</string>
+    <string name="knock_code_mismatch">Vzory klepnutí sa nezhodujú. Skúste to znova.</string>
+    <string name="knock_code_confirm_existing_header">Potvrďte svoj vzor klepnutí</string>
+    <string name="knock_code_confirm_existing_details">Váš vzor klepnutí overí, že ste to vy</string>
+    <string name="knock_code_wrong">Nesprávny kód vzoru. Skúste to znova.</string>
+    <string name="knock_code_too_many_failed_attempts">"Príliš veľa nesprávnych pokusov. Skúste to znova o <xliff:g id="NUMBER">%d</xliff:g> s."</string>
+    <string name="knock_code_too_short">Vzor klepnutí musí mať aspoň <xliff:g id="count">%1$d</xliff:g> klepnutí.</string>
+    <string name="knock_code_continue">"Pokračovať"</string>
+    <string name="knock_code_confirm_button">"Potvrdiť"</string>
+    <string name="knock_code_grid_changed">Mriežka sa zmenila. Vytvorte si vzor klepnutí na novej mriežke.</string>
+    <string name="knock_code_current_summary">Aktuálna zámka obrazovky · %1$s, <xliff:g id="count">%2$d</xliff:g> klepnutí</string>
+    <string name="knock_code_pad_description">Oblasť na klepanie vzoru</string>
+    <string name="knock_code_taps">Zadané klepnutia: <xliff:g id="count" example="3">%1$d</xliff:g></string>
+</resources>

@@ -8,4 +8,17 @@
     <string name="gesture_wake">완전히 켜기</string>
     <string name="doze_gesture_vibrate_summary">이 제스처를 실행하면 진동</string>
     <string name="now_playing_summary">주변에서 재생 중인 노래 식별</string>
+    <string name="incall_vibration_category">통화 중 진동</string>
+    <string name="incall_vibrate_connect_title">통화 연결 시 진동</string>
+    <string name="incall_vibrate_call_wait_title">통화 대기 중 진동</string>
+    <string name="incall_vibrate_disconnect_title">통화 종료 시 진동</string>
+    <string name="incall_vibrate_connect_summary">통화를 받을 때</string>
+    <string name="incall_vibrate_call_wait_summary">통화 중 다른 전화가 올 때</string>
+    <string name="incall_vibrate_disconnect_summary">통화를 끊을 때</string>
+    <string name="game_space_title">게임 공간</string>
+    <string name="game_space_summary">게임 경험을 향상하세요</string>
+    <string name="app_volume">앱 볼륨</string>
+    <string name="app_volume_title">앱별 볼륨 제어</string>
+    <string name="app_volume_summary">볼륨 대화 상자에 앱별 볼륨 버튼 표시</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">PIN이 일치하면 자동으로 잠금을 해제합니다. 입력 버튼을 누르는 것보다 약간 덜 안전합니다.</string>
 </resources>

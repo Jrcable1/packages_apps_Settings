@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_title">የንዝረት ምላሽ</string>
     <string name="doze_gesture_vibrate_summary">ይህ የእጅ ምልክት በሚነሳበት ጊዜ ንዘር</string>
     <string name="now_playing_summary">በአቅራቢያ የሚጫወቱ ዘፈኖችን ለይ</string>
+    <string name="incall_vibration_category">በጥሪ ወቅት የንዝረት አማራጮች</string>
+    <string name="incall_vibrate_connect_title">ሲገናኝ ንዝር</string>
+    <string name="incall_vibrate_call_wait_title">በጥሪ መጠባበቅ ጊዜ ይንቀጠቀጥ</string>
+    <string name="incall_vibrate_disconnect_title">ሲቋረጥ ንዝር</string>
+    <string name="incall_vibrate_connect_summary">ጥሪ ሲነሳ</string>
+    <string name="incall_vibrate_call_wait_summary">በጥሪ ወቅት ሌላ ጥሪ ሲገባ</string>
+    <string name="incall_vibrate_disconnect_summary">ጥሪ ሲዘጋ</string>
+    <string name="game_space_title">የጨዋታ ቦታ</string>
+    <string name="game_space_summary">የጨዋታ ተሞክሮዎን ያሻሽሉ</string>
+    <string name="app_volume">የመተግበሪያ ድምጽ</string>
+    <string name="app_volume_title">የመተግበሪያ ድምጽ መቆጣጠሪያ</string>
+    <string name="app_volume_summary">በድምጽ መስኮቱ ውስጥ ለእያንዳንዱ መተግበሪያ የድምጽ ቁልፍ አሳይ</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">ትክክለኛ PIN ካስገቡ በራስ-ሰር ይከፈታል። ይህ ከEnter ን በመንካት ከማረጋገጥ ትንሽ ያነሰ ደህንነት አለው።</string>
 </resources>

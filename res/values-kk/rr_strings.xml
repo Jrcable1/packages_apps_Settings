@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">Бұл қимыл орындалғанда діріл</string>
     <string name="now_playing_title">Қазір ойнатылып жатыр</string>
     <string name="now_playing_summary">Жақын маңда ойнап тұрған әндерді анықтау</string>
+    <string name="incall_vibration_category">Қоңырау кезіндегі діріл параметрлері</string>
+    <string name="incall_vibrate_connect_title">Қосылғанда діріл</string>
+    <string name="incall_vibrate_call_wait_title">Күту режимінде дірілдеу</string>
+    <string name="incall_vibrate_disconnect_title">Ажыратылғанда діріл</string>
+    <string name="incall_vibrate_connect_summary">Қоңырау қабылданғанда</string>
+    <string name="incall_vibrate_call_wait_summary">Қоңырау кезінде басқа қоңырау түскенде</string>
+    <string name="incall_vibrate_disconnect_summary">Қоңырау аяқталғанда</string>
+    <string name="game_space_title">Ойын кеңістігі</string>
+    <string name="game_space_summary">Ойын тәжірибеңізді жақсартыңыз</string>
+    <string name="app_volume">Қолданба дыбысы</string>
+    <string name="app_volume_title">Қолданбаға бөлек дыбыс бақылауы</string>
+    <string name="app_volume_summary">Дыбыс диалогына әр қолданбаның дыбыс түймесін көрсету</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Дұрыс PIN енгізсеңіз, автоматты түрде ашылады. Бұл Enter басып растаудан сәл әлсіз қорғаныс.</string>
 </resources>

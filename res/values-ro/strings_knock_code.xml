@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Creează un cod Knock</string>
+    <string name="knock_code_create_hint">Atinge de 4 până la 8 ori oriunde în pătrat, apoi atinge Continuă.</string>
+    <string name="knock_code_confirm_header">Confirmă codul Knock</string>
+    <string name="knock_code_confirm_hint">Atinge aceeași secvență din nou.</string>
+    <string name="knock_code_mismatch">Cele două Knock Code-uri nu se potrivesc. Încearcă din nou.</string>
+    <string name="knock_code_confirm_existing_header">Confirmă codul Knock</string>
+    <string name="knock_code_confirm_existing_details">Knock Code-ul tău confirmă că ești tu</string>
+    <string name="knock_code_wrong">Cod Knock Code greșit. Încearcă din nou.</string>
+    <string name="knock_code_too_many_failed_attempts">"Prea multe încercări incorecte. Încearcă din nou peste <xliff:g id="NUMBER">%d</xliff:g> secunde."</string>
+    <string name="knock_code_too_short">Knock Code-ul trebuie să aibă cel puțin <xliff:g id="count">%1$d</xliff:g> atingeri.</string>
+    <string name="knock_code_continue">"Continuă"</string>
+    <string name="knock_code_confirm_button">"Confirmă"</string>
+    <string name="knock_code_grid_changed">Grila s-a schimbat. Creează-ți Knock Code-ul pe noua grilă.</string>
+    <string name="knock_code_current_summary">Blocaj actual de ecran · %1$s, <xliff:g id="count">%2$d</xliff:g> atingeri</string>
+    <string name="knock_code_pad_description">Zona pentru codul Knock Code</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> atingeri introduse</string>
+</resources>

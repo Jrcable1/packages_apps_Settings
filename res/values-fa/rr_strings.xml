@@ -8,4 +8,17 @@
     <string name="gesture_wake">روشن کامل</string>
     <string name="doze_gesture_vibrate_summary">هنگام اجرای این حرکت ویبره کن</string>
     <string name="now_playing_summary">شناسایی آهنگ‌هایی که در اطراف پخش می‌شوند</string>
+    <string name="incall_vibration_category">تنظیمات ویبره هنگام تماس</string>
+    <string name="incall_vibrate_connect_title">لرزش در هنگام برقراری تماس</string>
+    <string name="incall_vibrate_call_wait_title">لرزش هنگام انتظار تماس</string>
+    <string name="incall_vibrate_disconnect_title">لرزش در هنگام قطع تماس</string>
+    <string name="incall_vibrate_connect_summary">وقتی تماسی پاسخ داده می‌شود</string>
+    <string name="incall_vibrate_call_wait_summary">وقتی در حین تماس، تماس دیگری می‌رسد</string>
+    <string name="incall_vibrate_disconnect_summary">وقتی تماسی قطع می‌شود</string>
+    <string name="game_space_title">فضای بازی</string>
+    <string name="game_space_summary">بهبود تجربهٔ بازی‌تان</string>
+    <string name="app_volume">میزان صدای برنامه</string>
+    <string name="app_volume_title">کنترل صدا هر برنامه</string>
+    <string name="app_volume_summary">نمایش دکمه میزان صدا برای هر برنامه در گفتگوی صدا</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">در صورت وارد کردن پین صحیح، قفل را به‌طور خودکار باز کنید. این ایمنی کمتر از زدن دکمه تایید دارد.</string>
 </resources>

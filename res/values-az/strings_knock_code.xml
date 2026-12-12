@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Knock Code yaradın</string>
+    <string name="knock_code_create_hint">Kvadratın istənilən yerinə 4-8 dəfə toxunun, sonra Davam et düyməsinə basın.</string>
+    <string name="knock_code_confirm_header">Knock Code-unuzu təsdiqləyin</string>
+    <string name="knock_code_confirm_hint">Eyni ardıcıllığı yenidən daxil edin.</string>
+    <string name="knock_code_mismatch">İki Knock Code uyğun gəlmədi. Yenidən cəhd edin.</string>
+    <string name="knock_code_confirm_existing_header">Knock Code-unuzu təsdiqləyin</string>
+    <string name="knock_code_confirm_existing_details">Knock Code-unuz sizin olduğunuzu təsdiqləyir</string>
+    <string name="knock_code_wrong">Yanlış Knock Code. Yenidən cəhd edin.</string>
+    <string name="knock_code_too_many_failed_attempts">"Həddindən çox yanlış cəhdlər. <xliff:g id="NUMBER">%d</xliff:g> saniyəyə yenidən cəhd edin."</string>
+    <string name="knock_code_too_short">Knock Code ən azı <xliff:g id="count">%1$d</xliff:g> toxunuşdan ibarət olmalıdır.</string>
+    <string name="knock_code_continue">"Davam edin"</string>
+    <string name="knock_code_confirm_button">"Təsdiq edin"</string>
+    <string name="knock_code_grid_changed">Şəbəkə dəyişdi. Knock Code-unuzu yeni şəbəkədə yaradın.</string>
+    <string name="knock_code_current_summary">Cari ekran kilidi · %1$s, <xliff:g id="count">%2$d</xliff:g> toxunuş</string>
+    <string name="knock_code_pad_description">Knock Code toxunma sahəsi</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> toxunuş daxil edildi</string>
+</resources>

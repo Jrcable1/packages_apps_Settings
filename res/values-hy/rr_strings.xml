@@ -8,4 +8,17 @@
     <string name="gesture_wake">Լրիվ արթնացնել</string>
     <string name="doze_gesture_vibrate_summary">Թրթռալ, երբ այս ժեստն է կատարվում</string>
     <string name="now_playing_summary">Նույնականացնել մոտակայքում նվագվող երգերը</string>
+    <string name="incall_vibration_category">Զանգի ընթացքում թրթռոցի կարգավորումներ</string>
+    <string name="incall_vibrate_connect_title">Թրթռալ միանալիս</string>
+    <string name="incall_vibrate_call_wait_title">Սպասվող զանգի ժամանակ թրթռալ</string>
+    <string name="incall_vibrate_disconnect_title">Թրթռալ անջատվելիս</string>
+    <string name="incall_vibrate_connect_summary">Երբ զանգն ընդունվում է</string>
+    <string name="incall_vibrate_call_wait_summary">Երբ զանգի ընթացքում մեկ այլ զանգ է գալիս</string>
+    <string name="incall_vibrate_disconnect_summary">Երբ զանգը ավարտվում է</string>
+    <string name="game_space_title">Խաղային տարածք</string>
+    <string name="game_space_summary">Բարելավեք ձեր խաղային փորձառությունը</string>
+    <string name="app_volume">Հավելվածի ձայն</string>
+    <string name="app_volume_title">Հավելվածի առանձին ձայնի կառավարում</string>
+    <string name="app_volume_summary">Ցույց տալ հավելվածի ձայնի կոճակը ձայնի պատուհանում</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Ապակողպել ավտոմատ, եթե ճիշտ PIN մուտքագրեք։ Սա մի փոքր պակաս ապահով է, քան Enter հպելը։</string>
 </resources>

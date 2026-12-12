@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">Vibra quando viene eseguito questo gesto</string>
     <string name="now_playing_title">Riproduzione in corso</string>
     <string name="now_playing_summary">Identifica i brani in riproduzione nelle vicinanze</string>
+    <string name="incall_vibration_category">Opzioni di vibrazione per le chiamate</string>
+    <string name="incall_vibrate_connect_title">Vibra alla risposta</string>
+    <string name="incall_vibrate_call_wait_title">Vibra su messa in attesa</string>
+    <string name="incall_vibrate_disconnect_title">Vibra alla chiusura</string>
+    <string name="incall_vibrate_connect_summary">Quando una chiamata viene risposta</string>
+    <string name="incall_vibrate_call_wait_summary">Quando arriva un\'altra chiamata durante una chiamata</string>
+    <string name="incall_vibrate_disconnect_summary">Quando una chiamata viene terminata</string>
+    <string name="game_space_title">Spazio gioco</string>
+    <string name="game_space_summary">Migliora la tua esperienza di gioco</string>
+    <string name="app_volume">Volume app</string>
+    <string name="app_volume_title">Controllo volume per app</string>
+    <string name="app_volume_summary">Mostra il pulsante del volume per app nella finestra del volume</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Sblocca automaticamente se inserisci un PIN corretto. Questo è leggermente meno sicuro rispetto a toccare Invio per confermare.</string>
 </resources>

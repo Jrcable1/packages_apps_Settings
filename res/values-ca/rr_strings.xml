@@ -8,4 +8,17 @@
     <string name="gesture_wake">Encén completament</string>
     <string name="doze_gesture_vibrate_summary">Vibra quan s\'invoca aquest gest</string>
     <string name="now_playing_summary">Identifica les cançons que sonen a prop</string>
+    <string name="incall_vibration_category">Opcions de vibració durant les telefonades</string>
+    <string name="incall_vibrate_connect_title">Vibrar en connectar</string>
+    <string name="incall_vibrate_call_wait_title">Vibra quan hi hagi una trucada en espera</string>
+    <string name="incall_vibrate_disconnect_title">Vibrar en desconnectar</string>
+    <string name="incall_vibrate_connect_summary">Quan s\'accepta una trucada</string>
+    <string name="incall_vibrate_call_wait_summary">Quan entra una altra trucada durant una trucada</string>
+    <string name="incall_vibrate_disconnect_summary">Quan es penja una trucada</string>
+    <string name="game_space_title">Espai de jocs</string>
+    <string name="game_space_summary">Millora l\'experiència de joc</string>
+    <string name="app_volume">Volum de l\'aplicació</string>
+    <string name="app_volume_title">Control de volum per aplicació</string>
+    <string name="app_volume_summary">Mostra el botó de volum per aplicació al quadre de diàleg de volum</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Desbloqueja automàticament si introdueix un PIN correcte. Això és una mica menys segur que tocar Enter per confirmar.</string>
 </resources>

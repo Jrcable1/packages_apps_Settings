@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Koppintási kód</string>
+    <string name="knock_code_create_header">Koppintási kód létrehozása</string>
+    <string name="knock_code_create_hint">Koppintson 4–8 alkalommal bárhová a négyzeten belül, majd koppintson a Folytatás gombra.</string>
+    <string name="knock_code_confirm_header">Koppintási kód megerősítése</string>
+    <string name="knock_code_confirm_hint">Koppintson ugyanerre a sorrendre újra.</string>
+    <string name="knock_code_mismatch">A két Koppintási kód nem egyezik. Próbálja újra.</string>
+    <string name="knock_code_confirm_existing_header">Koppintási kód megerősítése</string>
+    <string name="knock_code_confirm_existing_details">A Koppintási kódja igazolja, hogy Ön az</string>
+    <string name="knock_code_wrong">Hibás Koppintási kód. Próbálja újra.</string>
+    <string name="knock_code_too_many_failed_attempts">"Túl sok helytelen próbálkozás. Próbálja újra <xliff:g id="NUMBER">%d</xliff:g> másodperc múlva."</string>
+    <string name="knock_code_too_short">A Koppintási kódnak legalább <xliff:g id="count">%1$d</xliff:g> koppintásból kell állnia.</string>
+    <string name="knock_code_continue">"Tovább"</string>
+    <string name="knock_code_confirm_button">"Megerősítés"</string>
+    <string name="knock_code_grid_changed">A rács megváltozott. Hozza létre Koppintási kódját az új rácson.</string>
+    <string name="knock_code_current_summary">Jelenlegi képernyőzár · %1$s, <xliff:g id="count">%2$d</xliff:g> koppintás</string>
+    <string name="knock_code_pad_description">Koppintási kód terület</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> koppintás rögzítve</string>
+</resources>

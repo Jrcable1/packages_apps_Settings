@@ -8,4 +8,17 @@
     <string name="gesture_wake">સંપૂર્ણપણે જગાડો</string>
     <string name="doze_gesture_vibrate_summary">આ જેસ્ચર લાગુ થાય ત્યારે વાઇબ્રેટ કરો</string>
     <string name="now_playing_summary">નજીકમાં વાગતાં ગીતો ઓળખો</string>
+    <string name="incall_vibration_category">ઇન-કૉલ વાઇબ્રેશન વિકલ્પો</string>
+    <string name="incall_vibrate_connect_title">કનેક્ટ થાય ત્યારે વાઇબ્રેટ</string>
+    <string name="incall_vibrate_call_wait_title">કૉલ વેઇટિંગ પર વાઇબ્રેટ કરો</string>
+    <string name="incall_vibrate_disconnect_title">ડિસ્કનેક્ટ થાય ત્યારે વાઇબ્રેટ</string>
+    <string name="incall_vibrate_connect_summary">જ્યારે કૉલ ઉપાડાય</string>
+    <string name="incall_vibrate_call_wait_summary">કૉલ દરમિયાન બીજો કૉલ આવે ત્યારે</string>
+    <string name="incall_vibrate_disconnect_summary">જ્યારે કૉલ કાપાય</string>
+    <string name="game_space_title">ગેમ સ્પેસ</string>
+    <string name="game_space_summary">તમારો ગેમિંગ અનુભવ સુધારો</string>
+    <string name="app_volume">ઍપ વૉલ્યૂમ</string>
+    <string name="app_volume_title">ઍપ દીઠ વૉલ્યૂમ નિયંત્રણ</string>
+    <string name="app_volume_summary">વૉલ્યૂમ ડાયલૉગમાં ઍપ દીઠ વૉલ્યૂમ બટન બતાવો</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">સાચો PIN દાખલ કરો તો આપમેળે અનલૉક થશે. આ Enter ટૅપ કરીને પુષ્ટિ કરવા કરતાં થોડું ઓછું સુરક્ષિત છે.</string>
 </resources>

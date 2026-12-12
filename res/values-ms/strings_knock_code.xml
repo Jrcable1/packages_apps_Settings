@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Kod Ketuk</string>
+    <string name="knock_code_create_header">Cipta Kod Ketuk</string>
+    <string name="knock_code_create_hint">Ketik 4 hingga 8 kali di mana-mana dalam segi empat, kemudian ketik Teruskan.</string>
+    <string name="knock_code_confirm_header">Sahkan Kod Ketuk anda</string>
+    <string name="knock_code_confirm_hint">Ketik urutan yang sama sekali lagi.</string>
+    <string name="knock_code_mismatch">Kedua-dua Kod Ketuk tidak sepadan. Cuba lagi.</string>
+    <string name="knock_code_confirm_existing_header">Sahkan Kod Ketuk anda</string>
+    <string name="knock_code_confirm_existing_details">Kod Ketuk anda mengesahkan bahawa ini anda</string>
+    <string name="knock_code_wrong">Kod Ketuk salah. Cuba lagi.</string>
+    <string name="knock_code_too_many_failed_attempts">"Terlalu banyak percubaan yang salah. Cuba lagi dalam <xliff:g id="NUMBER">%d</xliff:g> saat."</string>
+    <string name="knock_code_too_short">Kod Ketuk anda mesti sekurang-kurangnya <xliff:g id="count">%1$d</xliff:g> ketukan panjangnya.</string>
+    <string name="knock_code_continue">"Teruskan"</string>
+    <string name="knock_code_confirm_button">"Sahkan"</string>
+    <string name="knock_code_grid_changed">Grid ditukar. Cipta Kod Ketuk anda pada grid baharu.</string>
+    <string name="knock_code_current_summary">Kunci skrin semasa · %1$s, <xliff:g id="count">%2$d</xliff:g> ketukan</string>
+    <string name="knock_code_pad_description">Kawasan ketuk Kod Ketuk</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> ketukan dimasukkan</string>
+</resources>

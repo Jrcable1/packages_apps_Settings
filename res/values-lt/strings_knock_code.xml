@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Sukurti Knock Code</string>
+    <string name="knock_code_create_hint">Bakstelėkite kvadrate nuo 4 iki 8 kartų, tada bakstelėkite Tęsti.</string>
+    <string name="knock_code_confirm_header">Patvirtinkite savo Knock Code</string>
+    <string name="knock_code_confirm_hint">Pakartokite tą pačią seką.</string>
+    <string name="knock_code_mismatch">Du Knock Code nesutapo. Bandykite dar kartą.</string>
+    <string name="knock_code_confirm_existing_header">Patvirtinkite savo Knock Code</string>
+    <string name="knock_code_confirm_existing_details">Jūsų Knock Code patvirtina, kad tai esate jūs</string>
+    <string name="knock_code_wrong">Neteisingas Knock Code. Bandykite dar kartą.</string>
+    <string name="knock_code_too_many_failed_attempts">"Per daug klaidingų bandymų. Bandykite dar kartą po <xliff:g id="NUMBER">%d</xliff:g> sek."</string>
+    <string name="knock_code_too_short">Jūsų Knock Code turi būti bent <xliff:g id="count">%1$d</xliff:g> bakstelėjimų ilgio.</string>
+    <string name="knock_code_continue">"Tęsti"</string>
+    <string name="knock_code_confirm_button">"Patvirtinti"</string>
+    <string name="knock_code_grid_changed">Tinklelis pakeistas. Sukurkite Knock Code naujame tinklelyje.</string>
+    <string name="knock_code_current_summary">Dabartinė ekrano užrakinimo priemonė · %1$s, <xliff:g id="count">%2$d</xliff:g> bakstelėjimų</string>
+    <string name="knock_code_pad_description">Knock Code bakstelėjimų sritis</string>
+    <string name="knock_code_taps">Įvesta bakstelėjimų: <xliff:g id="count" example="3">%1$d</xliff:g></string>
+</resources>

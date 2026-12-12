@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">Wibracja po wywołaniu tego gestu</string>
     <string name="now_playing_title">"Co jest grane"</string>
     <string name="now_playing_summary">Rozpoznawaj utwory grane w pobliżu</string>
+    <string name="incall_vibration_category">Opcje wibracji podczas rozmowy</string>
+    <string name="incall_vibrate_connect_title">Wibracje przy połączeniu</string>
+    <string name="incall_vibrate_call_wait_title">Wibracja przy połączeniu oczekującym</string>
+    <string name="incall_vibrate_disconnect_title">Wibracje przy rozłączeniu</string>
+    <string name="incall_vibrate_connect_summary">Gdy połączenie zostanie odebrane</string>
+    <string name="incall_vibrate_call_wait_summary">Gdy w trakcie połączenia nadejdzie kolejne</string>
+    <string name="incall_vibrate_disconnect_summary">Gdy połączenie zostanie zakończone</string>
+    <string name="game_space_title">Przestrzeń gier</string>
+    <string name="game_space_summary">Zwiększ swoje wrażenia z gry</string>
+    <string name="app_volume">Głośność aplikacji</string>
+    <string name="app_volume_title">Szczegółowa regulacja głośności</string>
+    <string name="app_volume_summary">Pokaż przycisk głośności dla każdej aplikacji osobno</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Odblokuj automatycznie po wprowadzeniu poprawnego kodu PIN. Jest to nieco mniej bezpieczne niż dotknięcie przycisku Enter w celu potwierdzenia.</string>
 </resources>

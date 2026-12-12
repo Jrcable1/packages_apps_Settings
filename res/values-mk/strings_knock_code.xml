@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Код со почукувања</string>
+    <string name="knock_code_create_header">Создајте код со почукувања</string>
+    <string name="knock_code_create_hint">Допрете 4 до 8 пати каде било во квадратот, па допрете Продолжи.</string>
+    <string name="knock_code_confirm_header">Потврдете го вашиот код со почукувања</string>
+    <string name="knock_code_confirm_hint">Допрете ја истата низа повторно.</string>
+    <string name="knock_code_mismatch">Двата кода со почукувања не се совпаѓаат. Обидете се повторно.</string>
+    <string name="knock_code_confirm_existing_header">Потврдете го вашиот код со почукувања</string>
+    <string name="knock_code_confirm_existing_details">Вашиот код со почукувања потврдува дека сте вие</string>
+    <string name="knock_code_wrong">Погрешен код со почукувања. Обидете се повторно.</string>
+    <string name="knock_code_too_many_failed_attempts">"Премногу погрешни обиди. Обидете се повторно за <xliff:g id="NUMBER">%d</xliff:g> секунди."</string>
+    <string name="knock_code_too_short">Вашиот код со почукувања мора да има најмалку <xliff:g id="count">%1$d</xliff:g> допири.</string>
+    <string name="knock_code_continue">"Продолжи"</string>
+    <string name="knock_code_confirm_button">"Потврди"</string>
+    <string name="knock_code_grid_changed">Мрежата е променета. Создајте го вашиот код со почукувања на новата мрежа.</string>
+    <string name="knock_code_current_summary">Тековно заклучување на екранот · %1$s, <xliff:g id="count">%2$d</xliff:g> допири</string>
+    <string name="knock_code_pad_description">Површина за код со почукувања</string>
+    <string name="knock_code_taps">Внесени се <xliff:g id="count" example="3">%1$d</xliff:g> допири</string>
+</resources>

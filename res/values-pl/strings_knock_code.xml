@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Kod pukania</string>
+    <string name="knock_code_create_header">Utwórz kod pukania</string>
+    <string name="knock_code_create_hint">Stuknij od 4 do 8 razy w dowolnym miejscu kwadratu, a następnie stuknij Dalej.</string>
+    <string name="knock_code_confirm_header">Potwierdź kod pukania</string>
+    <string name="knock_code_confirm_hint">Powtórz tę samą sekwencję.</string>
+    <string name="knock_code_mismatch">Kody pukania nie są zgodne. Spróbuj ponownie.</string>
+    <string name="knock_code_confirm_existing_header">Potwierdź kod pukania</string>
+    <string name="knock_code_confirm_existing_details">Twój kod pukania potwierdza, że to Ty</string>
+    <string name="knock_code_wrong">Nieprawidłowy kod pukania. Spróbuj ponownie.</string>
+    <string name="knock_code_too_many_failed_attempts">"Zbyt wiele nieudanych prób. Spróbuj ponownie za <xliff:g id="NUMBER">%d</xliff:g> s."</string>
+    <string name="knock_code_too_short">Kod pukania musi mieć co najmniej <xliff:g id="count">%1$d</xliff:g> stuknięć.</string>
+    <string name="knock_code_continue">"Dalej"</string>
+    <string name="knock_code_confirm_button">"Potwierdź"</string>
+    <string name="knock_code_grid_changed">Siatka została zmieniona. Utwórz kod pukania na nowej siatce.</string>
+    <string name="knock_code_current_summary">Bieżąca blokada ekranu · %1$s, stuknięć: <xliff:g id="count">%2$d</xliff:g></string>
+    <string name="knock_code_pad_description">Obszar kodu pukania</string>
+    <string name="knock_code_taps">Wprowadzono stuknięć: <xliff:g id="count" example="3">%1$d</xliff:g></string>
+</resources>

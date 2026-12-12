@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_title">Haptic feedback</string>
     <string name="doze_gesture_vibrate_summary">Mag-vibrate kapag ginamit ang galaw na ito</string>
     <string name="now_playing_summary">Tukuyin ang mga kantang tumutugtog sa malapit</string>
+    <string name="incall_vibration_category">Mga opsyon sa pag-vibrate habang tumatawag</string>
+    <string name="incall_vibrate_connect_title">Mag-vibrate kapag nakakonekta</string>
+    <string name="incall_vibrate_call_wait_title">Mag-vibrate kapag may naghihintay na tawag</string>
+    <string name="incall_vibrate_disconnect_title">Mag-vibrate kapag nadiskonekta</string>
+    <string name="incall_vibrate_connect_summary">Kapag sinagot ang tawag</string>
+    <string name="incall_vibrate_call_wait_summary">Kapag may dumating na isa pang tawag habang may tawag</string>
+    <string name="incall_vibrate_disconnect_summary">Kapag naibaba ang tawag</string>
+    <string name="game_space_title">Game space</string>
+    <string name="game_space_summary">Pagandahin ang iyong karanasan sa paglalaro</string>
+    <string name="app_volume">Volume ng app</string>
+    <string name="app_volume_title">Kontrol ng volume kada app</string>
+    <string name="app_volume_summary">Ipakita ang button ng volume kada app sa volume dialog</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Awtomatikong mag-u-unlock kung tama ang ilalagay mong PIN. Bahagyang hindi gaanong secure ito kaysa sa pag-tap ng Enter para kumpirmahin.</string>
 </resources>

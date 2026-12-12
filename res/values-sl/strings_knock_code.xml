@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Koda s tapkanjem</string>
+    <string name="knock_code_create_header">Ustvari kodo s tapkanjem</string>
+    <string name="knock_code_create_hint">Tapni 4- do 8-krat kjerkoli v kvadratu in nato tapni Nadaljuj.</string>
+    <string name="knock_code_confirm_header">Potrdi kodo s tapkanjem</string>
+    <string name="knock_code_confirm_hint">Ponovi isto zaporedje tapkanja.</string>
+    <string name="knock_code_mismatch">Kodi s tapkanjem se ne ujemata. Poskusi znova.</string>
+    <string name="knock_code_confirm_existing_header">Potrdi kodo s tapkanjem</string>
+    <string name="knock_code_confirm_existing_details">Koda s tapkanjem potrdi, da si to ti</string>
+    <string name="knock_code_wrong">Napačna koda s tapkanjem. Poskusi znova.</string>
+    <string name="knock_code_too_many_failed_attempts">"Preveč napačnih poskusov. Poskusite znova čez <xliff:g id="NUMBER">%d</xliff:g> s."</string>
+    <string name="knock_code_too_short">Koda s tapkanjem mora imeti vsaj <xliff:g id="count">%1$d</xliff:g> tapkov.</string>
+    <string name="knock_code_continue">"Naprej"</string>
+    <string name="knock_code_confirm_button">"Potrdi"</string>
+    <string name="knock_code_grid_changed">Mreža je spremenjena. Ustvari kodo s tapkanjem na novi mreži.</string>
+    <string name="knock_code_current_summary">Trenutni zaklep zaslona · %1$s, <xliff:g id="count">%2$d</xliff:g> tapkov</string>
+    <string name="knock_code_pad_description">Območje kode s tapkanjem</string>
+    <string name="knock_code_taps">Vnesenih tapkov: <xliff:g id="count" example="3">%1$d</xliff:g></string>
+</resources>

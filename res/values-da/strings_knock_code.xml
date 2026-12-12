@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Opret en Knock Code</string>
+    <string name="knock_code_create_hint">Tryk 4 til 8 gange et vilkårligt sted i firkanten, og tryk derefter på Fortsæt.</string>
+    <string name="knock_code_confirm_header">Bekræft din Knock Code</string>
+    <string name="knock_code_confirm_hint">Tryk den samme rækkefølge igen.</string>
+    <string name="knock_code_mismatch">De to Knock Codes stemmer ikke overens. Prøv igen.</string>
+    <string name="knock_code_confirm_existing_header">Bekræft din Knock Code</string>
+    <string name="knock_code_confirm_existing_details">Din Knock Code bekræfter, at det er dig</string>
+    <string name="knock_code_wrong">Forkert Knock Code. Prøv igen.</string>
+    <string name="knock_code_too_many_failed_attempts">"For mange mislykkede forsøg. Prøv igen om <xliff:g id="NUMBER">%d</xliff:g> sekunder."</string>
+    <string name="knock_code_too_short">Din Knock Code skal være mindst <xliff:g id="count">%1$d</xliff:g> tryk lang.</string>
+    <string name="knock_code_continue">"Fortsæt"</string>
+    <string name="knock_code_confirm_button">"Bekræft"</string>
+    <string name="knock_code_grid_changed">Gitteret er ændret. Opret din Knock Code på det nye gitter.</string>
+    <string name="knock_code_current_summary">Aktuel skærmlås · %1$s, <xliff:g id="count">%2$d</xliff:g> tryk</string>
+    <string name="knock_code_pad_description">Tryk-område til Knock Code</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> tryk indtastet</string>
+</resources>

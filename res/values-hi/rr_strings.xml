@@ -8,4 +8,17 @@
     <string name="gesture_wake">पूरी तरह जगाएं</string>
     <string name="doze_gesture_vibrate_summary">इस जेस्चर के चलने पर वाइब्रेट करें</string>
     <string name="now_playing_summary">आस-पास बज रहे गाने पहचानें</string>
+    <string name="incall_vibration_category">इन-कॉल कंपन विकल्प</string>
+    <string name="incall_vibrate_connect_title">कनेक्ट पर कंपन करें</string>
+    <string name="incall_vibrate_call_wait_title">कॉल वेटिंग पर कंपन करें</string>
+    <string name="incall_vibrate_disconnect_title">डिस्कनेक्ट होने पर कंपन करें</string>
+    <string name="incall_vibrate_connect_summary">कॉल उठाने पर</string>
+    <string name="incall_vibrate_call_wait_summary">कॉल के दौरान दूसरी कॉल आने पर</string>
+    <string name="incall_vibrate_disconnect_summary">कॉल कटने पर</string>
+    <string name="game_space_title">गेम स्पेस</string>
+    <string name="game_space_summary">अपना गेमिंग अनुभव बेहतर बनाएं</string>
+    <string name="app_volume">ऐप वॉल्यूम</string>
+    <string name="app_volume_title">प्रति-ऐप वॉल्यूम नियंत्रण</string>
+    <string name="app_volume_summary">वॉल्यूम संवाद में प्रति-ऐप वॉल्यूम बटन दिखाएं</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">यदि आप सही पिन इनपुट करते हैं तो स्वचालित रूप से अनलॉक हो जाता है। पुष्टि करने के लिए Enter टैप करने की तुलना में यह थोड़ा कम सुरक्षित है।</string>
 </resources>

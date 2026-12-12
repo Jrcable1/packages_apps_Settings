@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Тыкылдатуу коду</string>
+    <string name="knock_code_create_header">Тыкылдатуу кодун түзүү</string>
+    <string name="knock_code_create_hint">Квадраттын каалаган жеринде 4дөн 8ге чейин басыңыз, андан кийин Улантуу баскычын басыңыз.</string>
+    <string name="knock_code_confirm_header">Тыкылдатуу кодун ырастоо</string>
+    <string name="knock_code_confirm_hint">Ошол эле ырааттуулукту кайра басыңыз.</string>
+    <string name="knock_code_mismatch">Эки тыкылдатуу коду дал келген жок. Кайра аракет кылыңыз.</string>
+    <string name="knock_code_confirm_existing_header">Тыкылдатуу кодун ырастоо</string>
+    <string name="knock_code_confirm_existing_details">Тыкылдатуу коду сиздин жеке экениңизди ырастайт</string>
+    <string name="knock_code_wrong">Тыкылдатуу коду туура эмес. Кайра аракет кылыңыз.</string>
+    <string name="knock_code_too_many_failed_attempts">"Туура эмес аракеттер өтө көп болду. <xliff:g id="NUMBER">%d</xliff:g> секунддан кийин кайталап көрүңүз."</string>
+    <string name="knock_code_too_short">Тыкылдатуу кодуңуз кеминде <xliff:g id="count">%1$d</xliff:g> тыкылдатуудан турушу керек.</string>
+    <string name="knock_code_continue">"Улантуу"</string>
+    <string name="knock_code_confirm_button">"Ырастоо"</string>
+    <string name="knock_code_grid_changed">Тор өзгөрдү. Жаңы торда тыкылдатуу кодун түзүңүз.</string>
+    <string name="knock_code_current_summary">Учурдагы экран кулпусу · %1$s, <xliff:g id="count">%2$d</xliff:g> тыкылдатуу</string>
+    <string name="knock_code_pad_description">Тыкылдатуу коду аймагы</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> тыкылдатуу киргизилди</string>
+</resources>

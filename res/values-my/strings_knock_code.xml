@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Knock Code ဖန်တီးရန်</string>
+    <string name="knock_code_create_hint">စတုရန်းကွက်အတွင်း မည်သည့်နေရာတွင်မဆို ၄ ကြိမ်မှ ၈ ကြိမ်အထိ နှိပ်ပြီး ဆက်လုပ်ရန် နှိပ်ပါ။</string>
+    <string name="knock_code_confirm_header">သင့် Knock Code ကို အတည်ပြုပါ</string>
+    <string name="knock_code_confirm_hint">အစဉ်အတိုင်း ထပ်မံနှိပ်ပါ။</string>
+    <string name="knock_code_mismatch">Knock Code နှစ်ခုကို ကိုက်ညီခြင်းမရှိပါ။ ထပ်ကြိုးစားပါ။</string>
+    <string name="knock_code_confirm_existing_header">သင့် Knock Code ကို အတည်ပြုပါ</string>
+    <string name="knock_code_confirm_existing_details">သင့် Knock Code က သင်ဖြစ်ကြောင်း အတည်ပြုသည်</string>
+    <string name="knock_code_wrong">Knock Code မှား၍ နောက်တစ်ကြိမ် ထပ်ကြိုးစားပါ။</string>
+    <string name="knock_code_too_many_failed_attempts">"အလွန်များသည့် မမှန်ကန်သော ကြိုးစားမှုများရှိသည်။ <xliff:g id="NUMBER">%d</xliff:g> စက္ကန့်မှ ထပ်မံကြိုးစားပါ။"</string>
+    <string name="knock_code_too_short">သင့် Knock Code သည် အနည်းဆုံး နှိပ်ချက် <xliff:g id="count">%1$d</xliff:g> ကြိမ် ရှိရမည်။</string>
+    <string name="knock_code_continue">"ရှေ့ဆက်ရန်"</string>
+    <string name="knock_code_confirm_button">"အတည်ပြုရန်"</string>
+    <string name="knock_code_grid_changed">ကွက်ပုံစံ ပြောင်းလဲသွားသည်။ ပုံစံအသစ်ပေါ်တွင် Knock Code ကို ပြန်ဖန်တီးပါ။</string>
+    <string name="knock_code_current_summary">လက်ရှိ စခရင်လော့ခ် · %1$s၊ နှိပ်ချက် <xliff:g id="count">%2$d</xliff:g> ကြိမ်</string>
+    <string name="knock_code_pad_description">Knock Code နှိပ်ရန်နေရာ</string>
+    <string name="knock_code_taps">နှိပ်ချက် <xliff:g id="count" example="3">%1$d</xliff:g> ကြိမ် ထည့်ပြီး</string>
+</resources>

@@ -8,4 +8,17 @@
     <string name="doze_gesture_vibrate_summary">Bergetar saat gerakan ini diaktifkan</string>
     <string name="now_playing_title">Sedang diputar</string>
     <string name="now_playing_summary">Kenali lagu yang diputar di sekitar</string>
+    <string name="incall_vibration_category">Opsi getar dalam panggilan</string>
+    <string name="incall_vibrate_connect_title">Bergetar saat terhubung</string>
+    <string name="incall_vibrate_call_wait_title">Bergetar saat panggilan tunggu</string>
+    <string name="incall_vibrate_disconnect_title">Bergetar saat terputus</string>
+    <string name="incall_vibrate_connect_summary">Saat panggilan diangkat</string>
+    <string name="incall_vibrate_call_wait_summary">Saat ada panggilan masuk lain selama panggilan</string>
+    <string name="incall_vibrate_disconnect_summary">Saat panggilan diakhiri</string>
+    <string name="game_space_title">Ruang game</string>
+    <string name="game_space_summary">Tingkatkan pengalaman bermain game Anda</string>
+    <string name="app_volume">Volume aplikasi</string>
+    <string name="app_volume_title">Kontrol volume per aplikasi</string>
+    <string name="app_volume_summary">Tampilkan tombol volume per aplikasi ke dalam dialog volume</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Buka kunci secara otomatis jika Anda memasukkan PIN yang benar. Ini sedikit kurang aman dibandingkan mengetuk Enter untuk mengonfirmasi.</string>
 </resources>

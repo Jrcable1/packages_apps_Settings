@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">노크 코드</string>
+    <string name="knock_code_create_header">노크 코드 만들기</string>
+    <string name="knock_code_create_hint">사각형 안 아무 곳이나 4~8번 탭한 뒤 계속을 탭하세요.</string>
+    <string name="knock_code_confirm_header">노크 코드 확인</string>
+    <string name="knock_code_confirm_hint">같은 순서를 다시 탭하세요.</string>
+    <string name="knock_code_mismatch">두 노크 코드가 일치하지 않습니다. 다시 시도하세요.</string>
+    <string name="knock_code_confirm_existing_header">노크 코드 확인</string>
+    <string name="knock_code_confirm_existing_details">노크 코드로 본인임을 확인합니다</string>
+    <string name="knock_code_wrong">노크 코드가 틀렸습니다. 다시 시도하세요.</string>
+    <string name="knock_code_too_many_failed_attempts">"잘못된 시도 횟수가 너무 많습니다. <xliff:g id="NUMBER">%d</xliff:g>초 후에 다시 시도하세요."</string>
+    <string name="knock_code_too_short">노크 코드는 최소 <xliff:g id="count">%1$d</xliff:g>번 탭이어야 합니다.</string>
+    <string name="knock_code_continue">"계속"</string>
+    <string name="knock_code_confirm_button">"확인"</string>
+    <string name="knock_code_grid_changed">격자가 변경되었습니다. 새 격자에서 노크 코드를 만드세요.</string>
+    <string name="knock_code_current_summary">현재 화면 잠금 · %1$s, <xliff:g id="count">%2$d</xliff:g>번 탭</string>
+    <string name="knock_code_pad_description">노크 코드 탭 영역</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g>번 탭 입력됨</string>
+</resources>

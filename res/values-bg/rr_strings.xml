@@ -8,4 +8,17 @@
     <string name="gesture_wake">Пълно включване</string>
     <string name="doze_gesture_vibrate_summary">Вибрирай при извикване на този жест</string>
     <string name="now_playing_summary">Разпознавай песни, които се пускат наблизо</string>
+    <string name="incall_vibration_category">Опции на вибрация по време на обаждане</string>
+    <string name="incall_vibrate_connect_title">Вибриране при свързване</string>
+    <string name="incall_vibrate_call_wait_title">Вибрация при изчакващо повикване</string>
+    <string name="incall_vibrate_disconnect_title">Вибрация при затваряне</string>
+    <string name="incall_vibrate_connect_summary">Когато обаждане бъде прието</string>
+    <string name="incall_vibrate_call_wait_summary">Когато по време на разговор пристигне друго обаждане</string>
+    <string name="incall_vibrate_disconnect_summary">Когато обаждане бъде приключено</string>
+    <string name="game_space_title">Игрално пространство</string>
+    <string name="game_space_summary">Подобри игровото си изживяване</string>
+    <string name="app_volume">Обем на приложението</string>
+    <string name="app_volume_title">Контрол на силата на звука за приложение</string>
+    <string name="app_volume_summary">Показване на бутона за сила на звука за приложение в диалоговия прозорец за сила на звука</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Автоматично отключване с правилен ПИН, без да натискате \"enter\". Това е по-малко сигурна опция.</string>
 </resources>

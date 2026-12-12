@@ -8,4 +8,17 @@
     <string name="gesture_wake">Væk helt</string>
     <string name="doze_gesture_vibrate_summary">Vibrer, når denne bevægelse udføres</string>
     <string name="now_playing_summary">Identificér sange, der afspilles i nærheden</string>
+    <string name="incall_vibration_category">Vibrationsvalg under opkald</string>
+    <string name="incall_vibrate_connect_title">Vibrér ved forbindelse</string>
+    <string name="incall_vibrate_call_wait_title">Vibrér ved ventende opkald</string>
+    <string name="incall_vibrate_disconnect_title">Vibrér ved afslutning</string>
+    <string name="incall_vibrate_connect_summary">Når et opkald besvares</string>
+    <string name="incall_vibrate_call_wait_summary">Når et andet opkald kommer ind under et opkald</string>
+    <string name="incall_vibrate_disconnect_summary">Når et opkald afsluttes</string>
+    <string name="game_space_title">Spilområde</string>
+    <string name="game_space_summary">Forbedr din spiloplevelse</string>
+    <string name="app_volume">App volumen</string>
+    <string name="app_volume_title">Lydstyrkekontrol pr. app</string>
+    <string name="app_volume_summary">Vis lydstyrkeknappen pr. app i lydstyrkedialogen</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Lås op automatisk, hvis du indtaster en korrekt PIN-kode. Dette er lidt mindre sikkert end at trykke på Enter for at bekræfte.</string>
 </resources>

@@ -8,4 +8,17 @@
     <string name="gesture_wake">Tam oyatmaq</string>
     <string name="doze_gesture_vibrate_summary">Bu jest işə salındıqda vibrasiya etsin</string>
     <string name="now_playing_summary">Yaxınlıqda çalınan mahnıları müəyyən edin</string>
+    <string name="incall_vibration_category">Zəng Vibrasiyası</string>
+    <string name="incall_vibrate_connect_title">Başlanğıcda Titrət</string>
+    <string name="incall_vibrate_call_wait_title">Zəng gözlədiləndə titrət</string>
+    <string name="incall_vibrate_disconnect_title">Əlaqə kəsildiyində titrəşim</string>
+    <string name="incall_vibrate_connect_summary">Zəng cavablandırıldıqda</string>
+    <string name="incall_vibrate_call_wait_summary">Zəng zamanı başqa zəng gəldikdə</string>
+    <string name="incall_vibrate_disconnect_summary">Zəng bitdikdə</string>
+    <string name="game_space_title">Oyun məkanı</string>
+    <string name="game_space_summary">Oyun təcrübənizi gücləndirin</string>
+    <string name="app_volume">Proqram səs səviyyəsi</string>
+    <string name="app_volume_title">Proqram başına səs səviyyəsinə nəzarət</string>
+    <string name="app_volume_summary">Səs dialoqunda hər proqram üçün səs düyməsini göstərin</string>
+    <string name="lock_screen_auto_pin_confirm_summary_custom">Düzgün PIN daxil etsəniz, avtomatik kiliddən çıxarın. Bu, təsdiqləmək üçün Enter düyməsinə toxunmaqdan bir qədər az təhlükəsizdir.</string>
 </resources>

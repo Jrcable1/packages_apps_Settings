@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="unlock_set_unlock_knock_code_title">Knock Code</string>
+    <string name="knock_code_create_header">Knock Code yarating</string>
+    <string name="knock_code_create_hint">Kvadrat ichida istalgan joyni 4 dan 8 martagacha bosing, so‘ng Davom etish tugmasini bosing.</string>
+    <string name="knock_code_confirm_header">Knock Code kodingizni tasdiqlang</string>
+    <string name="knock_code_confirm_hint">Xuddi shu ketma-ketlikni qaytadan bosing.</string>
+    <string name="knock_code_mismatch">Ikkala Knock Code mos kelmadi. Qaytadan urinib ko‘ring.</string>
+    <string name="knock_code_confirm_existing_header">Knock Code kodingizni tasdiqlang</string>
+    <string name="knock_code_confirm_existing_details">Knock Code kodingiz sizning shaxsingizni tasdiqlaydi</string>
+    <string name="knock_code_wrong">Knock Code noto‘g‘ri. Qaytadan urinib ko‘ring.</string>
+    <string name="knock_code_too_many_failed_attempts">"Juda ko‘p noto‘g‘ri urinishlar bo‘ldi! <xliff:g id="NUMBER">%d</xliff:g> soniyadan so‘ng qayta urinib ko‘ring."</string>
+    <string name="knock_code_too_short">Knock Code kodingiz kamida <xliff:g id="count">%1$d</xliff:g> ta bosishdan iborat bo‘lishi kerak.</string>
+    <string name="knock_code_continue">"Davom etish"</string>
+    <string name="knock_code_confirm_button">"Tasdiqlash"</string>
+    <string name="knock_code_grid_changed">Panjara o‘zgardi. Yangi panjarada Knock Code yarating.</string>
+    <string name="knock_code_current_summary">Joriy ekran qulfi · %1$s, <xliff:g id="count">%2$d</xliff:g> ta bosish</string>
+    <string name="knock_code_pad_description">Knock Code bosish maydoni</string>
+    <string name="knock_code_taps"><xliff:g id="count" example="3">%1$d</xliff:g> ta bosish kiritildi</string>
+</resources>
