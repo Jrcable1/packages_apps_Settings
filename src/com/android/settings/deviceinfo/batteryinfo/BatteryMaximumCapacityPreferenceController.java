@@ -20,6 +20,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.BatteryManager;
 
+import com.android.internal.rr.BypassChargeController;
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 import com.android.settingslib.fuelgauge.BatteryUtils;
@@ -40,6 +41,13 @@ public class BatteryMaximumCapacityPreferenceController extends BasePreferenceCo
 
     @Override
     public CharSequence getSummary() {
+        final int gaugeHealth = BypassChargeController.readGaugeHealthPercent();
+        final long[] gaugeCapacity = BypassChargeController.readBatteryCapacityMah();
+        if (gaugeHealth > 0 && gaugeCapacity != null) {
+            return mContext.getString(R.string.battery_maximum_capacity_summary,
+                    (int) gaugeCapacity[0], gaugeHealth);
+        }
+
         Intent batteryIntent = BatteryUtils.getBatteryIntent(mContext);
         final int maxCapacityUah =
                 batteryIntent.getIntExtra(BatteryManager.EXTRA_MAXIMUM_CAPACITY, -1);
