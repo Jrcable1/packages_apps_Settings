@@ -119,4 +119,28 @@
         android:summary="@string/cellular_security_summary"
         android:order="30"
         settings:controller="com.android.settings.network.CellularSecurityPreferenceController"/>
+
+    <SwitchPreferenceCompat
+        android:key="rr_pixel_show_volte"
+        android:title="@string/rr_pixel_show_volte"
+        android:summary="@string/rr_pixel_show_volte_summary"
+        android:persistent="false"
+        android:order="32"
+        settings:controller="com.android.settings.network.PixelIndicatorPreferenceController"/>
+
+    <SwitchPreferenceCompat
+        android:key="rr_pixel_show_vowifi"
+        android:title="@string/rr_pixel_show_vowifi"
+        android:summary="@string/rr_pixel_show_vowifi_summary"
+        android:persistent="false"
+        android:order="33"
+        settings:controller="com.android.settings.network.PixelIndicatorPreferenceController"/>
+
+    <SwitchPreferenceCompat
+        android:key="rr_pixel_show_lte_plus"
+        android:title="@string/rr_pixel_show_lte_plus"
+        android:summary="@string/rr_pixel_show_lte_plus_summary"
+        android:persistent="false"
+        android:order="34"
+        settings:controller="com.android.settings.network.PixelIndicatorPreferenceController"/>
 </PreferenceScreen>

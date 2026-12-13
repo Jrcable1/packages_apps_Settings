@@ -1,0 +1,8 @@
+<resources>
+    <string name="rr_pixel_show_volte">VoLTE status bar indicator</string>
+    <string name="rr_pixel_show_volte_summary">Show when a SIM has voice service registered over LTE</string>
+    <string name="rr_pixel_show_vowifi">VoWiFi status bar indicator</string>
+    <string name="rr_pixel_show_vowifi_summary">Show when a SIM has voice service registered over Wi-Fi</string>
+    <string name="rr_pixel_show_lte_plus">LTE+ status bar indicator</string>
+    <string name="rr_pixel_show_lte_plus_summary">Use LTE+ for LTE carrier aggregation instead of the carrier label</string>
+</resources>
