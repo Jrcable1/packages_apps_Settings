@@ -75,6 +75,7 @@ public class PowerUsageSummary extends PowerUsageBase
     @VisibleForTesting boolean mNeedUpdateBatteryTip;
     @VisibleForTesting Preference mHelpPreference;
     @VisibleForTesting Preference mBatteryUsagePreference;
+    private BatterySharePreferences mBatteryShare;
 
     @VisibleForTesting
     final ContentObserver mSettingsObserver =
@@ -124,6 +125,7 @@ public class PowerUsageSummary extends PowerUsageBase
 
         initFeatureProvider();
         initPreference();
+        mBatteryShare = BatterySharePreferences.attach(findPreference("charging_category"));
 
         mBatteryUtils = BatteryUtils.getInstance(getContext());
 
@@ -140,6 +142,7 @@ public class PowerUsageSummary extends PowerUsageBase
     @Override
     public void onResume() {
         super.onResume();
+        if (mBatteryShare != null) mBatteryShare.resume();
         getContentResolver()
                 .registerContentObserver(
                         Global.getUriFor(Global.BATTERY_ESTIMATES_LAST_UPDATE_TIME),
@@ -159,6 +162,7 @@ public class PowerUsageSummary extends PowerUsageBase
 
     @Override
     public void onPause() {
+        if (mBatteryShare != null) mBatteryShare.pause();
         getContentResolver().unregisterContentObserver(mSettingsObserver);
         super.onPause();
     }
