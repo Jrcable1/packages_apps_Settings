@@ -8,11 +8,13 @@ import android.content.IntentFilter;
 import android.os.UserHandle;
 
 import androidx.preference.PreferenceGroup;
-import androidx.preference.SeekBarPreference;
 import androidx.preference.SwitchPreferenceCompat;
 
+import com.android.internal.annotations.VisibleForTesting;
 import com.android.internal.util.RrPixelDevice;
 import com.android.settings.R;
+import com.android.settings.Utils;
+import com.android.settings.widget.SeekBarPreference;
 
 /** Show controls only after SystemUI has read the actual PowerShare service. */
 final class BatterySharePreferences extends BroadcastReceiver {
@@ -46,20 +48,34 @@ final class BatterySharePreferences extends BroadcastReceiver {
         });
         group.addPreference(mSwitch);
 
-        mCutoff = new SeekBarPreference(mContext);
-        mCutoff.setKey("rr_battery_share_cutoff");
-        mCutoff.setPersistent(false);
-        mCutoff.setTitle(R.string.rr_battery_share_cutoff);
-        mCutoff.setMin(10);
-        mCutoff.setMax(50);
-        mCutoff.setSeekBarIncrement(1);
-        mCutoff.setShowSeekBarValue(true);
-        mCutoff.setVisible(false);
+        mCutoff = createCutoffPreference(mContext);
         mCutoff.setOnPreferenceChangeListener((pref, value) -> {
-            send(new Intent(REQUEST).putExtra("limit", (int) value));
+            int limit = (int) value;
+            updateCutoffLabel(mCutoff, limit);
+            send(new Intent(REQUEST).putExtra("limit", limit));
             return true;
         });
         group.addPreference(mCutoff);
+    }
+
+    @VisibleForTesting
+    static SeekBarPreference createCutoffPreference(Context context) {
+        // The Settings layout has a platform seekbar and no AndroidX value TextView.
+        SeekBarPreference cutoff = new SeekBarPreference(context);
+        cutoff.setLayoutResource(R.layout.preference_widget_seekbar_settings);
+        cutoff.setIconSpaceReserved(false);
+        cutoff.setKey("rr_battery_share_cutoff");
+        cutoff.setPersistent(false);
+        cutoff.setMin(10);
+        cutoff.setMax(50);
+        cutoff.setVisible(false);
+        return cutoff;
+    }
+
+    private static void updateCutoffLabel(SeekBarPreference cutoff, int limit) {
+        String percentage = Utils.formatPercentage(limit);
+        cutoff.setTitle(cutoff.getContext().getString(R.string.rr_battery_share_cutoff, percentage));
+        cutoff.setSeekBarStateDescription(percentage);
     }
 
     private void send(Intent intent) {
@@ -96,6 +112,7 @@ final class BatterySharePreferences extends BroadcastReceiver {
         mSwitch.setEnabled(enabled || !blocked);
         mSwitch.setSummary(blocked && !enabled ? R.string.rr_battery_share_blocked
                 : R.string.rr_battery_share_summary);
-        mCutoff.setValue(intent.getIntExtra("limit", 20));
+        mCutoff.setProgress(intent.getIntExtra("limit", 20));
+        updateCutoffLabel(mCutoff, mCutoff.getProgress());
     }
 }
