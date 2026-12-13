@@ -1,0 +1,4 @@
+<resources>
+    <string name="rr_pixel_adaptive_vibration">Adaptive Vibration</string>
+    <string name="rr_pixel_adaptive_vibration_summary">Adjust vibration strength for calls and notifications based on movement and surrounding sound</string>
+</resources>
