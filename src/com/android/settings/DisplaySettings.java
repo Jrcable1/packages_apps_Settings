@@ -18,11 +18,23 @@ package com.android.settings;
 
 import android.app.settings.SettingsEnums;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.hardware.display.BrightnessInfo;
+import android.hardware.display.DisplayManager;
 import android.os.Bundle;
+import android.os.UserManager;
+import android.provider.Settings.Secure;
+import android.view.Display;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.PreferenceGroup;
+
+import com.android.internal.util.RrPixelDevice;
+import com.android.settingslib.PrimarySwitchPreference;
 
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.display.BrightnessLevelPreferenceController;
@@ -73,6 +85,55 @@ public class DisplaySettings extends DashboardFragment {
     public void onResume() {
         super.onResume();
         PixelAdaptive.touch(getPreferenceScreen());
+        updateAutoHbm();
+    }
+
+    private void updateAutoHbm() {
+        PreferenceGroup group = findPreference("category_brightness");
+        if (group == null) return;
+        final Context context = group.getContext();
+        final String key = "rr_pixel_auto_hbm";
+        final String pkg = "org.resurrectedremix.pixel.autohbm";
+        final Intent intent = new Intent().setClassName(pkg, pkg + ".AutoHbmActivity");
+        PrimarySwitchPreference row = group.findPreference(key);
+        Preference level = group.findPreference(getString(R.string.preference_key_brightness_level));
+        if (level == null || !supportsAutoHbm(context, intent)) {
+            if (row != null) group.removePreference(row);
+            return;
+        }
+        if (row == null) {
+            row = new PrimarySwitchPreference(context);
+            row.setKey(key);
+            row.setPersistent(false);
+            row.setTitle(R.string.rr_pixel_auto_hbm_title);
+            row.setSummary(R.string.rr_pixel_auto_hbm_summary);
+            row.setIntent(intent);
+            row.setOnPreferenceChangeListener((pref, value) -> supportsAutoHbm(context, intent)
+                    && Secure.putInt(context.getContentResolver(), key, (Boolean) value ? 1 : 0));
+            level.setOrder(-2);
+            row.setOrder(-1);
+            group.addPreference(row);
+        }
+        row.setChecked(Secure.getInt(context.getContentResolver(), key, 0) == 1);
+    }
+
+    private static boolean supportsAutoHbm(Context context, Intent intent) {
+        PackageManager pm = context.getPackageManager();
+        if (!RrPixelDevice.isPixel() || !pm.hasSystemFeature(
+                "org.resurrectedremix.feature.PIXEL_AUTO_HBM")
+                || !pm.hasSystemFeature(PackageManager.FEATURE_SENSOR_LIGHT)
+                || context.getSystemService(UserManager.class).hasUserRestriction(
+                        UserManager.DISALLOW_CONFIG_BRIGHTNESS)
+                || pm.resolveActivity(intent, 0) == null) return false;
+        try {
+            Display display = context.getSystemService(DisplayManager.class)
+                    .getDisplay(Display.DEFAULT_DISPLAY);
+            BrightnessInfo info = display == null ? null : display.getBrightnessInfo();
+            return info != null && info.highBrightnessTransitionPoint > 0
+                    && info.highBrightnessTransitionPoint < 1;
+        } catch (RuntimeException unavailable) {
+            return false;
+        }
     }
 
     @Override
