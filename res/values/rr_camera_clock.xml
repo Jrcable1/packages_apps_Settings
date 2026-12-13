@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rr_camera_clock_title">Camera clock</string>
+    <string name="rr_camera_clock_off">Use regular clock position</string>
+    <string name="rr_camera_clock_above">Above camera</string>
+    <string name="rr_camera_clock_split">Split around camera</string>
+    <string name="rr_camera_clock_hint">Shows hours and minutes in portrait. The regular clock returns when the camera area is busy.</string>
+    <string name="rr_camera_clock_no_room">There isn’t enough space above the camera. Split places the hours and minutes on either side.</string>
+    <string name="rr_camera_clock_fallback">Using the regular clock position until a compatible centered cutout is available.</string>
+    <string name="rr_camera_clock_split_fallback">Above camera is saved. Using Split until there’s enough space above the camera.</string>
+</resources>
