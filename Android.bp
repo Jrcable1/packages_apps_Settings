@@ -97,6 +97,7 @@ settings_android_library {
             "src/com/android/settings/fuelgauge/batteryusage/PowerUsageSummary.java",
             "src/com/android/settings/network/PixelIndicatorPreferenceController.java",
             "src/com/android/settings/network/telephony/MobileNetworkSettings.java",
+            "src/com/android/settings/network/telephony/PixelNetworkSettings.java",
             "src/com/android/settings/network/telephony/Smart5gPreferenceController.java",
             "src/com/android/settings/notification/SoundSettings.java",
         ],
