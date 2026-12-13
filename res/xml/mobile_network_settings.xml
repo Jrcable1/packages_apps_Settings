@@ -197,6 +197,14 @@
             settings:searchable="false"
             settings:controller="com.android.settings.network.telephony.EnabledNetworkModePreferenceController"/>
 
+        <SwitchPreferenceCompat
+            android:key="rr_smart_5g"
+            android:order="205"
+            android:title="@string/rr_smart_5g_title"
+            android:summary="@string/rr_smart_5g_summary"
+            settings:searchable="false"
+            settings:controller="com.android.settings.network.telephony.Smart5gPreferenceController"/>
+
         <!-- Settings search is handled by CarrierSettingsVersionSearchItem. -->
         <Preference
             android:key="carrier_settings_version_key"
