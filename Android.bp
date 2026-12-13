@@ -72,7 +72,35 @@ settings_android_library {
     ],
     exclude_srcs: [
         "src/com/android/settings/biometrics/fingerprint2/lib/**/*.kt",
-    ],
+    ] + select(soong_config_variable("rr", "pixel_sources"), {
+        "pixel": [
+            "src/rr-stock/com/android/settings/DisplaySettings.java",
+            "src/rr-stock/com/android/settings/accessibility/VibrationIntensitySettingsFragment.java",
+            "src/rr-stock/com/android/settings/accessibility/VibrationSettings.java",
+            "src/rr-stock/com/android/settings/dashboard/DashboardFragment.java",
+            "src/rr-stock/com/android/settings/display/ColorModePreferenceFragment.java",
+            "src/rr-stock/com/android/settings/display/ColorModeUtils.kt",
+            "src/rr-stock/com/android/settings/fuelgauge/batteryusage/PowerUsageSummary.java",
+            "src/rr-stock/com/android/settings/network/telephony/MobileNetworkSettings.java",
+            "src/rr-stock/com/android/settings/notification/SoundSettings.java",
+        ],
+        default: [
+            "src/com/android/settings/DisplaySettings.java",
+            "src/com/android/settings/PixelAdaptive.java",
+            "src/com/android/settings/PixelVibration.java",
+            "src/com/android/settings/accessibility/VibrationIntensitySettingsFragment.java",
+            "src/com/android/settings/accessibility/VibrationSettings.java",
+            "src/com/android/settings/dashboard/DashboardFragment.java",
+            "src/com/android/settings/display/ColorModePreferenceFragment.java",
+            "src/com/android/settings/display/ColorModeUtils.kt",
+            "src/com/android/settings/fuelgauge/batteryusage/BatterySharePreferences.java",
+            "src/com/android/settings/fuelgauge/batteryusage/PowerUsageSummary.java",
+            "src/com/android/settings/network/PixelIndicatorPreferenceController.java",
+            "src/com/android/settings/network/telephony/MobileNetworkSettings.java",
+            "src/com/android/settings/network/telephony/Smart5gPreferenceController.java",
+            "src/com/android/settings/notification/SoundSettings.java",
+        ],
+    }),
     javac_shard_size: 50,
     use_resource_processor: true,
 
@@ -81,7 +109,10 @@ settings_android_library {
         "res-export", // for external usage
         "res-product",
         "Remixer/res",
-    ],
+    ] + select(soong_config_variable("rr", "pixel_sources"), {
+        "pixel": ["res-rr-pixel"],
+        default: ["res-rr-stock"],
+    }),
     soong_config_variables: {
         clear_voice: {
             // Oplus Clear Voice (vendor/oplus/clearcalling) — not Pixel Framework.
