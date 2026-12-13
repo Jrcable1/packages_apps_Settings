@@ -205,6 +205,13 @@
             settings:searchable="false"
             settings:controller="com.android.settings.network.telephony.Smart5gPreferenceController"/>
 
+        <Preference
+            android:key="rr_pixel_network"
+            android:order="206"
+            android:title="@string/rr_net_title"
+            settings:isPreferenceVisible="false"
+            settings:searchable="false"/>
+
         <!-- Settings search is handled by CarrierSettingsVersionSearchItem. -->
         <Preference
             android:key="carrier_settings_version_key"
