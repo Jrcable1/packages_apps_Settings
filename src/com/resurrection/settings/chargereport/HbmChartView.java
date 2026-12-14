@@ -35,6 +35,12 @@ public final class HbmChartView extends View {
     private int target;
     private float top;
     private String maxLabel;
+    private TextView effectiveView, readingView, statusView, targetView;
+    private View badge;
+    private int previousPeak = -2, previousAverage = -2, previousStatus;
+    private static void update(TextView view, String value) {
+        if (!android.text.TextUtils.equals(view.getText(), value)) view.setText(value);
+    }
 
     public HbmChartView(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -51,9 +57,17 @@ public final class HbmChartView extends View {
     private void prepare(View root) {
         Context context = getContext();
         root.findViewById(R.id.hbm_stage).setBackground(ChargeUi.stage(context, palette));
-        TextView badge = root.findViewById(R.id.hbm_stage_badge);
+        TextView liveBadge = root.findViewById(R.id.hbm_stage_badge);
+        badge = liveBadge;
+        effectiveView = root.findViewById(R.id.hbm_stage_effective);
+        readingView = root.findViewById(R.id.hbm_stage_lux);
+        statusView = root.findViewById(R.id.hbm_stage_sub);
+        targetView = root.findViewById(R.id.hbm_stage_target);
+        previousPeak = previousAverage = -2;
+        previousStatus = 0;
+        target = -1;
         badge.setBackground(ChargeUi.outline(context, 0x4DFFFFFF, 12));
-        ChargeUi.dot(badge, context.getString(R.string.rr_hbm_live_badge), 0xFF60E7A3);
+        ChargeUi.dot(liveBadge, context.getString(R.string.rr_hbm_live_badge), 0xFF60E7A3);
         LinearLayout row = root.findViewById(R.id.hbm_stage_tiles);
         ChargeUi.tiles(row, new String[]{context.getString(R.string.rr_hbm_peak),
                 context.getString(R.string.rr_hbm_average),
@@ -76,22 +90,36 @@ public final class HbmChartView extends View {
         }
         if (history == null || changed) prepare(root);
         history = samples;
-        target = threshold;
         Context context = getContext();
         boolean hasSamples = history.size() > 0;
-        ((TextView) root.findViewById(R.id.hbm_stage_effective)).setText(effective);
-        root.findViewById(R.id.hbm_stage_badge).setVisibility(live ? VISIBLE : GONE);
-        ((TextView) root.findViewById(R.id.hbm_stage_lux)).setText(reading);
-        ((TextView) root.findViewById(R.id.hbm_stage_sub)).setText(status);
-        ((TextView) root.findViewById(R.id.hbm_stage_target)).setText(
-                context.getString(R.string.rr_hbm_target, target));
+        update(effectiveView, effective);
+        badge.setVisibility(live ? VISIBLE : GONE);
+        update(readingView, reading);
+        if (status != previousStatus) {
+            statusView.setText(status);
+            previousStatus = status;
+        }
+        if (target != threshold) {
+            target = threshold;
+            targetView.setText(context.getString(R.string.rr_hbm_target, target));
+        }
         float peak = history.peak();
-        values[0].setText(hasSamples ? context.getString(R.string.rr_hbm_lux, Math.round(peak)) : "—");
-        values[1].setText(hasSamples ? context.getString(R.string.rr_hbm_lux,
-                Math.round(history.average())) : "—");
-        values[2].setText(brightness);
-        top = (float) Math.ceil(Math.max(target, peak) * 1.1 / 1000) * 1000;
-        maxLabel = numbers.format(top);
+        int max = hasSamples ? Math.round(peak) : -1;
+        int avg = hasSamples ? Math.round(history.average()) : -1;
+        if (max != previousPeak) {
+            values[0].setText(hasSamples ? context.getString(R.string.rr_hbm_lux, max) : "—");
+            previousPeak = max;
+        }
+        if (avg != previousAverage) {
+            values[1].setText(hasSamples ? context.getString(R.string.rr_hbm_lux, avg) : "—");
+            previousAverage = avg;
+        }
+        update(values[2], brightness);
+        float limit = (float) Math.ceil(Math.max(target, peak) * 1.1 / 1000) * 1000;
+        if (limit != top || maxLabel == null) {
+            top = limit;
+            maxLabel = numbers.format(top);
+        }
         invalidate();
     }
 
