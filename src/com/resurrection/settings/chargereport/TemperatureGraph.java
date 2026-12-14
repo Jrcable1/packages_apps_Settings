@@ -85,6 +85,26 @@ final class TemperatureGraph extends View {
             fill = new LinearGradient(0, 0, 0, bottom, ChargeUi.alpha(accent, .36f),
                     ChargeUi.alpha(accent, 0), Shader.TileMode.CLAMP);
         }
+        if (battery) {
+            line.rewind();
+            boolean firstLevel = true;
+            float endX = left;
+            for (TemperatureTrace.Point point : trace.samples()) {
+                if (point.time() < start) continue;
+                float px = left + (right - left) * (point.time() - start) / window;
+                endX = px;
+                if (firstLevel) line.moveTo(px, bottom);
+                line.lineTo(px, bottom - point.value() * height / 100);
+                firstLevel = false;
+            }
+            if (!firstLevel) {
+                line.lineTo(endX, bottom);
+                line.close();
+                paint.setShader(fill);
+                canvas.drawPath(line, paint);
+                paint.setShader(null);
+            }
+        }
         TemperatureTrace.Point last = null;
         float first = left, x = left, y = bottom;
         for (TemperatureTrace.Point point : trace.samples()) {
@@ -96,7 +116,7 @@ final class TemperatureGraph extends View {
             if (battery) {
                 if (last != null) {
                     paint.setStrokeWidth(dp(2));
-                    boolean charging = last.session() == 1 && point.value() > last.value();
+                    boolean charging = last.session() == 1 && point.value() >= last.value();
                     paint.setColor(charging ? 0xFF60E7A3 : accent);
                     canvas.drawLine(prevX, prevY, x, y, paint);
                 }

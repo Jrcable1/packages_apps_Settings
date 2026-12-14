@@ -31,4 +31,6 @@
     <string name="rr_dash_charging">Charging</string>
     <string name="rr_dash_stats">Low %1$.1f° · Avg %2$.1f° · Peak %3$.1f°</string>
     <string name="rr_dash_gap">No readings</string>
+    <string name="rr_dash_temperature">Temperature</string>
+    <string name="rr_dash_live">Live</string>
 </resources>

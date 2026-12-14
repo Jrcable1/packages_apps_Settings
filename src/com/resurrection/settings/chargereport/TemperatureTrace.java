@@ -26,8 +26,30 @@ final class TemperatureTrace {
         points.addLast(new Point(now, value, session));
     }
 
+    // Only the pack broadcast and BatteryStats use the same temperature source.
+    // Never splice pack history into another sensor, including a named HAL sensor.
+    TemperatureTrace withBatteryHistory(java.util.SortedMap<Long, DashboardHistory.Sample> past) {
+        TemperatureTrace result = new TemperatureTrace();
+        var it = past.entrySet().iterator();
+        var next = it.hasNext() ? it.next() : null;
+        Point previous = null;
+        for (Point live : points) {
+            while (next != null && next.getKey() <= live.time()) {
+                if (next.getKey() < live.time() && !connected(previous, live)) {
+                    result.add(next.getKey(), next.getValue().celsius(), 0);
+                }
+                next = it.hasNext() ? it.next() : null;
+            }
+            result.points.add(live);
+            previous = live;
+        }
+        return result;
+    }
+
     static boolean connected(Point a, Point b) {
-        return a != null && a.session() == b.session() && b.time() - a.time() <= 6000;
+        if (a == null) return false;
+        if (a.session() == 0 || b.session() == 0) return b.time() - a.time() <= 900000;
+        return a.session() == b.session() && b.time() - a.time() <= 6000;
     }
 
     TemperatureTrace snapshot() {
