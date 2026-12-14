@@ -3,16 +3,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/rr_pixel_auto_hbm_title">
 
+    <com.resurrection.settings.chargereport.ChargeCardPreference
+        android:key="rr_hbm_meter"
+        app:layout="@layout/rr_hbm_stage" />
+
     <com.android.settingslib.widget.MainSwitchPreference
         android:key="rr_pixel_auto_hbm"
         android:persistent="false"
         android:title="@string/rr_hbm_use" />
-
-    <PreferenceCategory android:title="@string/rr_hbm_live">
-        <com.android.settingslib.widget.UsageProgressBarPreference
-            android:key="rr_hbm_meter"
-            android:selectable="false" />
-    </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/rr_hbm_options">
         <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
