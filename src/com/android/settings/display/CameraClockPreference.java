@@ -93,6 +93,7 @@ public final class CameraClockPreference extends ListPreference
                 CameraClockGeometry.SETTING, CameraClockGeometry.OFF);
         CameraClockGeometry fit = measure();
         boolean above = fit != null && fit.above;
+        boolean curve = fit != null && fit.curveHeight > 0;
         boolean split = fit != null && fit.split;
         setVisible(above || split || saved != CameraClockGeometry.OFF);
         if (!isVisible()) return;
@@ -104,6 +105,10 @@ public final class CameraClockPreference extends ListPreference
             labels.add(context.getText(R.string.rr_camera_clock_above));
             values.add(String.valueOf(CameraClockGeometry.ABOVE));
         }
+        if (curve) {
+            labels.add(context.getText(R.string.rr_camera_clock_curve));
+            values.add(String.valueOf(CameraClockGeometry.CURVE));
+        }
         if (split) {
             labels.add(context.getText(R.string.rr_camera_clock_split));
             values.add(String.valueOf(CameraClockGeometry.SPLIT));
@@ -111,7 +116,9 @@ public final class CameraClockPreference extends ListPreference
         setEntries(labels.toArray(new CharSequence[0]));
         setEntryValues(values.toArray(new CharSequence[0]));
         setValue(String.valueOf(saved));
-        if ((!above && !split) || (saved == CameraClockGeometry.SPLIT && !split)) {
+        if (saved == CameraClockGeometry.CURVE) {
+            setSummary(curve ? R.string.rr_camera_clock_curve : R.string.rr_camera_clock_curve_fallback);
+        } else if ((!above && !split) || (saved == CameraClockGeometry.SPLIT && !split)) {
             setSummary(R.string.rr_camera_clock_fallback);
         } else if (!above && saved == CameraClockGeometry.ABOVE) {
             setSummary(R.string.rr_camera_clock_split_fallback);

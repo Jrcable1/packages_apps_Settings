@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/rr_pixel_auto_hbm_title">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="rr_pixel_auto_hbm"
+        android:persistent="false"
+        android:title="@string/rr_hbm_use" />
+
+    <PreferenceCategory android:title="@string/rr_hbm_live">
+        <com.android.settingslib.widget.UsageProgressBarPreference
+            android:key="rr_hbm_meter"
+            android:selectable="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/rr_hbm_options">
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="rr_pixel_hbm_lux"
+            android:title="@string/rr_hbm_threshold"
+            android:persistent="false"
+            android:defaultValue="20000"
+            android:max="60000"
+            app:min="2000"
+            app:seekBarIncrement="1000"
+            app:showSeekBarValue="true"
+            app:valueFormat="@string/rr_hbm_lux" />
+
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="rr_pixel_hbm_start"
+            android:title="@string/rr_hbm_start"
+            android:persistent="false"
+            android:defaultValue="0"
+            android:max="10"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            app:valueFormat="@string/rr_hbm_time" />
+
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="rr_pixel_hbm_stop"
+            android:title="@string/rr_hbm_stop"
+            android:persistent="false"
+            android:defaultValue="1"
+            android:max="10"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            app:valueFormat="@string/rr_hbm_time" />
+
+        <Preference
+            android:key="rr_hbm_reset"
+            android:title="@string/rr_hbm_reset" />
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="rr_hbm_footer"
+        android:title="@string/rr_hbm_note" />
+</PreferenceScreen>
