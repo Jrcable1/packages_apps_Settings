@@ -18,7 +18,7 @@
     <string name="rr_hbm_start">Activation delay</string>
     <string name="rr_hbm_stop">Release delay</string>
     <string name="rr_hbm_reset">Reset to defaults</string>
-    <string name="rr_hbm_note">Peak and average cover the last minute on this screen. The dashed line shows your selected threshold. Android smooths these readings and applies display and temperature limits. Below the display minimum, sunlight mode ends immediately.</string>
+    <string name="rr_hbm_note">Effective lux is the filtered light level Android uses for sunlight mode. The graph shows sensor readings from the last minute, with gaps while this page was closed. The dashed line shows your selected threshold. Android smooths these readings and applies display and temperature limits. Below the display minimum, sunlight mode ends immediately.</string>
     <string name="rr_hbm_failed">Couldn’t save Auto HBM settings</string>
     <string name="rr_hbm_live_badge">Live</string>
     <string name="rr_hbm_peak">Peak</string>
@@ -29,4 +29,7 @@
     <string name="rr_hbm_window">Ambient light · last 60 seconds</string>
     <string name="rr_hbm_unknown">Display status unavailable</string>
     <string name="rr_hbm_eligible">Sunlight mode available</string>
+    <string name="rr_hbm_checking">Checking sunlight mode…</string>
+    <string name="rr_hbm_effective">Effective lux · %1$,d</string>
+    <string name="rr_hbm_no_effective">Effective lux · —</string>
 </resources>
