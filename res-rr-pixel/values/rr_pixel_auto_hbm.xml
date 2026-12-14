@@ -1,0 +1,4 @@
+<resources>
+    <string name="rr_pixel_auto_hbm_title">Auto HBM</string>
+    <string name="rr_pixel_auto_hbm_summary">Customize sunlight brightness and delays. Requires Adaptive brightness.</string>
+</resources>
