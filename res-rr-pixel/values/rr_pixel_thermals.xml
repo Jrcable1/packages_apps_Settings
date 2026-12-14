@@ -1,0 +1,20 @@
+<resources>
+    <string name="rr_thermal_provider">Game profile provider</string>
+    <string-array name="rr_thermal_providers">
+        <item>RR</item>
+        <item>Pixel thermals</item>
+    </string-array>
+    <string name="rr_thermals_title">Pixel default profile</string>
+    <string name="rr_thermals_status">Thermal status</string>
+    <string name="rr_thermals_unknown">Unavailable</string>
+    <string-array name="rr_thermal_modes">
+        <item>Adaptive</item>
+        <item>Cool</item>
+        <item>Eco</item>
+    </string-array>
+    <string-array name="rr_thermal_descriptions">
+        <item>Adaptive · Limit to Balance at moderate heat and Eco at severe heat</item>
+        <item>Cool · Limit to Balance and switch to Eco at light heat</item>
+        <item>Eco · Use Eco throughout the game</item>
+    </string-array>
+</resources>

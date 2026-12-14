@@ -198,6 +198,9 @@ public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
         if (mLux >= 0) sHistory.record(now, mLux);
         else sHistory.advance(now);
         mMeter.refresh();
+        if (android.util.Log.isLoggable("RRGraphTest", android.util.Log.DEBUG)) {
+            android.util.Log.i("RRGraphTest", "hbm t=" + SystemClock.elapsedRealtime() + " lux=" + Math.round(mLux) + " effective=" + mEffective);
+        }
     }
 
     private void queryLux(Context context, Display display) {

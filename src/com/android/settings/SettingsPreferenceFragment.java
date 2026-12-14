@@ -250,6 +250,9 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
     public void onActivityCreated(Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
         setHasOptionsMenu(true);
+        if (this instanceof com.resurrection.settings.gaming.GamingSettings) {
+            PixelThermals.install(this);
+        }
     }
 
     @Override
