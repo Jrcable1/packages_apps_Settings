@@ -21,6 +21,9 @@ import java.util.Map;
 
 /** Per-user, excluded from backup. Called only on the dashboard's serial I/O queue. */
 final class TemperatureStore extends SQLiteOpenHelper {
+    static final String PACK = "rr_dash_battery:";
+    private final DashboardHistory history = new DashboardHistory();
+    private boolean historyLoaded;
     static final String LEVEL = "level";
     static final String CHARGING = "charging";
     private record Level(float value, boolean charging) {}
@@ -87,6 +90,11 @@ final class TemperatureStore extends SQLiteOpenHelper {
         } catch (RuntimeException e) {
             Log.w("BatteryStage", "Unable to persist temperature samples", e);
         }
+        if (!historyLoaded) {
+            historyLoaded = true;
+            history.load(app, cutoff, now);
+        }
+        history.records.headMap(cutoff).clear();
         levels.headMap(cutoff).clear();
         levels.tailMap(now, false).clear();
         if (!initialized) {
@@ -121,6 +129,8 @@ final class TemperatureStore extends SQLiteOpenHelper {
             if (time < cutoff || time > now || value < 0 || value > 100) continue;
             merged.put(time, new Level(value, event.getType() == BatteryEventType.POWER_CONNECTED));
         }
+        history.records.tailMap(start).forEach((time, sample) ->
+                merged.put(time, new Level(sample.level(), sample.charging())));
         merged.putAll(levels.tailMap(start));
         TemperatureTrace result = new TemperatureTrace();
         for (var entry : merged.tailMap(start).entrySet()) {
@@ -147,6 +157,7 @@ final class TemperatureStore extends SQLiteOpenHelper {
             trace.add(now, latest, visit);
         }
         trace.trim(start);
-        return trace.snapshot();
+        if (!PACK.equals(key)) return trace.snapshot();
+        return trace.withBatteryHistory(history.records.tailMap(start));
     }
 }
