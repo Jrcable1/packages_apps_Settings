@@ -6374,6 +6374,19 @@
             android:noHistory="true"
             android:theme="@android:style/Theme.NoDisplay" />
 
+        <!-- Settings search opens Remixer screens through this; it opens only those. -->
+        <activity
+            android:name="com.resurrection.settings.RemixerSearchTrampoline"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="com.resurrection.settings.action.SEARCH_OPEN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <activity android:name="Settings$RemixerNowBarActivity"
                   android:label="@string/now_bar_title"
                   android:exported="true">
