@@ -432,6 +432,9 @@ public final class BatteryStage extends LinearLayout {
                 batteryGraph.show(battery, now, palette.accent, index, true);
                 if (summary == null) return;
                 graph.show(plot, now, palette.accent, index, false);
+                if (android.util.Log.isLoggable("RRGraphTest", android.util.Log.DEBUG)) {
+                    android.util.Log.i("RRGraphTest", "thermal t=" + now + " sensor=" + traceId + " value=" + latest + " range=" + index);
+                }
                 stats.setVisibility(VISIBLE);
                 stats.setText(getContext().getString(R.string.rr_dash_stats,
                         summary.low(), summary.mean(), summary.high()));
