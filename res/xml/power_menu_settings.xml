@@ -50,6 +50,23 @@
         settings:controller="com.android.settings.gestures.LongPressPowerSensitivityPreferenceController"
     />
 
+    <!-- RR: the menu's items live in LineageParts, under Buttons; link them here too.
+         Search finds the Remixer copy, which opens the page directly. -->
+    <PreferenceCategory
+        android:key="rr_power_menu_items_category"
+        android:title="@string/misc_category_power_menu">
+        <Preference
+            android:key="rr_power_menu_items"
+            android:title="@string/rr_power_menu_items"
+            android:summary="@string/rr_power_menu_items_summary"
+            settings:searchable="false">
+            <intent
+                android:action="org.lineageos.lineageparts.parts.power_menu"
+                android:targetPackage="org.lineageos.lineageparts"
+                android:targetClass="org.lineageos.lineageparts.PartsActivity" />
+        </Preference>
+    </PreferenceCategory>
+
     <com.android.settingslib.widget.FooterPreference
         android:key="power_menu_power_volume_up_hint"
         android:title="@string/power_menu_power_volume_up_hint"
