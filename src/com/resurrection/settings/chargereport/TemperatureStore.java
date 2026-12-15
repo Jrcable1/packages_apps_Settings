@@ -14,6 +14,7 @@ import com.android.settings.fuelgauge.batteryusage.BatteryEvent;
 import com.android.settings.fuelgauge.batteryusage.BatteryEventType;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.TreeMap;
@@ -27,9 +28,12 @@ final class TemperatureStore extends SQLiteOpenHelper {
     static final String LEVEL = "level";
     static final String CHARGING = "charging";
     private record Level(float value, boolean charging) {}
-    private final TreeMap<Long, Level> levels = new TreeMap<>();
-    private List<BatteryEvent> events = List.of();
-    private boolean initialized;
+    private record Frame(long time, long visit, Map<String, Float> values) {}
+    private final ArrayList<Frame> pending = new ArrayList<>();
+    private final TemperatureTrace levels = new TemperatureTrace();
+    private long lastCleanup;
+    private long lastSample;
+    private long cleanedFull;
     private long lastFull;
     private long checked;
     private String loaded;
@@ -57,87 +61,113 @@ final class TemperatureStore extends SQLiteOpenHelper {
         try {
             long full = DatabaseUtils.getLastFullChargeTime(app);
             if (full > 0 && full <= now) lastFull = full;
-            events = DatabaseUtils.getBatteryEvents(app, Calendar.getInstance(),
-                    TemperatureTrace.cutoff(now, lastFull), List.of(BatteryEventType.FULL_CHARGED,
-                            BatteryEventType.EVEN_HOUR, BatteryEventType.POWER_CONNECTED,
-                            BatteryEventType.POWER_DISCONNECTED));
         } catch (RuntimeException e) {
             Log.w("BatteryStage", "Full charge timestamp unavailable", e);
         }
     }
 
-    void append(Context app, long now, long visit, Map<String, Float> readings) {
-        checkCharge(app, now);
-        long cutoff = TemperatureTrace.cutoff(now, lastFull);
+    void flush() {
+        if (pending.isEmpty()) return;
         try {
             SQLiteDatabase db = getWritableDatabase();
             db.beginTransaction();
             try (SQLiteStatement row = db.compileStatement(
                     "INSERT OR REPLACE INTO samples VALUES (?,?,?,?)")) {
-                db.delete("samples", "stamp < ? OR stamp > ?",
-                        new String[]{Long.toString(cutoff), Long.toString(now)});
-                for (Map.Entry<String, Float> entry : readings.entrySet()) {
-                    row.bindString(1, entry.getKey());
-                    row.bindLong(2, now);
-                    row.bindLong(3, visit);
-                    row.bindDouble(4, entry.getValue());
-                    row.execute();
+                for (Frame frame : pending) {
+                    row.bindLong(2, frame.time());
+                    row.bindLong(3, frame.visit());
+                    for (var entry : frame.values().entrySet()) {
+                        row.bindString(1, entry.getKey());
+                        row.bindDouble(4, entry.getValue());
+                        row.execute();
+                    }
                 }
                 db.setTransactionSuccessful();
             } finally {
                 db.endTransaction();
             }
+            pending.clear();
         } catch (RuntimeException e) {
-            Log.w("BatteryStage", "Unable to persist temperature samples", e);
-        }
-        if (!historyLoaded) {
-            historyLoaded = true;
-            history.load(app, cutoff, now);
-        }
-        history.records.headMap(cutoff).clear();
-        levels.headMap(cutoff).clear();
-        levels.tailMap(now, false).clear();
-        if (!initialized) {
-            try (Cursor c = getReadableDatabase().rawQuery(
-                    "SELECT stamp, value, sensor FROM samples WHERE sensor IN (?,?) "
-                    + "AND stamp BETWEEN ? AND ? ORDER BY stamp",
-                    new String[]{LEVEL, CHARGING, Long.toString(cutoff), Long.toString(now)})) {
-                while (c.moveToNext()) {
-                    levels.put(c.getLong(0), new Level(c.getFloat(1), CHARGING.equals(c.getString(2))));
-                }
-                initialized = true;
-            } catch (RuntimeException e) {
-                Log.w("BatteryStage", "Battery history unavailable", e);
-            }
-        }
-        boolean charging = readings.containsKey(CHARGING);
-        Float level = readings.get(charging ? CHARGING : LEVEL);
-        if (level != null) levels.put(now, new Level(level, charging));
-        if (loaded != null && readings.containsKey(loaded)) {
-            trace.add(now, readings.get(loaded), visit);
+            Log.w("BatteryStage", "Cannot persist readings", e);
+            // Bound memory if storage remains unavailable.
+            if (pending.size() >= 100) pending.subList(0, 10).clear();
         }
     }
 
-    // Use the same system checkpoints as Battery usage without starting a service.
-    TemperatureTrace battery(long now, long window) {
-        long cutoff = TemperatureTrace.cutoff(now, lastFull);
-        long start = Math.max(now - window, cutoff);
+    @Override public synchronized void close() {
+        flush();
+        super.close();
+    }
+
+    private void loadLevels(Context app, long cutoff, long now) {
         TreeMap<Long, Level> merged = new TreeMap<>();
-        for (BatteryEvent event : events) {
-            long time = event.getTimestamp();
-            int value = event.getBatteryLevel();
-            if (time < cutoff || time > now || value < 0 || value > 100) continue;
-            merged.put(time, new Level(value, event.getType() == BatteryEventType.POWER_CONNECTED));
+        try {
+            for (BatteryEvent event : DatabaseUtils.getBatteryEvents(app, Calendar.getInstance(),
+                    cutoff, List.of(BatteryEventType.FULL_CHARGED, BatteryEventType.EVEN_HOUR,
+                            BatteryEventType.POWER_CONNECTED, BatteryEventType.POWER_DISCONNECTED))) {
+                long time = event.getTimestamp();
+                int value = event.getBatteryLevel();
+                if (time >= cutoff && time <= now && value >= 0 && value <= 100) {
+                    merged.put(time, new Level(value, event.getType() == BatteryEventType.POWER_CONNECTED));
+                }
+            }
+        } catch (RuntimeException e) {
+            Log.w("BatteryStage", "Battery checkpoints unavailable", e);
         }
-        history.records.tailMap(start).forEach((time, sample) ->
+        history.records.forEach((time, sample) ->
                 merged.put(time, new Level(sample.level(), sample.charging())));
-        merged.putAll(levels.tailMap(start));
-        TemperatureTrace result = new TemperatureTrace();
-        for (var entry : merged.tailMap(start).entrySet()) {
-            Level level = entry.getValue();
-            result.add(entry.getKey(), level.value(), level.charging() ? 1 : 0);
+        try (Cursor c = getReadableDatabase().rawQuery(
+                "SELECT stamp, value, sensor FROM samples WHERE sensor IN (?,?) "
+                + "AND stamp BETWEEN ? AND ? ORDER BY stamp",
+                new String[]{LEVEL, CHARGING, Long.toString(cutoff), Long.toString(now)})) {
+            while (c.moveToNext()) {
+                merged.put(c.getLong(0), new Level(c.getFloat(1), CHARGING.equals(c.getString(2))));
+            }
+        } catch (RuntimeException e) {
+            Log.w("BatteryStage", "Battery history unavailable", e);
         }
-        return result;
+        merged.forEach((time, level) -> levels.add(time, level.value(), level.charging() ? 1 : 0));
+    }
+
+    void append(Context app, long now, long visit, Map<String, Float> readings) {
+        checkCharge(app, now);
+        long cutoff = TemperatureTrace.cutoff(now, lastFull);
+        if (now < lastSample) {
+            loaded = null;
+            history.records.tailMap(now, false).clear();
+            levels.dropAfter(now);
+        }
+        pending.removeIf(frame -> frame.time() < cutoff || frame.time() > now);
+        if (lastCleanup == 0 || now < lastSample || now - lastCleanup >= 3600000
+                || cleanedFull != lastFull) {
+            try {
+                getWritableDatabase().delete("samples", "stamp < ? OR stamp > ?",
+                        new String[]{Long.toString(cutoff), Long.toString(now)});
+                lastCleanup = now;
+                cleanedFull = lastFull;
+            } catch (RuntimeException e) {
+                Log.w("BatteryStage", "History cleanup failed", e);
+            }
+        }
+        lastSample = now;
+        if (!historyLoaded) {
+            historyLoaded = true;
+            history.load(app, cutoff, now);
+            loadLevels(app, cutoff, now);
+        }
+        levels.trim(cutoff);
+        boolean charging = readings.containsKey(CHARGING);
+        Float level = readings.get(charging ? CHARGING : LEVEL);
+        if (level != null) levels.add(now, level, charging ? 1 : 0);
+        if (loaded != null && readings.containsKey(loaded)) {
+            trace.add(now, readings.get(loaded), visit);
+        }
+        pending.add(new Frame(now, visit, readings));
+        if (pending.size() >= 10 || now - pending.get(0).time() >= 30000) flush();
+    }
+
+    TemperatureTrace battery(long now, long window, int width) {
+        return levels.plot(now, window, width, true);
     }
 
     TemperatureTrace read(String key, long now, long window, float latest, long visit) {
@@ -154,10 +184,17 @@ final class TemperatureStore extends SQLiteOpenHelper {
             } catch (RuntimeException e) {
                 Log.w("BatteryStage", "Unable to read temperature history", e);
             }
+            // Switching ranges or sensors must also show uncommitted samples.
+            for (Frame frame : pending) {
+                Float value = frame.values().get(key);
+                if (frame.time() >= start && value != null) {
+                    trace.add(frame.time(), value, frame.visit());
+                }
+            }
             trace.add(now, latest, visit);
+            if (PACK.equals(key)) trace = trace.withBatteryHistory(history.records.tailMap(start));
         }
         trace.trim(start);
-        if (!PACK.equals(key)) return trace.snapshot();
-        return trace.withBatteryHistory(history.records.tailMap(start));
+        return trace; // Confined to the serial queue. Only plot snapshots reach the UI.
     }
 }

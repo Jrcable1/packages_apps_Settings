@@ -52,10 +52,48 @@ final class TemperatureTrace {
         return a.session() == b.session() && b.time() - a.time() <= 6000;
     }
 
-    TemperatureTrace snapshot() {
-        TemperatureTrace result = new TemperatureTrace();
-        result.points.addAll(points);
-        return result;
+    void dropAfter(long time) {
+        while (!points.isEmpty() && points.peekLast().time() > time) points.removeLast();
+    }
+
+    // Select extrema in time order, keeping boundaries even within one pixel.
+    // Keep original connectivity: reduced point spacing is not a sensor outage.
+    private final java.util.Set<Long> breaks = new java.util.HashSet<>();
+
+    boolean startsRun(Point point) { return !breaks.isEmpty() && breaks.contains(point.time()); }
+
+    private void bucket(Point first, Point low, Point high, Point last) {
+        points.addLast(first);
+        Point early = low.time() <= high.time() ? low : high;
+        Point late = early == low ? high : low;
+        if (early != first && early != last) points.addLast(early);
+        if (late != early && late != first && late != last) points.addLast(late);
+        if (last != first) points.addLast(last);
+    }
+
+    TemperatureTrace plot(long now, long window, int width, boolean battery) {
+        var out = new TemperatureTrace();
+        long start = now - window;
+        int columns = width > 0 ? width : 1024;
+        long column = -1;
+        Point first = null, low = null, high = null, last = null;
+        for (Point p : points) {
+            if (p.time() < start || p.time() > now) continue;
+            long x = (p.time() - start) * columns / window;
+            boolean boundary = last != null && (battery
+                    ? last.session() != p.session() : !connected(last, p));
+            if (first == null || x != column || boundary) {
+                if (first != null) out.bucket(first, low, high, last);
+                if (boundary && !battery) out.breaks.add(p.time());
+                first = low = high = p;
+                column = x;
+            }
+            if (p.value() < low.value()) low = p;
+            if (p.value() > high.value()) high = p;
+            last = p;
+        }
+        if (first != null) out.bucket(first, low, high, last);
+        return out;
     }
 
     Iterable<Point> samples() { return points; }
