@@ -6464,6 +6464,10 @@
                   android:exported="false"
                   android:label="@string/back_arrow_title"
                   android:theme="@style/Theme.Settings.NoActionBar" />
+        <activity android:name="com.resurrection.settings.navbar.NavBarActivity"
+                  android:exported="false"
+                  android:label="@string/navbar_style_title"
+                  android:theme="@style/Theme.Settings.NoActionBar" />
         <activity android:name="com.resurrection.settings.iconcolor.IconColorsActivity"
                   android:exported="false"
                   android:label="@string/icon_colors_title"
