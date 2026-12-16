@@ -90,6 +90,7 @@ settings_android_library {
             "src/com/android/settings/PixelThermals.java",
             "src/com/android/settings/DisplaySettings.java",
             "src/com/android/settings/display/PixelAutoHbmSettings.java",
+            "src/com/android/settings/display/PixelSaturationSettings.java",
             "src/com/resurrection/settings/chargereport/HbmChartView.java",
             "src/com/resurrection/settings/chargereport/HbmHistory.java",
             "src/com/android/settings/PixelAdaptive.java",
