@@ -98,6 +98,7 @@ final class TemperatureTrace {
 
     Iterable<Point> samples() { return points; }
     boolean empty() { return points.isEmpty(); }
+    long lastTime() { return points.getLast().time(); }
     float current() { return points.getLast().value(); }
 
     Stats stats() {
