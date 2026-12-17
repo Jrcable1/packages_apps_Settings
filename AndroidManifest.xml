@@ -6343,6 +6343,12 @@
             </intent-filter>
         </service>
 
+        <!-- Portal can only open a known Remixer section, never an arbitrary fragment. -->
+        <activity android:name=".PortalDestinationActivity"
+            android:permission="android.permission.STATUS_BAR_SERVICE"
+            android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay" />
+
         <!-- Remixer, hosted inside Settings the way Evolver is. -->
         <activity android:name="Settings$RemixerSettingsActivity"
                   android:label="@string/remixer_app_name"
