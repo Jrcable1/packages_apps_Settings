@@ -70,6 +70,12 @@ public class DisplaySettings extends DashboardFragment {
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        PixelAdaptive.touch(getPreferenceScreen());
+    }
+
+    @Override
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
     }
