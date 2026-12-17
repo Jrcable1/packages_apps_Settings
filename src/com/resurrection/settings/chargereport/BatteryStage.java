@@ -11,22 +11,25 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.BatteryManager;
 import android.os.Handler;
+import android.os.IThermalEventListener;
 import android.os.IThermalService;
 import android.os.Looper;
 import android.os.PowerManager;
 import android.os.RemoteException;
 import android.os.ServiceManager;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Executors;
 import android.os.Temperature;
 import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.util.AttributeSet;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewParent;
+import android.view.ViewTreeObserver;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.settings.R;
 import com.android.settingslib.utils.ThreadUtils;
@@ -35,13 +38,21 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
 
 /** Read-only, foreground dashboard. Only poll while this card is visible. */
 public final class BatteryStage extends LinearLayout {
-    private record Sensor(int label, String name) {}
+    private static final int LIVE = 0;
+    private static final long LIVE_INTERVAL_MS = 3_000;
+    private record Sensor(int type, String name) {
+        int label() { return BatteryStage.label(type); }
+    }
+    private static final Sensor PACK = new Sensor(Temperature.TYPE_BATTERY, "");
+    private final TextView live;
     private static final Executor IO = Executors.newSingleThreadExecutor();
     private TemperatureStore store;
-    private long request, stamp;
+    private long request;
     private int range;
     private final LinearLayout ranges;
     private final TemperatureGraph batteryGraph;
@@ -49,6 +60,7 @@ public final class BatteryStage extends LinearLayout {
     private final LinearLayout thermalTitle;
     private long session;
     private final Map<Sensor, Float> traces = new LinkedHashMap<>();
+    private final Map<Sensor, TemperatureTrace.Point> discovered = new LinkedHashMap<>();
     private final Map<Sensor, TextView> chips = new LinkedHashMap<>();
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Runnable poll = this::sample;
@@ -58,18 +70,35 @@ public final class BatteryStage extends LinearLayout {
     private final TemperatureGraph graph;
     private ChargeUi.Palette palette;
     private int seed;
-    private int generation;
+    private volatile int generation;
     private boolean running;
-    private boolean hasSamples;
     private int styledRange = -1;
     private final android.graphics.Rect visibleBounds = new android.graphics.Rect();
-    private Intent latestBattery;
+    private boolean visible;
+    private boolean screenOn;
     private boolean registered;
+    private PowerManager power;
+    private IThermalService thermal;
+    private IThermalEventListener events;
+    private PowerManager.OnThermalStatusChangedListener severity;
+    private RecyclerView recycler;
+    private final ViewTreeObserver.OnGlobalLayoutListener layout = this::updateRunning;
+    private final ViewTreeObserver.OnScrollChangedListener scroll = this::updateRunning;
+    private final RecyclerView.OnScrollListener listScroll = new RecyclerView.OnScrollListener() {
+        @Override public void onScrolled(RecyclerView view, int dx, int dy) {
+            updateRunning();
+        }
+    };
+    private final BroadcastReceiver screen = new BroadcastReceiver() {
+        @Override public void onReceive(Context context, Intent intent) {
+            screenOn = Intent.ACTION_SCREEN_ON.equals(intent.getAction());
+            updateRunning();
+        }
+    };
+    private Intent latestBattery;
     private final BroadcastReceiver batteryReceiver = new BroadcastReceiver() {
         @Override public void onReceive(Context context, Intent intent) {
-            if (running && Intent.ACTION_BATTERY_CHANGED.equals(intent.getAction())) {
-                latestBattery = intent;
-            }
+            if (running) batteryChanged(intent);
         }
     };
     private Sensor selected;
@@ -102,7 +131,7 @@ public final class BatteryStage extends LinearLayout {
         ranges = row();
         String[] labels = getResources().getStringArray(R.array.rr_dash_ranges);
         range = context.getSharedPreferences("rr_dashboard", Context.MODE_PRIVATE).getInt("range", 1);
-        if (range < 0 || range >= labels.length) range = 0;
+        if (range < 0 || range >= labels.length) range = 1;
         for (int i = 0; i < labels.length; i++) {
             final int index = i;
             TextView choice = text(13, 600);
@@ -114,7 +143,7 @@ public final class BatteryStage extends LinearLayout {
                 range = index;
                 context.getSharedPreferences("rr_dashboard", Context.MODE_PRIVATE)
                         .edit().putInt("range", index).apply();
-                render();
+                restart();
             });
             ranges.addView(choice, new LayoutParams(dp(48), LayoutParams.WRAP_CONTENT, 1));
         }
@@ -138,7 +167,7 @@ public final class BatteryStage extends LinearLayout {
         TextView heading = text(17, 700);
         heading.setText(R.string.rr_dash_temperature);
         thermalTitle.addView(heading, new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1));
-        TextView live = text(13, 600);
+        live = text(13, 600);
         live.setCompoundDrawablePadding(dp(5));
         ChargeUi.dot(live, context.getString(R.string.rr_dash_live), 0xFF60E7A3);
         thermalTitle.addView(live);
@@ -196,62 +225,137 @@ public final class BatteryStage extends LinearLayout {
         capacity.setText(charge);
         estimate.setText(time);
         estimate.setContentDescription(desc);
-        if (running && selected != null) render();
+        if (running) queueRender();
     }
 
-    @Override public void onVisibilityAggregated(boolean visible) {
-        super.onVisibilityAggregated(visible);
-        if (visible && !running) {
-            store = new TemperatureStore(getContext().getApplicationContext());
-            session = System.currentTimeMillis();
-            running = true;
-            try {
-                latestBattery = getContext().registerReceiver(batteryReceiver,
-                        new IntentFilter(Intent.ACTION_BATTERY_CHANGED), Context.RECEIVER_NOT_EXPORTED);
-                registered = true;
-            } catch (RuntimeException unavailable) {
-                // Fall back to the sticky lookup on devices where registration failed.
-                registered = false;
+    @Override protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        power = getContext().getSystemService(PowerManager.class);
+        IntentFilter filter = new IntentFilter(Intent.ACTION_SCREEN_ON);
+        filter.addAction(Intent.ACTION_SCREEN_OFF);
+        getContext().registerReceiver(screen, filter, Context.RECEIVER_NOT_EXPORTED);
+        screenOn = power.isInteractive();
+        getViewTreeObserver().addOnGlobalLayoutListener(layout);
+        getViewTreeObserver().addOnScrollChangedListener(scroll);
+        for (ViewParent p = getParent(); p != null; p = p.getParent()) {
+            if (p instanceof RecyclerView list) {
+                recycler = list;
+                list.addOnScrollListener(listScroll);
+                break;
             }
-            postOnAnimation(poll);
-        } else if (!visible) {
-            stop();
         }
+        updateRunning();
+    }
+
+    @Override public void onVisibilityAggregated(boolean value) {
+        super.onVisibilityAggregated(value);
+        visible = value;
+        updateRunning();
+        if (!visible) closeHistory();
+    }
+
+    @Override public void onWindowFocusChanged(boolean focus) {
+        super.onWindowFocusChanged(focus);
+        updateRunning();
+    }
+
+    private boolean active() {
+        return visible && screenOn && isAttachedToWindow() && hasWindowFocus()
+                && isShown() && getLocalVisibleRect(visibleBounds);
+    }
+
+    private void updateRunning() {
+        if (!active()) {
+            stop();
+            return;
+        }
+        if (running) return;
+        running = true;
+        if (store == null) store = new TemperatureStore(getContext().getApplicationContext());
+        session = System.currentTimeMillis();
+        IntentFilter filter = new IntentFilter(Intent.ACTION_BATTERY_CHANGED);
+        try {
+            Intent battery = getContext().registerReceiver(batteryReceiver, filter,
+                    Context.RECEIVER_NOT_EXPORTED);
+            registered = true;
+            if (battery != null) batteryChanged(battery);
+        } catch (RuntimeException unavailable) {
+            // The controller can still supply the battery header.
+        }
+        severity = state -> {
+            if (running) showStatus(state);
+        };
+        try {
+            power.addThermalStatusListener(getContext().getMainExecutor(), severity);
+        } catch (RuntimeException unavailable) {
+            severity = null;
+        }
+        // ThermalService sends its cached sensor list, then throttling changes.
+        // Discovery never requires periodically reading every thermal zone.
+        events = new IThermalEventListener.Stub() {
+            @Override public void notifyThrottling(Temperature t) {
+                main.post(() -> {
+                    if (running && events == this) thermalChanged(t);
+                });
+            }
+        };
+        try {
+            thermal = IThermalService.Stub.asInterface(
+                    ServiceManager.getService(Context.THERMAL_SERVICE));
+            if (thermal == null || !thermal.registerThermalEventListener(events)) events = null;
+        } catch (RemoteException | RuntimeException unavailable) {
+            events = null;
+        }
+        restart();
     }
 
     @Override protected void onDetachedFromWindow() {
+        visible = false;
         stop();
+        getContext().unregisterReceiver(screen);
+        getViewTreeObserver().removeOnGlobalLayoutListener(layout);
+        getViewTreeObserver().removeOnScrollChangedListener(scroll);
+        if (recycler != null) recycler.removeOnScrollListener(listScroll);
+        recycler = null;
+        closeHistory();
+        if (picker != null) picker.dismiss();
+        picker = null;
+        traces.clear();
+        selected = null;
         super.onDetachedFromWindow();
+    }
+
+    private void closeHistory() {
+        if (store != null) IO.execute(store::close);
+        store = null;
     }
 
     private void stop() {
         if (!running) return;
         running = false;
-        hasSamples = false;
-        if (registered) {
-            getContext().unregisterReceiver(batteryReceiver);
-            registered = false;
-        }
-        latestBattery = null;
-        IO.execute(store::close);
-        store = null;
-        request++;
-        stamp = 0;
-
-        batteryGraph.show(null, 0, 0, 0, true);
         generation++;
-        removeCallbacks(poll);
+        request++;
         main.removeCallbacks(poll);
-        if (picker != null) picker.dismiss();
-        picker = null;
-        traces.clear();
-        chips.clear();
-        selected = null;
-        tiles.removeAllViews();
-        selectedText.setText(null);
+        removeCallbacks(refresh);
+        if (registered) getContext().unregisterReceiver(batteryReceiver);
+        registered = false;
+        latestBattery = null;
+        discovered.clear();
+        if (events != null) {
+            try {
+                thermal.unregisterThermalEventListener(events);
+            } catch (RemoteException | RuntimeException ignored) { }
+            events = null;
+        }
+        thermal = null;
+        if (severity != null) {
+            try {
+                power.removeThermalStatusListener(severity);
+            } catch (RuntimeException ignored) { }
+            severity = null;
+        }
         status.setVisibility(GONE);
-        status.setText(null);
-        hideReadings();
+        IO.execute(store::flush);
     }
 
     private void hideReadings() {
@@ -276,94 +380,144 @@ public final class BatteryStage extends LinearLayout {
         }
     }
 
-    private boolean canSample() {
-        if (isShown() && getLocalVisibleRect(visibleBounds)) return true;
-        if (hasSamples) {
-            hasSamples = false;
-            IO.execute(store::flush);
+    private final Runnable refresh = this::render;
+
+    private void queueRender() {
+        removeCallbacks(refresh);
+        postOnAnimation(refresh);
+    }
+
+    private void batteryChanged(Intent battery) {
+        int level = battery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+        int scale = battery.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
+        int counter = battery.getIntExtra(BatteryManager.EXTRA_CHARGE_COUNTER, -1);
+        if (scale > 0 && level >= 0 && level <= scale) {
+            percent.setText(java.text.NumberFormat.getPercentInstance().format((double) level / scale));
         }
-        main.postDelayed(poll, 3000);
-        return false;
+        if (counter > 0) {
+            capacity.setText(getContext().getString(R.string.battery_charge_counter_summary,
+                    counter / 1000));
+        } else {
+            capacity.setText(null);
+        }
+        if (latestBattery != null
+                && level == latestBattery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
+                && scale == latestBattery.getIntExtra(BatteryManager.EXTRA_SCALE, 100)
+                && battery.getIntExtra(BatteryManager.EXTRA_STATUS, 0)
+                        == latestBattery.getIntExtra(BatteryManager.EXTRA_STATUS, 0)
+                && battery.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Integer.MIN_VALUE)
+                        == latestBattery.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Integer.MIN_VALUE)) {
+            return;
+        }
+        latestBattery = battery;
+        Float pack = null;
+        if (battery.hasExtra(BatteryManager.EXTRA_TEMPERATURE)) {
+            pack = battery.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) / 10f;
+            traces.put(PACK, pack);
+            if (selected == null) selected = PACK;
+        }
+        recordSample(true, PACK, pack);
+    }
+
+    private static Sensor sensor(Temperature t) {
+        return new Sensor(t.getType(), TextUtils.isEmpty(t.getName()) ? "HAL" : t.getName());
+    }
+
+    private void thermalChanged(Temperature t) {
+        if (t == null || label(t.getType()) == 0 || !Float.isFinite(t.getValue())) return;
+        if (t.getType() == Temperature.TYPE_BATTERY && traces.containsKey(PACK)) return;
+        Sensor key = sensor(t);
+        boolean added = traces.put(key, t.getValue()) == null;
+        if (selected == null) selected = key;
+        if (key.equals(selected)) {
+            recordSample(false, key, t.getValue());
+        } else {
+            discovered.put(key, new TemperatureTrace.Point(
+                    System.currentTimeMillis(), t.getValue(), session));
+            if (added) queueRender();
+        }
+    }
+
+    private void recordSample(boolean includeLevel, Sensor key, Float value) {
+        Map<String, Float> values = new LinkedHashMap<>();
+        if (includeLevel && latestBattery != null) {
+            int level = latestBattery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+            int scale = latestBattery.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
+            if (scale > 0 && level >= 0 && level <= scale) {
+                boolean charging = latestBattery.getIntExtra(BatteryManager.EXTRA_STATUS, 0)
+                        == BatteryManager.BATTERY_STATUS_CHARGING;
+                values.put(charging ? TemperatureStore.CHARGING : TemperatureStore.LEVEL,
+                        level * 100f / scale);
+            }
+        }
+        if (value != null) {
+            discovered.remove(key);
+            values.put(sensorId(key), value);
+        }
+        if (values.isEmpty()) return;
+        Context app = getContext().getApplicationContext();
+        TemperatureStore db = store;
+        long now = System.currentTimeMillis();
+        long visit = range != LIVE && PACK.equals(key) ? 0 : session;
+        IO.execute(() -> db.append(app, now, visit, values));
+        queueRender();
+    }
+
+    private void restart() {
+        generation++;
+        main.removeCallbacks(poll);
+        if (!running) return;
+        queueRender();
+        scheduleLive();
+    }
+
+    private void scheduleLive() {
+        if (running && range == LIVE) main.postDelayed(poll, LIVE_INTERVAL_MS);
     }
 
     private void sample() {
-        if (!running) return;
-        if (!canSample()) return;
+        if (!running || range != LIVE) return;
+        if (!active()) {
+            stop();
+            return;
+        }
+        Sensor key = selected;
+        IThermalService service = thermal;
+        if (key == null || PACK.equals(key) || service == null) {
+            // The pack and charge level come from the sticky battery broadcast.
+            recordSample(true, key, PACK.equals(key) ? traces.get(key) : null);
+            scheduleLive();
+            return;
+        }
         int token = generation;
-        Intent cachedBattery = latestBattery;
-        Context app = getContext().getApplicationContext();
         ThreadUtils.postOnBackgroundThread(() -> {
-            Map<Sensor, Float> readings = new LinkedHashMap<>();
-            int severity = -1;
-            int charge = -1;
-            Map<String, Float> values = new LinkedHashMap<>();
-            try {
-                IThermalService service = IThermalService.Stub.asInterface(
-                        ServiceManager.getService(Context.THERMAL_SERVICE));
-                if (service != null) {
-                    for (Temperature t : service.getCurrentTemperatures()) {
-                        int id = label(t.getType());
-                        if (id != 0 && Float.isFinite(t.getValue())) {
-                            readings.put(new Sensor(id, TextUtils.isEmpty(t.getName()) ? "HAL" : t.getName()), t.getValue());
-                        }
-                    }
-                }
-            } catch (RemoteException | RuntimeException unavailable) {
-                // Devices without detailed readings can still expose the battery broadcast.
-            }
-            try {
-                Intent battery = cachedBattery != null ? cachedBattery : app.registerReceiver(
-                        null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
-                if (battery != null) {
-                    int level = battery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
-                    int scale = battery.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
-                    if (scale > 0 && level >= 0 && level <= scale) {
-                        boolean charging = battery.getIntExtra(BatteryManager.EXTRA_STATUS, 0)
-                                == BatteryManager.BATTERY_STATUS_CHARGING;
-                        values.put(charging ? TemperatureStore.CHARGING : TemperatureStore.LEVEL,
-                                level * 100f / scale);
-                    }
-                    charge = battery.getIntExtra(BatteryManager.EXTRA_CHARGE_COUNTER, -1);
-                    if (battery.hasExtra(BatteryManager.EXTRA_TEMPERATURE)) {
-                        // Use the same pack reading as BatteryStats, even with a battery HAL.
-                        readings.keySet().removeIf(s -> s.label() == R.string.rr_dash_battery);
-                        readings.put(new Sensor(R.string.rr_dash_battery, ""),
-                                battery.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) / 10f);
-                    }
-                }
-            } catch (RuntimeException unavailable) {
-                // Leave unavailable readings out.
-            }
-            try {
-                severity = app.getSystemService(PowerManager.class).getCurrentThermalStatus();
-            } catch (RuntimeException unavailable) {
-                // An unavailable status must never appear as Normal.
-            }
-            int state = severity;
-            int counter = charge;
+            if (token != generation) return;
+            Float reading = readSensor(service, key);
             main.post(() -> {
-                if (!running || generation != token) return;
-                if (!canSample()) return;
-                hasSamples = true;
-                stamp = System.currentTimeMillis();
-                long now = stamp, visit = session;
-                TemperatureStore db = store;
-                readings.forEach((k, v) -> values.put(sensorId(k), v));
-                IO.execute(() -> db.append(app, now, visit, values));
-                accept(readings, state, counter);
-                main.postDelayed(poll, 3000);
+                if (token != generation || !running || range != LIVE) return;
+                if (!active()) {
+                    stop();
+                    return;
+                }
+                if (reading != null) traces.put(key, reading);
+                recordSample(true, key, reading);
+                scheduleLive();
             });
         });
     }
 
-    private void accept(Map<Sensor, Float> readings, int state, int counter) {
-        theme();
-        if (counter <= 0) {
-            capacity.setText(null);
-        } else {
-            capacity.setText(getContext().getString(R.string.battery_charge_counter_summary,
-                    counter / 1000));
+    private static Float readSensor(IThermalService service, Sensor key) {
+        try {
+            for (Temperature t : service.getCurrentTemperaturesWithType(key.type())) {
+                if (key.equals(sensor(t)) && Float.isFinite(t.getValue())) return t.getValue();
+            }
+        } catch (RemoteException | RuntimeException unavailable) {
+            // Leave a gap when the selected sensor is unavailable.
         }
+        return null;
+    }
+
+    private void showStatus(int state) {
         String[] names = getResources().getStringArray(R.array.rr_dash_status);
         if (state >= 0 && state < names.length) {
             status.setVisibility(VISIBLE);
@@ -373,17 +527,6 @@ public final class BatteryStage extends LinearLayout {
         } else {
             status.setVisibility(GONE);
         }
-        traces.clear();
-        readings.forEach((k, v) -> {
-            if (k.label() == R.string.rr_dash_battery) traces.put(k, v);
-        });
-        traces.putAll(readings);
-
-        if (!traces.containsKey(selected)) {
-            selected = traces.keySet().stream().filter(s -> s.label() == R.string.rr_dash_battery)
-                    .findFirst().orElse(traces.isEmpty() ? null : traces.keySet().iterator().next());
-        }
-        render();
     }
 
     private String name(Sensor key) {
@@ -404,6 +547,7 @@ public final class BatteryStage extends LinearLayout {
     private void styleRanges() {
         if (styledRange == range) return;
         styledRange = range;
+        live.setVisibility(range == LIVE ? VISIBLE : GONE);
         for (int i = 0; i < ranges.getChildCount(); i++) {
             View v = ranges.getChildAt(i);
             v.setSelected(i == range);
@@ -414,23 +558,28 @@ public final class BatteryStage extends LinearLayout {
 
     private void render() {
         styleRanges();
-        if (!running || stamp == 0) return;
-        long id = ++request, now = stamp, visit = session;
+        if (!running) return;
+        long id = ++request, now = System.currentTimeMillis();
         int index = range;
         long window = TemperatureTrace.RANGES[index];
         TemperatureStore db = store;
         String traceId = selected == null ? null : sensorId(selected);
+        TemperatureTrace.Point cached = discovered.get(selected);
         int width = batteryGraph.getWidth();
         float latest = selected == null ? 0 : traces.get(selected);
         IO.execute(() -> {
             TemperatureTrace battery = db.battery(now, window, width);
-            TemperatureTrace data = traceId == null ? null : db.read(traceId, now, window, latest, visit);
+            TemperatureTrace data = traceId == null ? null : db.read(traceId, now, window, cached);
             TemperatureTrace.Stats summary = data == null || data.empty() ? null : data.stats();
             TemperatureTrace plot = summary == null ? null : data.plot(now, window, width, false);
             main.post(() -> {
                 if (!running || request != id) return;
                 batteryGraph.show(battery, now, palette.accent, index, true);
-                if (summary == null) return;
+                if (summary == null) {
+                    stats.setVisibility(GONE);
+                    graph.show(null, now, palette.accent, index, false);
+                    return;
+                }
                 graph.show(plot, now, palette.accent, index, false);
                 if (android.util.Log.isLoggable("RRGraphTest", android.util.Log.DEBUG)) {
                     android.util.Log.i("RRGraphTest", "thermal t=" + now + " sensor=" + traceId + " value=" + latest + " range=" + index);
@@ -485,7 +634,7 @@ public final class BatteryStage extends LinearLayout {
     private void select(Sensor key) {
         if (traces.containsKey(key)) {
             selected = key;
-            render();
+            restart();
         }
     }
 
