@@ -18,6 +18,15 @@
     <string name="rr_hbm_start">Activation delay</string>
     <string name="rr_hbm_stop">Release delay</string>
     <string name="rr_hbm_reset">Reset to defaults</string>
-    <string name="rr_hbm_note">The meter shows live sensor readings. Android smooths these readings and applies display and temperature limits. Below the display minimum, sunlight mode ends immediately.</string>
+    <string name="rr_hbm_note">Peak and average cover the last minute on this screen. The dashed line shows your selected threshold. Android smooths these readings and applies display and temperature limits. Below the display minimum, sunlight mode ends immediately.</string>
     <string name="rr_hbm_failed">Couldn’t save Auto HBM settings</string>
+    <string name="rr_hbm_live_badge">Live</string>
+    <string name="rr_hbm_peak">Peak</string>
+    <string name="rr_hbm_average">Average</string>
+    <string name="rr_hbm_brightness">Brightness</string>
+    <string name="rr_hbm_now">Now</string>
+    <string name="rr_hbm_ago">%1$d s ago</string>
+    <string name="rr_hbm_window">Ambient light · last 60 seconds</string>
+    <string name="rr_hbm_unknown">Display status unavailable</string>
+    <string name="rr_hbm_eligible">Sunlight mode available</string>
 </resources>

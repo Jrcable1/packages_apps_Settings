@@ -5,6 +5,10 @@
  */
 package com.android.settings.display;
 
+import static com.android.settingslib.display.BrightnessUtils.GAMMA_SPACE_MAX;
+import static com.android.settingslib.display.BrightnessUtils.GAMMA_SPACE_MIN;
+import static com.android.settingslib.display.BrightnessUtils.convertLinearToGammaFloat;
+
 import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.hardware.Sensor;
@@ -16,6 +20,7 @@ import android.hardware.display.DisplayManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.provider.Settings.Secure;
 import android.view.Display;
@@ -28,7 +33,11 @@ import com.android.settings.DisplaySettings;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 import com.android.settingslib.widget.SliderPreference;
-import com.android.settingslib.widget.UsageProgressBarPreference;
+import com.resurrection.settings.chargereport.ChargeCardPreference;
+import com.resurrection.settings.chargereport.HbmChartView;
+import com.resurrection.settings.chargereport.HbmHistory;
+
+import java.text.NumberFormat;
 
 /** The sensor is only for the visible meter. DisplayManager owns sunlight policy. */
 public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
@@ -41,10 +50,13 @@ public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
     private final Runnable mStatus = this::updateStatus;
     private final Runnable mRender = this::renderMeter;
     private SensorManager mSensors;
-    private UsageProgressBarPreference mMeter;
+    private final HbmHistory mHistory = new HbmHistory();
+    private ChargeCardPreference mMeter;
+    private int mDisplayStatus = R.string.rr_hbm_unknown;
+    private String mBrightness = "—";
     private TwoStatePreference mSwitch;
     private SliderPreference mThreshold;
-    private int mLux;
+    private float mLux = -1;
     private boolean mListening;
 
     @Override public int getMetricsCategory() { return SettingsEnums.DISPLAY; }
@@ -55,8 +67,14 @@ public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
         super.onCreate(state);
         mSensors = requireContext().getSystemService(SensorManager.class);
         mMeter = findPreference("rr_hbm_meter");
-        mSwitch = findPreference(ENABLE);
         mThreshold = findPreference(LUX);
+        mMeter.setBinder(root -> {
+            HbmChartView chart = root.findViewById(R.id.hbm_stage_chart);
+            String reading = mLux >= 0 ? getString(R.string.rr_hbm_lux, Math.round(mLux))
+                    : getString(mListening ? R.string.rr_hbm_waiting : R.string.rr_hbm_unavailable);
+            chart.bind(root, mHistory, mThreshold.getValue(), reading, mDisplayStatus, mBrightness);
+        });
+        mSwitch = findPreference(ENABLE);
         mSwitch.setOnPreferenceChangeListener((p, value) -> write(ENABLE, (Boolean) value ? 1 : 0));
         for (String key : new String[]{LUX, START, STOP}) {
             Preference pref = findPreference(key);
@@ -102,6 +120,7 @@ public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
             finish();
             return;
         }
+        mHistory.clear();
         mLux = -1;
         Sensor light = mSensors == null ? null : mSensors.getDefaultSensor(Sensor.TYPE_LIGHT);
         mListening = light != null && mSensors.registerListener(this, light,
@@ -123,18 +142,18 @@ public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
         if (!mListening || event.sensor.getType() != Sensor.TYPE_LIGHT) return;
         float sample = event.values[0];
         if (!Float.isFinite(sample) || sample < 0) return;
-        mLux = Math.round(sample);
+        mLux = sample;
+        // Retain even brief peaks between UI frames.
+        mHistory.record(SystemClock.elapsedRealtime() / 1000, sample);
         if (!mHandler.hasCallbacks(mRender)) mHandler.postDelayed(mRender, 200);
     }
 
     @Override public void onAccuracyChanged(Sensor sensor, int accuracy) {}
 
     private void renderMeter() {
-        int threshold = mThreshold.getValue();
-        mMeter.setUsageSummary(mLux >= 0 ? getString(R.string.rr_hbm_lux, mLux)
-                : getString(mListening ? R.string.rr_hbm_waiting : R.string.rr_hbm_unavailable));
-        mMeter.setTotalSummary(getString(R.string.rr_hbm_target, threshold));
-        mMeter.setPercent(Math.max(0, Math.min(mLux, threshold)), threshold);
+        // TYPE_LIGHT can be on-change. Keep a flat trace while the reading is steady.
+        if (mLux >= 0) mHistory.record(SystemClock.elapsedRealtime() / 1000, mLux);
+        mMeter.refresh();
     }
 
     private void updateStatus() {
@@ -146,17 +165,30 @@ public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
                 Settings.System.SCREEN_BRIGHTNESS_MODE, 0)
                 == Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC;
         int status = R.string.rr_hbm_ready;
-        if (info != null && info.highBrightnessMode == BrightnessInfo.HIGH_BRIGHTNESS_MODE_HDR) {
+        if (info == null) {
+            status = R.string.rr_hbm_unknown;
+        } else if (info.highBrightnessMode == BrightnessInfo.HIGH_BRIGHTNESS_MODE_HDR) {
             status = R.string.rr_hbm_hdr;
         } else if (!auto) {
             status = R.string.rr_hbm_manual;
-        } else if (info != null
-                && info.highBrightnessMode == BrightnessInfo.HIGH_BRIGHTNESS_MODE_SUNLIGHT) {
-            status = R.string.rr_hbm_sun;
+        } else if (info.highBrightnessMode == BrightnessInfo.HIGH_BRIGHTNESS_MODE_SUNLIGHT) {
+            status = info.brightness > info.highBrightnessTransitionPoint
+                    ? R.string.rr_hbm_sun : R.string.rr_hbm_eligible;
         } else if (!mSwitch.isChecked()) {
             status = R.string.rr_hbm_default;
         }
-        mMeter.setBottomSummary(getString(status));
+        mDisplayStatus = status;
+        mBrightness = "—";
+        // Match BrightnessLevelPreferenceController on the parent Display page.
+        if (info != null && Float.isFinite(info.brightness) && info.brightness >= 0
+                && info.brightnessMaximum > info.brightnessMinimum) {
+            int gamma = convertLinearToGammaFloat(info.brightness, info.brightnessMinimum,
+                    info.brightnessMaximum);
+            double fraction = (double) (gamma - GAMMA_SPACE_MIN)
+                    / (GAMMA_SPACE_MAX - GAMMA_SPACE_MIN);
+            mBrightness = NumberFormat.getPercentInstance().format(Math.max(0, Math.min(1, fraction)));
+        }
+        renderMeter();
         mHandler.postDelayed(mStatus, 1000);
     }
 }

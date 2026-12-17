@@ -87,6 +87,8 @@ settings_android_library {
         default: [
             "src/com/android/settings/DisplaySettings.java",
             "src/com/android/settings/display/PixelAutoHbmSettings.java",
+            "src/com/resurrection/settings/chargereport/HbmChartView.java",
+            "src/com/resurrection/settings/chargereport/HbmHistory.java",
             "src/com/android/settings/PixelAdaptive.java",
             "src/com/android/settings/PixelVibration.java",
             "src/com/android/settings/accessibility/VibrationIntensitySettingsFragment.java",
