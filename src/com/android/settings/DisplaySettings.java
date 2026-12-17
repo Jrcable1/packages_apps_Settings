@@ -18,7 +18,6 @@ package com.android.settings;
 
 import android.app.settings.SettingsEnums;
 import android.content.Context;
-import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.hardware.display.BrightnessInfo;
 import android.hardware.display.DisplayManager;
@@ -43,6 +42,7 @@ import com.android.settings.display.DisplayScreen;
 import com.android.settings.display.ExternalDisplayPreferenceController;
 import com.android.settings.display.LiftToWakePreferenceController;
 import com.android.settings.display.ShowOperatorNamePreferenceController;
+import com.android.settings.display.PixelAutoHbmSettings;
 import com.android.settings.display.TapToWakePreferenceController;
 import com.android.settings.display.ThemePreferenceController;
 import com.android.settings.display.VrDisplayPreferenceController;
@@ -93,11 +93,9 @@ public class DisplaySettings extends DashboardFragment {
         if (group == null) return;
         final Context context = group.getContext();
         final String key = "rr_pixel_auto_hbm";
-        final String pkg = "org.resurrectedremix.pixel.autohbm";
-        final Intent intent = new Intent().setClassName(pkg, pkg + ".AutoHbmActivity");
         PrimarySwitchPreference row = group.findPreference(key);
         Preference level = group.findPreference(getString(R.string.preference_key_brightness_level));
-        if (level == null || !supportsAutoHbm(context, intent)) {
+        if (level == null || !supportsAutoHbm(context)) {
             if (row != null) group.removePreference(row);
             return;
         }
@@ -107,8 +105,8 @@ public class DisplaySettings extends DashboardFragment {
             row.setPersistent(false);
             row.setTitle(R.string.rr_pixel_auto_hbm_title);
             row.setSummary(R.string.rr_pixel_auto_hbm_summary);
-            row.setIntent(intent);
-            row.setOnPreferenceChangeListener((pref, value) -> supportsAutoHbm(context, intent)
+            row.setFragment(PixelAutoHbmSettings.class.getName());
+            row.setOnPreferenceChangeListener((pref, value) -> supportsAutoHbm(context)
                     && Secure.putInt(context.getContentResolver(), key, (Boolean) value ? 1 : 0));
             level.setOrder(-2);
             row.setOrder(-1);
@@ -117,14 +115,13 @@ public class DisplaySettings extends DashboardFragment {
         row.setChecked(Secure.getInt(context.getContentResolver(), key, 0) == 1);
     }
 
-    private static boolean supportsAutoHbm(Context context, Intent intent) {
+    public static boolean supportsAutoHbm(Context context) {
         PackageManager pm = context.getPackageManager();
         if (!RrPixelDevice.isPixel() || !pm.hasSystemFeature(
                 "org.resurrectedremix.feature.PIXEL_AUTO_HBM")
                 || !pm.hasSystemFeature(PackageManager.FEATURE_SENSOR_LIGHT)
                 || context.getSystemService(UserManager.class).hasUserRestriction(
-                        UserManager.DISALLOW_CONFIG_BRIGHTNESS)
-                || pm.resolveActivity(intent, 0) == null) return false;
+                        UserManager.DISALLOW_CONFIG_BRIGHTNESS)) return false;
         try {
             Display display = context.getSystemService(DisplayManager.class)
                     .getDisplay(Display.DEFAULT_DISPLAY);
