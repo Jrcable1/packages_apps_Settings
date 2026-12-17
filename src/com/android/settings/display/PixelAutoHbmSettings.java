@@ -10,7 +10,9 @@ import static com.android.settingslib.display.BrightnessUtils.GAMMA_SPACE_MIN;
 import static com.android.settingslib.display.BrightnessUtils.convertLinearToGammaFloat;
 
 import android.app.settings.SettingsEnums;
+import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.Intent;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
@@ -50,9 +52,17 @@ public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
     private final Runnable mStatus = this::updateStatus;
     private final Runnable mRender = this::renderMeter;
     private SensorManager mSensors;
-    private final HbmHistory mHistory = new HbmHistory();
+    // Main thread, Settings process only. Retain numbers, never a sensor or a view.
+    private static final HbmHistory sHistory = new HbmHistory();
+    private static int sUser = -1;
+    private static String sDisplay;
+    private static final String QUERY = "org.resurrectedremix.pixel.action.QUERY_HBM_LUX";
+    private int mRequest;
+    private float mEffective = Float.NaN;
+    private long mLastReply;
+    private boolean mWaiting;
     private ChargeCardPreference mMeter;
-    private int mDisplayStatus = R.string.rr_hbm_unknown;
+    private int mDisplayStatus = R.string.rr_hbm_checking;
     private String mBrightness = "—";
     private TwoStatePreference mSwitch;
     private SliderPreference mThreshold;
@@ -72,7 +82,13 @@ public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
             HbmChartView chart = root.findViewById(R.id.hbm_stage_chart);
             String reading = mLux >= 0 ? getString(R.string.rr_hbm_lux, Math.round(mLux))
                     : getString(mListening ? R.string.rr_hbm_waiting : R.string.rr_hbm_unavailable);
-            chart.bind(root, mHistory, mThreshold.getValue(), reading, mDisplayStatus, mBrightness);
+            String effective = Float.isFinite(mEffective) && mEffective >= 0
+                    ? getString(R.string.rr_hbm_effective, Math.round(mEffective))
+                    : getString(R.string.rr_hbm_no_effective);
+            int status = mWaiting && mDisplayStatus == R.string.rr_hbm_ready
+                    ? R.string.rr_hbm_checking : mDisplayStatus;
+            chart.bind(root, sHistory, mThreshold.getValue(), reading, status, mBrightness,
+                    mListening && mLux >= 0, effective);
         });
         mSwitch = findPreference(ENABLE);
         mSwitch.setOnPreferenceChangeListener((p, value) -> write(ENABLE, (Boolean) value ? 1 : 0));
@@ -120,7 +136,20 @@ public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
             finish();
             return;
         }
-        mHistory.clear();
+        Context context = requireContext();
+        Display display = context.getSystemService(DisplayManager.class)
+                .getDisplay(Display.DEFAULT_DISPLAY);
+        String id = display == null ? null : display.getUniqueId();
+        if (sUser != context.getUserId() || id == null || !id.equals(sDisplay)) {
+            sHistory.clear();
+            sUser = context.getUserId();
+            sDisplay = id;
+        }
+        sHistory.advance(SystemClock.elapsedRealtime() / 1000);
+        mDisplayStatus = R.string.rr_hbm_checking;
+        mEffective = Float.NaN;
+        mWaiting = true;
+        mLastReply = SystemClock.elapsedRealtime();
         mLux = -1;
         Sensor light = mSensors == null ? null : mSensors.getDefaultSensor(Sensor.TYPE_LIGHT);
         mListening = light != null && mSensors.registerListener(this, light,
@@ -133,6 +162,7 @@ public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
     public void onPause() {
         if (mListening) mSensors.unregisterListener(this);
         mListening = false;
+        mRequest++; // Ignore results already in flight when the page closes.
         mHandler.removeCallbacksAndMessages(null);
         super.onPause();
     }
@@ -144,7 +174,7 @@ public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
         if (!Float.isFinite(sample) || sample < 0) return;
         mLux = sample;
         // Retain even brief peaks between UI frames.
-        mHistory.record(SystemClock.elapsedRealtime() / 1000, sample);
+        sHistory.record(SystemClock.elapsedRealtime() / 1000, sample);
         if (!mHandler.hasCallbacks(mRender)) mHandler.postDelayed(mRender, 200);
     }
 
@@ -152,8 +182,35 @@ public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
 
     private void renderMeter() {
         // TYPE_LIGHT can be on-change. Keep a flat trace while the reading is steady.
-        if (mLux >= 0) mHistory.record(SystemClock.elapsedRealtime() / 1000, mLux);
+        long now = SystemClock.elapsedRealtime() / 1000;
+        if (mLux >= 0) sHistory.record(now, mLux);
+        else sHistory.advance(now);
         mMeter.refresh();
+    }
+
+    private void queryLux(Context context, Display display) {
+        int request = ++mRequest;
+        if (display == null || SystemClock.elapsedRealtime() - mLastReply > 2000) {
+            mEffective = Float.NaN;
+            mWaiting = false;
+        }
+        if (display == null) return;
+        Intent query = new Intent(QUERY).setPackage("android")
+                .addFlags(Intent.FLAG_RECEIVER_REGISTERED_ONLY)
+                .putExtra("display", display.getUniqueId());
+        context.sendOrderedBroadcast(query, android.Manifest.permission.DEVICE_POWER,
+                new BroadcastReceiver() {
+                    @Override public void onReceive(Context ignored, Intent intent) {
+                        if (request != mRequest) return;
+                        Bundle data = getResultExtras(false);
+                        mLastReply = SystemClock.elapsedRealtime();
+                        mEffective = data == null ? Float.NaN : data.getFloat("lux", Float.NaN);
+                        // A missing receiver on older builds leaves BrightnessInfo authoritative.
+                        mWaiting = data != null && data.containsKey("lux")
+                                && !Float.isFinite(mEffective);
+                        mMeter.refresh();
+                    }
+                }, mHandler, 0, null, null);
     }
 
     private void updateStatus() {
@@ -164,9 +221,16 @@ public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
         boolean auto = Settings.System.getInt(getContentResolver(),
                 Settings.System.SCREEN_BRIGHTNESS_MODE, 0)
                 == Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC;
+        if (auto) {
+            queryLux(context, display);
+        } else {
+            mRequest++;
+            mEffective = Float.NaN;
+            mWaiting = false;
+        }
         int status = R.string.rr_hbm_ready;
         if (info == null) {
-            status = R.string.rr_hbm_unknown;
+            status = mWaiting ? R.string.rr_hbm_checking : R.string.rr_hbm_unknown;
         } else if (info.highBrightnessMode == BrightnessInfo.HIGH_BRIGHTNESS_MODE_HDR) {
             status = R.string.rr_hbm_hdr;
         } else if (!auto) {

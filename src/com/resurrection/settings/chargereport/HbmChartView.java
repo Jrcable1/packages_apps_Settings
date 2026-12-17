@@ -64,20 +64,21 @@ public final class HbmChartView extends View {
     }
 
     public void bind(View root, HbmHistory samples, int threshold, String reading,
-            int status, String brightness) {
+            int status, String brightness, boolean live, String effective) {
         if (history == null) prepare(root);
         history = samples;
         target = threshold;
         Context context = getContext();
-        boolean live = history.size() > 0;
+        boolean hasSamples = history.size() > 0;
+        ((TextView) root.findViewById(R.id.hbm_stage_effective)).setText(effective);
         root.findViewById(R.id.hbm_stage_badge).setVisibility(live ? VISIBLE : GONE);
         ((TextView) root.findViewById(R.id.hbm_stage_lux)).setText(reading);
         ((TextView) root.findViewById(R.id.hbm_stage_sub)).setText(status);
         ((TextView) root.findViewById(R.id.hbm_stage_target)).setText(
                 context.getString(R.string.rr_hbm_target, target));
         float peak = history.peak();
-        values[0].setText(live ? context.getString(R.string.rr_hbm_lux, Math.round(peak)) : "—");
-        values[1].setText(live ? context.getString(R.string.rr_hbm_lux,
+        values[0].setText(hasSamples ? context.getString(R.string.rr_hbm_lux, Math.round(peak)) : "—");
+        values[1].setText(hasSamples ? context.getString(R.string.rr_hbm_lux,
                 Math.round(history.average())) : "—");
         values[2].setText(brightness);
         top = (float) Math.ceil(Math.max(target, peak) * 1.1 / 1000) * 1000;
@@ -121,34 +122,36 @@ public final class HbmChartView extends View {
         paint.setPathEffect(null);
         int n = history.size();
         if (n == 0) return;
-        long now = history.time(n - 1);
-        float first = right;
-        float y = bottom;
-        line.rewind();
+        // Draw each continuous run separately. Time away from the page is blank.
+        paint.setStrokeWidth(dp(2));
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        float first = left;
         for (int i = 0; i < n; i++) {
-            float x = right - (right - left) * (now - history.time(i)) / HbmHistory.WINDOW;
-            y = bottom - height * history.lux(i) / top;
-            if (i == 0) {
+            float x = right - (right - left) * (history.now() - history.time(i)) / HbmHistory.WINDOW;
+            float y = bottom - height * history.lux(i) / top;
+            if (i == 0 || history.time(i) - history.time(i - 1) > 1) {
                 first = x;
+                line.rewind();
                 line.moveTo(x, y);
             } else {
                 line.lineTo(x, y);
             }
+            if (i + 1 < n && history.time(i + 1) == history.time(i) + 1) continue;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setColor(palette.accent);
+            canvas.drawPath(line, paint);
+            line.lineTo(x, bottom);
+            line.lineTo(first, bottom);
+            line.close();
+            paint.setStyle(Paint.Style.FILL);
+            paint.setShader(fill);
+            canvas.drawPath(line, paint);
+            paint.setShader(null);
+            canvas.drawCircle(x, y, dp(3), paint);
+            if (history.time(i) == history.now()) {
+                paint.setColor(0xFFFFFFFF);
+                canvas.drawCircle(x, y, dp(2), paint);
+            }
         }
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(dp(2));
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setColor(palette.accent);
-        canvas.drawPath(line, paint);
-        line.lineTo(right, bottom);
-        line.lineTo(first, bottom);
-        line.close();
-        paint.setStyle(Paint.Style.FILL);
-        paint.setShader(fill);
-        canvas.drawPath(line, paint);
-        paint.setShader(null);
-        canvas.drawCircle(right, y, dp(4), paint);
-        paint.setColor(0xFFFFFFFF);
-        canvas.drawCircle(right, y, dp(2), paint);
     }
 }

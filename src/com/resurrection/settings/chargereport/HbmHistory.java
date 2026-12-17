@@ -7,6 +7,7 @@ public final class HbmHistory {
     private final long[] seconds = new long[WINDOW];
     private final float[] values = new float[WINDOW];
     private final float[] peaks = new float[WINDOW];
+    private long now;
     private int next;
     private int count;
 
@@ -14,9 +15,18 @@ public final class HbmHistory {
         next = count = 0;
     }
 
-    public void record(long second, float lux) {
-        if (!Float.isFinite(lux) || lux < 0) return;
+    // Age samples even when no new sensor event arrived after reopening the page.
+    public void advance(long second) {
+        if (second < now) clear();
+        now = second;
         while (count > 0 && second - time(0) >= WINDOW) count--;
+    }
+
+    long now() { return now; }
+
+    public void record(long second, float lux) {
+        advance(second);
+        if (!Float.isFinite(lux) || lux < 0) return;
         if (count > 0 && second == time(count - 1)) {
             int last = index(count - 1);
             values[last] = lux;
