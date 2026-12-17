@@ -6,6 +6,7 @@ package com.resurrection.settings.chargereport;
 
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.BroadcastReceiver;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.BatteryManager;
@@ -59,6 +60,18 @@ public final class BatteryStage extends LinearLayout {
     private int seed;
     private int generation;
     private boolean running;
+    private boolean hasSamples;
+    private int styledRange = -1;
+    private final android.graphics.Rect visibleBounds = new android.graphics.Rect();
+    private Intent latestBattery;
+    private boolean registered;
+    private final BroadcastReceiver batteryReceiver = new BroadcastReceiver() {
+        @Override public void onReceive(Context context, Intent intent) {
+            if (running && Intent.ACTION_BATTERY_CHANGED.equals(intent.getAction())) {
+                latestBattery = intent;
+            }
+        }
+    };
     private Sensor selected;
 
     private AlertDialog picker;
@@ -170,6 +183,7 @@ public final class BatteryStage extends LinearLayout {
     private void theme() {
         int color = getContext().getColor(android.R.color.system_accent1_500);
         if (palette != null && seed == color) return;
+        styledRange = -1;
         seed = color;
         palette = new ChargeUi.Palette(getContext());
         setBackground(ChargeUi.stage(getContext(), palette));
@@ -191,6 +205,14 @@ public final class BatteryStage extends LinearLayout {
             store = new TemperatureStore(getContext().getApplicationContext());
             session = System.currentTimeMillis();
             running = true;
+            try {
+                latestBattery = getContext().registerReceiver(batteryReceiver,
+                        new IntentFilter(Intent.ACTION_BATTERY_CHANGED), Context.RECEIVER_NOT_EXPORTED);
+                registered = true;
+            } catch (RuntimeException unavailable) {
+                // Fall back to the sticky lookup on devices where registration failed.
+                registered = false;
+            }
             postOnAnimation(poll);
         } else if (!visible) {
             stop();
@@ -205,6 +227,12 @@ public final class BatteryStage extends LinearLayout {
     private void stop() {
         if (!running) return;
         running = false;
+        hasSamples = false;
+        if (registered) {
+            getContext().unregisterReceiver(batteryReceiver);
+            registered = false;
+        }
+        latestBattery = null;
         IO.execute(store::close);
         store = null;
         request++;
@@ -248,13 +276,21 @@ public final class BatteryStage extends LinearLayout {
         }
     }
 
+    private boolean canSample() {
+        if (isShown() && getLocalVisibleRect(visibleBounds)) return true;
+        if (hasSamples) {
+            hasSamples = false;
+            IO.execute(store::flush);
+        }
+        main.postDelayed(poll, 3000);
+        return false;
+    }
+
     private void sample() {
         if (!running) return;
-        if (!isShown() || !getLocalVisibleRect(new android.graphics.Rect())) {
-            main.postDelayed(poll, 3000);
-            return;
-        }
+        if (!canSample()) return;
         int token = generation;
+        Intent cachedBattery = latestBattery;
         Context app = getContext().getApplicationContext();
         ThreadUtils.postOnBackgroundThread(() -> {
             Map<Sensor, Float> readings = new LinkedHashMap<>();
@@ -276,7 +312,8 @@ public final class BatteryStage extends LinearLayout {
                 // Devices without detailed readings can still expose the battery broadcast.
             }
             try {
-                Intent battery = app.registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+                Intent battery = cachedBattery != null ? cachedBattery : app.registerReceiver(
+                        null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
                 if (battery != null) {
                     int level = battery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
                     int scale = battery.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
@@ -306,10 +343,8 @@ public final class BatteryStage extends LinearLayout {
             int counter = charge;
             main.post(() -> {
                 if (!running || generation != token) return;
-                if (!isShown() || !getLocalVisibleRect(new android.graphics.Rect())) {
-                    main.postDelayed(poll, 3000);
-                    return;
-                }
+                if (!canSample()) return;
+                hasSamples = true;
                 stamp = System.currentTimeMillis();
                 long now = stamp, visit = session;
                 TemperatureStore db = store;
@@ -366,29 +401,37 @@ public final class BatteryStage extends LinearLayout {
         return getResources().getResourceEntryName(sensor.label()) + ":" + sensor.name();
     }
 
-    private void render() {
+    private void styleRanges() {
+        if (styledRange == range) return;
+        styledRange = range;
         for (int i = 0; i < ranges.getChildCount(); i++) {
             View v = ranges.getChildAt(i);
             v.setSelected(i == range);
             v.setBackground(i == range ? ChargeUi.round(getContext(),
                     ChargeUi.alpha(palette.accent, .48f), 24) : null);
         }
+    }
+
+    private void render() {
+        styleRanges();
         if (!running || stamp == 0) return;
         long id = ++request, now = stamp, visit = session;
         int index = range;
         long window = TemperatureTrace.RANGES[index];
         TemperatureStore db = store;
         String traceId = selected == null ? null : sensorId(selected);
+        int width = batteryGraph.getWidth();
         float latest = selected == null ? 0 : traces.get(selected);
         IO.execute(() -> {
-            TemperatureTrace battery = db.battery(now, window);
+            TemperatureTrace battery = db.battery(now, window, width);
             TemperatureTrace data = traceId == null ? null : db.read(traceId, now, window, latest, visit);
             TemperatureTrace.Stats summary = data == null || data.empty() ? null : data.stats();
+            TemperatureTrace plot = summary == null ? null : data.plot(now, window, width, false);
             main.post(() -> {
                 if (!running || request != id) return;
                 batteryGraph.show(battery, now, palette.accent, index, true);
                 if (summary == null) return;
-                graph.show(data, now, palette.accent, index, false);
+                graph.show(plot, now, palette.accent, index, false);
                 stats.setVisibility(VISIBLE);
                 stats.setText(getContext().getString(R.string.rr_dash_stats,
                         summary.low(), summary.mean(), summary.high()));

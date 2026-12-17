@@ -109,7 +109,7 @@ final class TemperatureGraph extends View {
         float first = left, x = left, y = bottom;
         for (TemperatureTrace.Point point : trace.samples()) {
             if (point.time() < start) continue;
-            boolean gap = last == null || (!battery && !TemperatureTrace.connected(last, point));
+            boolean gap = last == null || (!battery && trace.startsRun(point));
             float prevX = x, prevY = y;
             x = left + (right - left) * (point.time() - start) / window;
             y = bottom - (point.value() - min) * height / (max - min);

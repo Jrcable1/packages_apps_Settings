@@ -51,6 +51,9 @@ public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private final Runnable mStatus = this::updateStatus;
     private final Runnable mRender = this::renderMeter;
+    private final NumberFormat mPercent = NumberFormat.getPercentInstance();
+    private int mReading = -1, mAmbient = -1;
+    private String mReadingLabel, mAmbientLabel;
     private SensorManager mSensors;
     // Main thread, Settings process only. Retain numbers, never a sensor or a view.
     private static final HbmHistory sHistory = new HbmHistory();
@@ -80,11 +83,19 @@ public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
         mThreshold = findPreference(LUX);
         mMeter.setBinder(root -> {
             HbmChartView chart = root.findViewById(R.id.hbm_stage_chart);
-            String reading = mLux >= 0 ? getString(R.string.rr_hbm_lux, Math.round(mLux))
+            int lux = mLux >= 0 ? Math.round(mLux) : -1;
+            if (lux >= 0 && lux != mReading) {
+                mReading = lux;
+                mReadingLabel = getString(R.string.rr_hbm_lux, lux);
+            }
+            String reading = lux >= 0 ? mReadingLabel
                     : getString(mListening ? R.string.rr_hbm_waiting : R.string.rr_hbm_unavailable);
-            String effective = Float.isFinite(mEffective) && mEffective >= 0
-                    ? getString(R.string.rr_hbm_effective, Math.round(mEffective))
-                    : getString(R.string.rr_hbm_no_effective);
+            int ambient = Float.isFinite(mEffective) && mEffective >= 0 ? Math.round(mEffective) : -1;
+            if (ambient >= 0 && ambient != mAmbient) {
+                mAmbient = ambient;
+                mAmbientLabel = getString(R.string.rr_hbm_effective, ambient);
+            }
+            String effective = ambient >= 0 ? mAmbientLabel : getString(R.string.rr_hbm_no_effective);
             int status = mWaiting && mDisplayStatus == R.string.rr_hbm_ready
                     ? R.string.rr_hbm_checking : mDisplayStatus;
             chart.bind(root, sHistory, mThreshold.getValue(), reading, status, mBrightness,
@@ -175,12 +186,13 @@ public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
         mLux = sample;
         // Retain even brief peaks between UI frames.
         sHistory.record(SystemClock.elapsedRealtime() / 1000, sample);
-        if (!mHandler.hasCallbacks(mRender)) mHandler.postDelayed(mRender, 200);
+        // The status tick paints once per second regardless of sensor frequency.
     }
 
     @Override public void onAccuracyChanged(Sensor sensor, int accuracy) {}
 
     private void renderMeter() {
+        mHandler.removeCallbacks(mRender);
         // TYPE_LIGHT can be on-change. Keep a flat trace while the reading is steady.
         long now = SystemClock.elapsedRealtime() / 1000;
         if (mLux >= 0) sHistory.record(now, mLux);
@@ -208,7 +220,7 @@ public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
                         // A missing receiver on older builds leaves BrightnessInfo authoritative.
                         mWaiting = data != null && data.containsKey("lux")
                                 && !Float.isFinite(mEffective);
-                        mMeter.refresh();
+                        if (mHandler.hasCallbacks(mRender)) renderMeter();
                     }
                 }, mHandler, 0, null, null);
     }
@@ -250,9 +262,12 @@ public final class PixelAutoHbmSettings extends SettingsPreferenceFragment
                     info.brightnessMaximum);
             double fraction = (double) (gamma - GAMMA_SPACE_MIN)
                     / (GAMMA_SPACE_MAX - GAMMA_SPACE_MIN);
-            mBrightness = NumberFormat.getPercentInstance().format(Math.max(0, Math.min(1, fraction)));
+            mBrightness = mPercent.format(Math.max(0, Math.min(1, fraction)));
         }
-        renderMeter();
+        // Coalesce the framework reply and sensor update, with a bounded fallback.
+        mHandler.removeCallbacks(mRender);
+        if (auto && display != null) mHandler.postDelayed(mRender, 100);
+        else renderMeter();
         mHandler.postDelayed(mStatus, 1000);
     }
 }
