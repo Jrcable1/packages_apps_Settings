@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rr_smart_5g_title">Smart 5G</string>
+    <string name="rr_smart_5g_summary">Save battery by pausing 5G on Wi-Fi, when the screen is off, when this SIM isn’t used for data, or when Battery Saver is on or battery is below 10%.</string>
+</resources>
