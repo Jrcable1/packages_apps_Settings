@@ -24,6 +24,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 
+import com.android.settings.PixelVibration;
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
@@ -36,6 +37,23 @@ import com.android.settingslib.search.SearchIndexable;
 public class VibrationSettings extends DashboardFragment {
 
     private static final String TAG = "VibrationSettings";
+
+    private PixelVibration mPixelVibration;
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        mPixelVibration = PixelVibration.attach(getPreferenceScreen());
+    }
+
+    @Override
+    public void onPause() {
+        if (mPixelVibration != null) {
+            mPixelVibration.detach();
+            mPixelVibration = null;
+        }
+        super.onPause();
+    }
 
     @Override
     public @Nullable String getPreferenceScreenBindingKey(@NonNull Context context) {
