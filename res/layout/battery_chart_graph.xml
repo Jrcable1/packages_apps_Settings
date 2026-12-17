@@ -22,41 +22,49 @@
     android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
     android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/chart_summary"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginVertical="16dp"
-        android:textAlignment="viewStart"
-        android:textAppearance="?android:attr/textAppearanceSmall"
-        android:textColor="@color/materialColorOnSurfaceVariant"
-        android:text="@string/battery_usage_chart_graph_hint_last_full_charge" />
-
+    <!-- Keep the usage controller bound for screen time and app attribution.
+         The Battery dashboard owns the visible level graph. -->
     <LinearLayout
-        android:id="@+id/battery_chart_group"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
-        <com.android.settings.fuelgauge.batteryusage.BatteryChartView
-            android:id="@+id/daily_battery_chart"
+        android:orientation="vertical"
+        android:visibility="gone">
+        <TextView
+            android:id="@+id/chart_summary"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/chartview_layout_height"
-            android:layout_marginBottom="16dp"
-            android:visibility="gone"
-            android:contentDescription="@string/daily_battery_usage_chart"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="16dp"
+            android:textAlignment="viewStart"
             android:textAppearance="?android:attr/textAppearanceSmall"
-            settings:textColor="@color/materialColorOnSurfaceVariant" />
+            android:textColor="@color/materialColorOnSurfaceVariant"
+            android:text="@string/battery_usage_chart_graph_hint_last_full_charge" />
 
-        <com.android.settings.fuelgauge.batteryusage.BatteryChartView
-            android:id="@+id/hourly_battery_chart"
+        <LinearLayout
+            android:id="@+id/battery_chart_group"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/chartview_layout_height"
-            android:layout_marginBottom="16dp"
-            android:visibility="gone"
-            android:alpha="0"
-            android:contentDescription="@string/hourly_battery_usage_chart"
-            android:textAppearance="?android:attr/textAppearanceSmall"
-            settings:textColor="@color/materialColorOnSurfaceVariant" />
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <com.android.settings.fuelgauge.batteryusage.BatteryChartView
+                android:id="@+id/daily_battery_chart"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/chartview_layout_height"
+                android:layout_marginBottom="16dp"
+                android:visibility="gone"
+                android:contentDescription="@string/daily_battery_usage_chart"
+                android:textAppearance="?android:attr/textAppearanceSmall"
+                settings:textColor="@color/materialColorOnSurfaceVariant" />
+
+            <com.android.settings.fuelgauge.batteryusage.BatteryChartView
+                android:id="@+id/hourly_battery_chart"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/chartview_layout_height"
+                android:layout_marginBottom="16dp"
+                android:visibility="gone"
+                android:alpha="0"
+                android:contentDescription="@string/hourly_battery_usage_chart"
+                android:textAppearance="?android:attr/textAppearanceSmall"
+                settings:textColor="@color/materialColorOnSurfaceVariant" />
+        </LinearLayout>
     </LinearLayout>
 
     <!-- Use non-scalable text size from text_size_small_material -->
