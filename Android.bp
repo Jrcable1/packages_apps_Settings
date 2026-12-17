@@ -74,6 +74,7 @@ settings_android_library {
         "src/com/android/settings/biometrics/fingerprint2/lib/**/*.kt",
     ] + select(soong_config_variable("rr", "pixel_sources"), {
         "pixel": [
+            "src/rr-stock/com/android/settings/SettingsPreferenceFragment.java",
             "src/rr-stock/com/android/settings/DisplaySettings.java",
             "src/rr-stock/com/android/settings/accessibility/VibrationIntensitySettingsFragment.java",
             "src/rr-stock/com/android/settings/accessibility/VibrationSettings.java",
@@ -85,6 +86,8 @@ settings_android_library {
             "src/rr-stock/com/android/settings/notification/SoundSettings.java",
         ],
         default: [
+            "src/com/android/settings/SettingsPreferenceFragment.java",
+            "src/com/android/settings/PixelThermals.java",
             "src/com/android/settings/DisplaySettings.java",
             "src/com/android/settings/display/PixelAutoHbmSettings.java",
             "src/com/resurrection/settings/chargereport/HbmChartView.java",
