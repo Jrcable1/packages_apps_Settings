@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="rr_saturation_title">Saturation</string>
+    <string name="rr_saturation_strength">Color intensity</string>
+    <string name="rr_saturation_percent">%1$d%%</string>
+    <string name="rr_saturation_current">Current intensity · %1$d%%</string>
+    <string name="rr_saturation_reset">Reset to 100%</string>
+    <string name="rr_saturation_gray">Grayscale</string>
+    <string name="rr_saturation_boost">Boosted</string>
+    <string name="rr_saturation_note">At 100%, colors follow your current display profile and LiveDisplay settings. Lower the slider to mute colors or raise it for more vivid colors.</string>
+    <string name="rr_saturation_error">Couldn’t save saturation</string>
+    <string name="rr_saturation_page">Color preview %1$d of %2$d</string>
+</resources>

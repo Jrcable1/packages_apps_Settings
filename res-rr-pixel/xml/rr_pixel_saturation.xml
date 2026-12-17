@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/rr_saturation_title">
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="rr_saturation_preview"
+        android:layout="@layout/color_mode_preview"
+        android:selectable="false" />
+
+    <com.android.settingslib.widget.SliderPreference
+        android:key="rr_pixel_saturation"
+        android:title="@string/rr_saturation_strength"
+        android:persistent="false"
+        android:defaultValue="100"
+        android:max="200"
+        app:min="0"
+        app:seekBarIncrement="1"
+        app:showSeekBarValue="true"
+        app:textStart="@string/rr_saturation_gray"
+        app:textEnd="@string/rr_saturation_boost" />
+
+    <Preference
+        android:key="rr_saturation_reset"
+        android:title="@string/rr_saturation_reset"
+        android:persistent="false" />
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="rr_saturation_note"
+        android:title="@string/rr_saturation_note"
+        android:selectable="false" />
+</PreferenceScreen>

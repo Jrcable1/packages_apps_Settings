@@ -43,6 +43,7 @@ import com.android.settings.display.ExternalDisplayPreferenceController;
 import com.android.settings.display.LiftToWakePreferenceController;
 import com.android.settings.display.ShowOperatorNamePreferenceController;
 import com.android.settings.display.PixelAutoHbmSettings;
+import com.android.settings.display.PixelSaturationSettings;
 import com.android.settings.display.TapToWakePreferenceController;
 import com.android.settings.display.ThemePreferenceController;
 import com.android.settings.display.VrDisplayPreferenceController;
@@ -86,6 +87,7 @@ public class DisplaySettings extends DashboardFragment {
         super.onResume();
         PixelAdaptive.touch(getPreferenceScreen());
         updateAutoHbm();
+        PixelSaturationSettings.updateEntry(findPreference("category_key_color"));
     }
 
     private void updateAutoHbm() {
