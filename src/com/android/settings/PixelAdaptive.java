@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 package com.android.settings;
 
+import android.content.ComponentName;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ProviderInfo;
 import android.net.Uri;
@@ -17,9 +20,13 @@ import androidx.preference.SwitchPreferenceCompat;
 import com.android.internal.util.RrPixelDevice;
 import com.android.settingslib.utils.ThreadUtils;
 
-/** Adaptive Touch requires the Pixel Essentials marker and the signed touch provider. */
+/** Pixel Essentials controls for devices with the required Google services. */
 public final class PixelAdaptive {
     private static final String FEATURE = "org.resurrectedremix.feature.PIXEL_ADAPTIVE";
+    private static final String SOUND = "rr_pixel_adaptive_sound";
+    private static final String AUDIO_CLASS =
+            "com.google.android.apps.miphone.aiai.adaptiveaudio.settings.ui.AdaptiveAudioSettingsActivity";
+    private static final ComponentName AUDIO = new ComponentName("com.google.android.as", AUDIO_CLASS);
     private static final String TOUCH = "org.resurrectedremix.pixel.touch";
     private static final String TOUCH_KEY = "adaptive_touch_sensitivity_enabled";
 
@@ -28,6 +35,49 @@ public final class PixelAdaptive {
     private static boolean eligible(PreferenceScreen screen) {
         return screen != null && RrPixelDevice.isPixel()
                 && screen.getContext().getPackageManager().hasSystemFeature(FEATURE);
+    }
+
+    public static void sound(PreferenceScreen screen) {
+        if (!eligible(screen)) return;
+        Preference old = screen.findPreference(SOUND);
+        if (old != null && old.getParent() != null) old.getParent().removePreference(old);
+        if (hasAudioTile(screen)) return;
+        PreferenceGroup group = screen.findPreference("audio_category");
+        if (group == null) return;
+        Context context = screen.getContext();
+        PackageManager pm = context.getPackageManager();
+        try {
+            ActivityInfo info = pm.getActivityInfo(AUDIO, PackageManager.MATCH_SYSTEM_ONLY);
+            if (!info.exported || (info.permission != null
+                    && context.checkSelfPermission(info.permission) != PackageManager.PERMISSION_GRANTED)) {
+                return;
+            }
+            Preference entry = new Preference(context);
+            entry.setKey(SOUND);
+            entry.setTitle(info.loadLabel(pm));
+            entry.setOrder(-107);
+            entry.setOnPreferenceClickListener(p -> {
+                try {
+                    context.startActivity(new Intent().setComponent(AUDIO));
+                } catch (android.content.ActivityNotFoundException | SecurityException e) {
+                    p.setVisible(false);
+                }
+                return true;
+            });
+            group.addPreference(entry);
+        } catch (PackageManager.NameNotFoundException ignored) {
+            // AiAi owns the component state. Never override a disabled activity.
+        }
+    }
+
+    private static boolean hasAudioTile(PreferenceGroup group) {
+        for (int i = 0; i < group.getPreferenceCount(); ++i) {
+            Preference p = group.getPreference(i);
+            if (("dashboard_tile_pref_" + AUDIO_CLASS).equals(p.getKey())
+                    || (p.getIntent() != null && AUDIO.equals(p.getIntent().getComponent()))
+                    || (p instanceof PreferenceGroup && hasAudioTile((PreferenceGroup) p))) return true;
+        }
+        return false;
     }
 
     public static void touch(PreferenceScreen screen) {
