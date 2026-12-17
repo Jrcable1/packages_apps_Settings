@@ -255,6 +255,11 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
     @Override
     public void onResume() {
         super.onResume();
+        if (this instanceof com.resurrection.settings.RemixerSection
+                && getPreferenceScreenResId() == R.xml.remixer_statusbar) {
+            com.android.settings.display.CameraClockPreference.install(
+                    findPreference("sb_clock_category"));
+        }
         highlightPreferenceIfNeeded();
     }
 
