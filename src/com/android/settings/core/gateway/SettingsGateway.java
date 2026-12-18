@@ -225,6 +225,7 @@ import com.android.settings.wifi.tether.WifiTetherSettings;
 import com.resurrection.settings.RemixerSettings;
 import com.resurrection.settings.backup.BackupSettings;
 import com.resurrection.settings.chargereport.ChargeReportSettings;
+import com.resurrection.settings.display.EyeComfortSettings;
 import com.resurrection.settings.nowbar.NowBarSettings;
 import com.resurrection.settings.nowbar.NowBarShowSettings;
 import com.resurrection.settings.modes.RemixModesSettings;
@@ -379,6 +380,7 @@ public class SettingsGateway {
             NightstandSettings.class.getName(),
             BackupSettings.class.getName(),
             ChargeReportSettings.class.getName(),
+            EyeComfortSettings.class.getName(),
             NetworkDashboardFragment.class.getName(),
             ConnectedDeviceDashboardFragment.class.getName(),
             UsbDetailsFragment.class.getName(),

@@ -6423,6 +6423,18 @@
             <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
                        android:value="@string/menu_key_battery"/>
         </activity>
+        <activity android:name="Settings$RemixerEyeComfortActivity"
+                  android:label="@string/eye_comfort_title"
+                  android:exported="true">
+            <intent-filter>
+                <action android:name="com.resurrection.settings.EYE_COMFORT" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS"
+                       android:value="com.resurrection.settings.display.EyeComfortSettings" />
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                       android:value="@string/menu_key_remixer"/>
+        </activity>
 
         <service android:name="com.resurrection.settings.backup.BackupJobService"
                  android:permission="android.permission.BIND_JOB_SERVICE"
