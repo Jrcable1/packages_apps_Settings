@@ -176,7 +176,7 @@ final class TemperatureStore extends SQLiteOpenHelper {
         return levels.plot(now, window, width, true);
     }
 
-    TemperatureTrace read(String key, long now, long window, float latest, long visit) {
+    TemperatureTrace read(String key, long now, long window, TemperatureTrace.Point cached) {
         long start = Math.max(now - window, TemperatureTrace.cutoff(now, lastFull));
         if (!key.equals(loaded) || loadedWindow != window) {
             loaded = key;
@@ -197,8 +197,13 @@ final class TemperatureStore extends SQLiteOpenHelper {
                     trace.add(frame.time(), value, frame.visit());
                 }
             }
-            trace.add(now, latest, visit);
             if (PACK.equals(key)) trace = trace.withBatteryHistory(history.records.tailMap(start));
+        }
+        // An unselected sensor may have only a discovery event. Keep its actual
+        // timestamp when switching sensors instead of fabricating a new reading.
+        if (cached != null && cached.time() >= start && cached.time() <= now
+                && (trace.empty() || trace.lastTime() < cached.time())) {
+            trace.add(cached.time(), cached.value(), cached.session());
         }
         trace.trim(start);
         return trace; // Confined to the serial queue. Only plot snapshots reach the UI.
