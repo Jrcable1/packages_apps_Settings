@@ -317,6 +317,7 @@ public class MobileNetworkSettings extends AbstractMobileNetworkSettings impleme
                     .init(mSubId, getParentFragmentManager());
         }
         use(PreferredNetworkModePreferenceController.class).init(mSubId);
+        use(Smart5gPreferenceController.class).init(mSubId);
         use(DataServiceSetupPreferenceController.class).init(mSubId);
         use(Enable2gPreferenceController.class).init(this, mSubId);
         use(CarrierWifiTogglePreferenceController.class).init(getLifecycle(), mSubId);
