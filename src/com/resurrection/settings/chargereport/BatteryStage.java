@@ -15,7 +15,8 @@ import android.os.Looper;
 import android.os.PowerManager;
 import android.os.RemoteException;
 import android.os.ServiceManager;
-import android.os.SystemClock;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
 import android.os.Temperature;
 import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
@@ -37,18 +38,15 @@ import java.util.Map;
 /** Read-only, foreground dashboard. Only poll while this card is visible. */
 public final class BatteryStage extends LinearLayout {
     private record Sensor(int label, String name) {}
-    // Main-thread cache only. No Context, Views or background sampler survive a visit.
-    private static final Map<Sensor, TemperatureTrace> recent = new LinkedHashMap<>();
-    private static final Handler expiry = new Handler(Looper.getMainLooper());
-    private static Sensor lastSelected;
-    private static final Runnable forget = () -> {
-        recent.clear();
-        lastSelected = null;
-    };
-    private static int user = -1;
-    private static long nextSession;
+    private static final Executor IO = Executors.newSingleThreadExecutor();
+    private TemperatureStore store;
+    private long request, stamp;
+    private int range;
+    private final LinearLayout ranges;
+    private final TemperatureGraph batteryGraph;
+    private final TextView stats;
     private long session;
-    private final Map<Sensor, TemperatureTrace> traces = new LinkedHashMap<>();
+    private final Map<Sensor, Float> traces = new LinkedHashMap<>();
     private final Map<Sensor, TextView> chips = new LinkedHashMap<>();
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Runnable poll = this::sample;
@@ -87,12 +85,50 @@ public final class BatteryStage extends LinearLayout {
         details.addView(estimate, new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1));
         details.addView(capacity);
         addView(details);
+        ranges = row();
+        String[] labels = getResources().getStringArray(R.array.rr_dash_ranges);
+        range = context.getSharedPreferences("rr_dashboard", Context.MODE_PRIVATE).getInt("range", 0);
+        if (range < 0 || range >= labels.length) range = 0;
+        for (int i = 0; i < labels.length; i++) {
+            final int index = i;
+            TextView choice = text(13, 600);
+            choice.setText(labels[i]);
+            choice.setGravity(Gravity.CENTER);
+            choice.setMinHeight(dp(48));
+            choice.setFocusable(true);
+            choice.setOnClickListener(v -> {
+                range = index;
+                context.getSharedPreferences("rr_dashboard", Context.MODE_PRIVATE)
+                        .edit().putInt("range", index).apply();
+                render();
+            });
+            ranges.addView(choice, new LayoutParams(dp(48), LayoutParams.WRAP_CONTENT, 1));
+        }
+        HorizontalScrollView periods = new HorizontalScrollView(context);
+        periods.setFillViewport(true);
+        periods.setHorizontalScrollBarEnabled(false);
+        periods.addView(ranges);
+        addView(periods);
+        LinearLayout legend = row();
+        TextView levelLabel = text(15, 600);
+        levelLabel.setText(R.string.rr_dash_level);
+        legend.addView(levelLabel, new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1));
+        TextView charging = text(13, 400);
+        charging.setCompoundDrawablePadding(dp(5));
+        ChargeUi.dot(charging, context.getString(R.string.rr_dash_charging), 0xFF60E7A3);
+        legend.addView(charging);
+        addView(legend);
+        batteryGraph = new TemperatureGraph(context);
+        addView(batteryGraph, new LayoutParams(LayoutParams.MATCH_PARENT, dp(110)));
         selectedText = text(15, 600);
         selectedText.setMaxLines(2);
         selectedText.setFocusable(true);
         selectedText.setMinHeight(dp(48));
         selectedText.setOnClickListener(v -> choose());
         addView(selectedText);
+        stats = text(13, 400);
+        stats.setSingleLine(false);
+        addView(stats);
         graph = new TemperatureGraph(context);
         addView(graph, new LayoutParams(LayoutParams.MATCH_PARENT, dp(116)));
         strip = new HorizontalScrollView(context);
@@ -140,13 +176,8 @@ public final class BatteryStage extends LinearLayout {
     @Override public void onVisibilityAggregated(boolean visible) {
         super.onVisibilityAggregated(visible);
         if (visible && !running) {
-            expiry.removeCallbacks(forget);
-            if (user != getContext().getUserId()) forget.run();
-            user = getContext().getUserId();
-            session = ++nextSession;
-            preferred = lastSelected;
-            traces.putAll(recent);
-            recent.clear();
+            store = new TemperatureStore(getContext().getApplicationContext());
+            session = System.currentTimeMillis();
             running = true;
             sample();
         } else if (!visible) {
@@ -162,12 +193,12 @@ public final class BatteryStage extends LinearLayout {
     private void stop() {
         if (!running) return;
         running = false;
-        if (session == nextSession && user == getContext().getUserId()) {
-            recent.clear();
-            lastSelected = selected;
-            recent.putAll(traces);
-            expiry.postDelayed(forget, TemperatureTrace.WINDOW * 1000L);
-        }
+        IO.execute(store::close);
+        store = null;
+        request++;
+        stamp = 0;
+        preferred = selected;
+        batteryGraph.show(null, 0, 0, 0, true);
         generation++;
         main.removeCallbacks(poll);
         if (picker != null) picker.dismiss();
@@ -183,7 +214,8 @@ public final class BatteryStage extends LinearLayout {
     }
 
     private void hideReadings() {
-        graph.show(null, 0, 0);
+        graph.show(null, 0, 0, 0, false);
+        stats.setVisibility(GONE);
         graph.setVisibility(GONE);
         selectedText.setVisibility(GONE);
         strip.setVisibility(GONE);
@@ -210,6 +242,7 @@ public final class BatteryStage extends LinearLayout {
             Map<Sensor, Float> readings = new LinkedHashMap<>();
             int severity = -1;
             int charge = -1;
+            Map<String, Float> values = new LinkedHashMap<>();
             try {
                 IThermalService service = IThermalService.Stub.asInterface(
                         ServiceManager.getService(Context.THERMAL_SERVICE));
@@ -227,6 +260,14 @@ public final class BatteryStage extends LinearLayout {
             try {
                 Intent battery = app.registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
                 if (battery != null) {
+                    int level = battery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+                    int scale = battery.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
+                    if (scale > 0 && level >= 0 && level <= scale) {
+                        boolean charging = battery.getIntExtra(BatteryManager.EXTRA_STATUS, 0)
+                                == BatteryManager.BATTERY_STATUS_CHARGING;
+                        values.put(charging ? TemperatureStore.CHARGING : TemperatureStore.LEVEL,
+                                level * 100f / scale);
+                    }
                     charge = battery.getIntExtra(BatteryManager.EXTRA_CHARGE_COUNTER, -1);
                     if (battery.hasExtra(BatteryManager.EXTRA_TEMPERATURE)
                             && readings.keySet().stream().noneMatch(s -> s.label() == R.string.rr_dash_battery)) {
@@ -246,6 +287,11 @@ public final class BatteryStage extends LinearLayout {
             int counter = charge;
             main.post(() -> {
                 if (!running || generation != token) return;
+                stamp = System.currentTimeMillis();
+                long now = stamp, visit = session;
+                TemperatureStore db = store;
+                readings.forEach((k, v) -> values.put(sensorId(k), v));
+                IO.execute(() -> db.append(app, now, visit, values));
                 accept(readings, state, counter);
                 main.postDelayed(poll, 2000);
             });
@@ -269,10 +315,8 @@ public final class BatteryStage extends LinearLayout {
         } else {
             status.setVisibility(GONE);
         }
-        long now = SystemClock.elapsedRealtime() / 1000;
-        traces.keySet().retainAll(readings.keySet());
-        readings.forEach((key, value) -> traces.computeIfAbsent(key,
-                k -> new TemperatureTrace()).add(now, value, session));
+        traces.clear();
+        traces.putAll(readings);
         if (selected == null && traces.containsKey(preferred)) selected = preferred;
         if (!traces.containsKey(selected)) {
             selected = traces.keySet().stream().filter(s -> s.label() == R.string.rr_dash_battery)
@@ -289,10 +333,41 @@ public final class BatteryStage extends LinearLayout {
     }
 
     private String temperature(Sensor key) {
-        return getContext().getString(R.string.rr_dash_temp, traces.get(key).current());
+        return getContext().getString(R.string.rr_dash_temp, traces.get(key));
+    }
+
+    private String sensorId(Sensor sensor) {
+        return getResources().getResourceEntryName(sensor.label()) + ":" + sensor.name();
     }
 
     private void render() {
+        for (int i = 0; i < ranges.getChildCount(); i++) {
+            View v = ranges.getChildAt(i);
+            v.setSelected(i == range);
+            v.setBackground(i == range ? ChargeUi.round(getContext(),
+                    ChargeUi.alpha(palette.accent, .48f), 24) : null);
+        }
+        if (!running || stamp == 0) return;
+        long id = ++request, now = stamp, visit = session;
+        int index = range;
+        long window = TemperatureTrace.RANGES[index];
+        TemperatureStore db = store;
+        String traceId = selected == null ? null : sensorId(selected);
+        float latest = selected == null ? 0 : traces.get(selected);
+        IO.execute(() -> {
+            TemperatureTrace battery = db.battery(now, window);
+            TemperatureTrace data = traceId == null ? null : db.read(traceId, now, window, latest, visit);
+            TemperatureTrace.Stats summary = data == null || data.empty() ? null : data.stats();
+            main.post(() -> {
+                if (!running || request != id) return;
+                batteryGraph.show(battery, now, palette.accent, index, true);
+                if (summary == null) return;
+                graph.show(data, now, palette.accent, index, false);
+                stats.setVisibility(VISIBLE);
+                stats.setText(getContext().getString(R.string.rr_dash_stats,
+                        summary.low(), summary.mean(), summary.high()));
+            });
+        });
         if (selected == null) {
             chips.clear();
             tiles.removeAllViews();
@@ -304,7 +379,7 @@ public final class BatteryStage extends LinearLayout {
         String title = getContext().getString(R.string.rr_dash_choice, name(selected), temperature(selected));
         selectedText.setText(traces.size() > 1 ? getContext().getString(R.string.rr_dash_more, title) : title);
         graph.setVisibility(VISIBLE);
-        graph.show(traces.get(selected), SystemClock.elapsedRealtime() / 1000, palette.accent);
+
         strip.setVisibility(traces.size() > 1 ? VISIBLE : GONE);
         if (!chips.keySet().equals(traces.keySet())) {
             chips.clear();

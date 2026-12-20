@@ -23,4 +23,12 @@
         <item>Shutdown</item>
     </string-array>
     <string name="rr_dash_severity">Thermal status · %1$s</string>
+    <string-array name="rr_dash_ranges">
+        <item>Live</item><item>1h</item><item>2h</item><item>6h</item><item>12h</item><item>24h</item>
+    </string-array>
+    <string name="rr_dash_hours">%1$d h ago</string>
+    <string name="rr_dash_level">Battery level</string>
+    <string name="rr_dash_charging">Charging</string>
+    <string name="rr_dash_stats">Low %1$.1f° · Avg %2$.1f° · Peak %3$.1f°</string>
+    <string name="rr_dash_gap">No readings</string>
 </resources>
