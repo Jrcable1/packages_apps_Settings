@@ -40,6 +40,7 @@ import androidx.preference.PreferenceManager;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.SwitchPreferenceCompat;
 
+import com.android.internal.util.RrPixelDevice;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.core.BasePreferenceController;
@@ -381,7 +382,17 @@ public abstract class DashboardFragment extends SettingsPreferenceFragment
         // RR: tiles without a key, by their activity's class name.
         final android.content.ComponentName component =
                 tile.getIntent() != null ? tile.getIntent().getComponent() : null;
-        return component == null || !mSuppressInjectedTileKeys.contains(component.getClassName());
+        if (component == null || !mSuppressInjectedTileKeys.contains(component.getClassName())) {
+            return true;
+        }
+        // Keep all other suppressed tiles blocked. Only dcservice can supply this entry.
+        return RrPixelDevice.supportsClearCalling()
+                && "com.google.android.apps.pixel.dcservice".equals(component.getPackageName())
+                && "com.google.android.apps.pixel.dcservice.feature.audio.settings.CcaSettingsActivity"
+                        .equals(component.getClassName())
+                && getContext() != null
+                && getContext().getPackageManager().hasSystemFeature(
+                        "org.resurrectedremix.feature.PIXEL_CLEAR_CALLING");
     }
 
     /**
