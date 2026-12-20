@@ -35,6 +35,7 @@ import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
+import com.android.settings.PixelAdaptive;
 import com.android.settings.R;
 import com.android.settings.RingtonePreference;
 import com.android.settings.core.OnActivityResultListener;
@@ -343,5 +344,17 @@ public class SoundSettings extends DashboardFragment implements OnActivityResult
     @Override
     public @Nullable String getPreferenceScreenBindingKey(@NonNull Context context) {
         return SoundScreen.KEY;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        PixelAdaptive.sound(getPreferenceScreen());
+    }
+
+    @Override
+    protected void refreshDashboardTiles(String tag) {
+        super.refreshDashboardTiles(tag);
+        PixelAdaptive.sound(getPreferenceScreen());
     }
 }
