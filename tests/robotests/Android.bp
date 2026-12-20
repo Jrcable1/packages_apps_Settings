@@ -46,6 +46,10 @@ android_app {
 // Settings Robolectric test target.
 android_robolectric_test {
     name: "SettingsRoboTests",
+    exclude_srcs: select(soong_config_variable("rr", "pixel_sources"), {
+        "pixel": [],
+        default: ["src/com/android/settings/fuelgauge/batteryusage/BatterySharePreferencesTest.java"],
+    }),
     srcs: [
         "src/**/*.java",
         "src/**/*.kt",
