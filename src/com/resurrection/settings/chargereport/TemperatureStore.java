@@ -86,6 +86,9 @@ final class TemperatureStore extends SQLiteOpenHelper {
             } finally {
                 db.endTransaction();
             }
+            if (android.util.Log.isLoggable("RRGraphTest", android.util.Log.DEBUG)) {
+                android.util.Log.i("RRGraphTest", "flush count=" + pending.size());
+            }
             pending.clear();
         } catch (RuntimeException e) {
             Log.w("BatteryStage", "Cannot persist readings", e);
@@ -153,6 +156,9 @@ final class TemperatureStore extends SQLiteOpenHelper {
         if (!historyLoaded) {
             historyLoaded = true;
             history.load(app, cutoff, now);
+            if (android.util.Log.isLoggable("RRGraphTest", android.util.Log.DEBUG)) {
+                android.util.Log.i("RRGraphTest", "history records=" + history.records.size());
+            }
             loadLevels(app, cutoff, now);
         }
         levels.trim(cutoff);
