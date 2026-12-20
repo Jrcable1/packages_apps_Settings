@@ -3,5 +3,5 @@
     <string name="rr_battery_share_title">Battery Share</string>
     <string name="rr_battery_share_summary">Charge a Qi-compatible device on the back of your phone</string>
     <string name="rr_battery_share_blocked">Turn off Battery Saver and charge your phone above the cutoff to share power</string>
-    <string name="rr_battery_share_cutoff">Stop sharing at (%)</string>
+    <string name="rr_battery_share_cutoff">Stop sharing at %1$s</string>
 </resources>
