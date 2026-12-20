@@ -1,4 +1,23 @@
 <resources>
     <string name="rr_pixel_auto_hbm_title">Auto HBM</string>
     <string name="rr_pixel_auto_hbm_summary">Customize sunlight brightness and delays. Requires Adaptive brightness.</string>
+    <string name="rr_hbm_use">Use Auto HBM</string>
+    <string name="rr_hbm_live">Ambient light</string>
+    <string name="rr_hbm_lux">%1$,d lux</string>
+    <string name="rr_hbm_target">Threshold %1$,d lux</string>
+    <string name="rr_hbm_time">%1$d s</string>
+    <string name="rr_hbm_waiting">Reading sensor…</string>
+    <string name="rr_hbm_unavailable">Sensor unavailable</string>
+    <string name="rr_hbm_manual">Turn on Adaptive brightness to use Auto HBM</string>
+    <string name="rr_hbm_default">Using standard brightness controls</string>
+    <string name="rr_hbm_ready">Sunlight mode inactive</string>
+    <string name="rr_hbm_sun">Sunlight mode active</string>
+    <string name="rr_hbm_hdr">HDR is controlling brightness</string>
+    <string name="rr_hbm_options">Sunlight brightness</string>
+    <string name="rr_hbm_threshold">Light threshold</string>
+    <string name="rr_hbm_start">Activation delay</string>
+    <string name="rr_hbm_stop">Release delay</string>
+    <string name="rr_hbm_reset">Reset to defaults</string>
+    <string name="rr_hbm_note">The meter shows live sensor readings. Android smooths these readings and applies display and temperature limits. Below the display minimum, sunlight mode ends immediately.</string>
+    <string name="rr_hbm_failed">Couldn’t save Auto HBM settings</string>
 </resources>
