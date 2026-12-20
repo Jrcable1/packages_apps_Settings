@@ -24,7 +24,8 @@ import java.text.NumberFormat;
 public final class HbmChartView extends View {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path line = new Path();
-    private final ChargeUi.Palette palette;
+    private ChargeUi.Palette palette;
+    private int accentSeed;
     private final DashPathEffect dash;
     private final NumberFormat numbers = NumberFormat.getIntegerInstance();
     private final TextView[] values = new TextView[3];
@@ -38,6 +39,7 @@ public final class HbmChartView extends View {
     public HbmChartView(Context context, AttributeSet attrs) {
         super(context, attrs);
         palette = new ChargeUi.Palette(context);
+        accentSeed = context.getColor(android.R.color.system_accent1_500);
         dash = new DashPathEffect(new float[]{dp(4), dp(3)}, 0);
         paint.setTextSize(dp(11));
         for (int i = 0; i < 3; i++) ticks[i] = context.getString(R.string.rr_hbm_ago, 60 - 20 * i);
@@ -65,7 +67,14 @@ public final class HbmChartView extends View {
 
     public void bind(View root, HbmHistory samples, int threshold, String reading,
             int status, String brightness, boolean live, String effective) {
-        if (history == null) prepare(root);
+        int seed = getContext().getColor(android.R.color.system_accent1_500);
+        boolean changed = seed != accentSeed;
+        if (changed) {
+            accentSeed = seed;
+            palette = new ChargeUi.Palette(getContext());
+            updateFill(getHeight());
+        }
+        if (history == null || changed) prepare(root);
         history = samples;
         target = threshold;
         Context context = getContext();
@@ -87,6 +96,10 @@ public final class HbmChartView extends View {
     }
 
     @Override protected void onSizeChanged(int w, int h, int oldW, int oldH) {
+        updateFill(h);
+    }
+
+    private void updateFill(int h) {
         fill = new LinearGradient(0, 0, 0, Math.max(h, 1), ChargeUi.alpha(palette.accent, .4f),
                 ChargeUi.alpha(palette.accent, 0), Shader.TileMode.CLAMP);
     }
